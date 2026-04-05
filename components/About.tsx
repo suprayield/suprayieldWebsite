@@ -48,6 +48,9 @@ export default function About() {
             platform. We are not a developer. We are a specialist
             search-and-acquisition firm that works exclusively for buyers.
           </p>
+          <p className="text-[0.95rem] text-white/70 leading-relaxed mb-8">
+            We acquire properties with hidden upside & unlock value so that we don't just rely on equity or the market to do the heavy lifting - We manufacture growth and cash flow even when the market is growing so we get astronomical equity and cash flow.
+          </p>
           <ul className="space-y-4">
             {values.map((v) => (
               <li

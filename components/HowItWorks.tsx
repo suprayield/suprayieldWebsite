@@ -27,6 +27,11 @@ const steps = [
     title: "Handover & Connection",
     text: "Post-settlement, we connect you with our trusted network of town planners, architects, and project managers to help you action the strategy without delay.",
   },
+  {
+    num: "06",
+    title: "Uplift Growth & Cash Flow",
+    text: "Work closely with your project manager to unlock hidden value that results in uplift in growth and cash flow ",
+  },
 ];
 
 export default function HowItWorks() {
@@ -58,7 +63,7 @@ export default function HowItWorks() {
             href="#contact"
             className="inline-block bg-ink text-paper font-mono text-[0.72rem] tracking-[0.18em] uppercase px-10 py-4 no-underline hover:bg-gold hover:text-ink transition-colors duration-200"
           >
-            See Current Listings
+            See Some Projects
           </Link>
         </ScrollReveal>
       </div>

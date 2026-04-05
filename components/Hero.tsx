@@ -17,8 +17,8 @@ export default function Hero() {
           className="font-cormorant font-light leading-[1.0] text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-ink mb-10 opacity-0 animate-fade-up"
           style={{ animationDelay: "0.25s", animationFillMode: "forwards" }}
         >
-          The <em className="italic text-gold">untapped</em>
-          <br />value
+          <em className="italic text-gold">Untapping</em>
+          <br />intrinsic value
           <br />hiding in plain sight
         </h1>
 

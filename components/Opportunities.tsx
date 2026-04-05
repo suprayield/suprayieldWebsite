@@ -2,6 +2,12 @@ import ScrollReveal from "./ScrollReveal";
 
 const opportunities = [
   {
+    icon: "⌂",
+    name: "Add-Value Plays",
+    desc: "Properties priced on their current condition where cosmetic or structural renovation will unlock significant equity ahead of a dual occ or subdivision strategy.",
+    tag: "Layered yield strategy",
+  },
+  {
     icon: "⊞",
     name: "Dual Occupancy",
     desc: "Properties zoned and sized to accommodate a second dwelling — granny flat, secondary residence, or knockdown rebuild as a dual. The seller is selling a home; we see an income-producing asset.",
@@ -18,12 +24,6 @@ const opportunities = [
     name: "Development STCA",
     desc: "Sites with townhouse, villa, or small apartment potential that are selling under residential pricing. Zoning, access, and lot configuration all align — the seller simply hasn't pursued it.",
     tag: "3–8 lot development potential",
-  },
-  {
-    icon: "⌂",
-    name: "Add-Value Plays",
-    desc: "Properties priced on their current condition where cosmetic or structural renovation will unlock significant equity ahead of a dual occ or subdivision strategy.",
-    tag: "Layered yield strategy",
   },
   {
     icon: "◎",
@@ -50,7 +50,7 @@ export default function Opportunities() {
         </ScrollReveal>
         <ScrollReveal delay={100}>
           <h2 className="font-cormorant font-light text-4xl lg:text-5xl xl:text-6xl text-ink leading-[1.1]">
-            Three types of <em className="italic text-gold">hidden potential</em>
+            Here are some <em className="italic text-gold">Hidden Potential</em> ideas
           </h2>
         </ScrollReveal>
       </div>

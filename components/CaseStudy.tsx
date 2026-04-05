@@ -1,9 +1,10 @@
 import Link from "next/link";
 
 const metrics = [
-  { val: "$530K", label: "Total Value Created" },
-  { val: "28mo", label: "From Purchase to Yield" },
-  { val: "$68K", label: "Gross Annual Rent" },
+  { val: "$150K", label: "Equity Created" },
+  { val: "12wk", label: "From Purchase to Yield" },
+  { val: "$1000PW", label: "Rental Increased by" },
+  { val: "$68K", label: "Gross Annual Rent Forecast" },
 ];
 
 export default function CaseStudy() {
@@ -18,12 +19,12 @@ export default function CaseStudy() {
           Results / Case Study
         </p>
         <h2 className="font-cormorant font-light text-4xl lg:text-5xl text-paper leading-tight mb-2">
-          Reservoir,
+          Armadale,
           <br />
-          Melbourne
+          WA
         </h2>
         <p className="font-mono text-[0.78rem] tracking-[0.05em] opacity-50 mb-10">
-          Dual Occupancy · 2024
+          Dual Occupancy · 2026
         </p>
 
         {/* Before / After */}
@@ -32,9 +33,18 @@ export default function CaseStudy() {
             <p className="font-mono text-[0.58rem] tracking-[0.2em] uppercase opacity-50 mb-4">
               Purchase Price
             </p>
-            <p className="font-cormorant text-4xl text-gold-light">$820K</p>
+            <p className="font-cormorant text-4xl text-gold-light">$580K</p>
             <p className="text-[0.78rem] opacity-50 mt-1">
-              Single dwelling — 685m² lot
+              Single dwelling — 730m² lot
+            </p>
+            <p className="text-[0.78rem] opacity-50 mt-1">
+              Corner Block
+            </p>
+            <p className="text-[0.78rem] opacity-50 mt-1">
+              Ugly House
+            </p>
+            <p className="text-[0.78rem] opacity-50 mt-1">
+              Rental appraisal : $300 PW
             </p>
           </div>
           {/* Arrow */}
@@ -45,24 +55,25 @@ export default function CaseStudy() {
             <p className="font-mono text-[0.58rem] tracking-[0.2em] uppercase opacity-50 mb-4">
               End Value
             </p>
-            <p className="font-cormorant text-4xl text-gold-light">$1.35M</p>
+            <p className="font-cormorant text-4xl text-gold-light">$990K</p>
             <p className="text-[0.78rem] opacity-50 mt-1">
-              Dual occ constructed &amp; rented
+              Triple Occ & Rented already
+            </p>
+            <p className="text-[0.78rem] opacity-50 mt-1">
+              New Rental: $1300 PW
             </p>
           </div>
         </div>
 
         <p className="text-[0.82rem] opacity-50 leading-relaxed italic">
-          &ldquo;Zoning permitted dual occ as of right. The seller had lived
-          there 22 years and never investigated. We spotted it in the listing
-          data.&rdquo;
+          &ldquo;Zoning permitted Subdivision too. Seller didn't spot the opportunity to create more value. We did.&rdquo;
         </p>
       </div>
 
       {/* Content right */}
       <div className="px-8 lg:px-16 py-24 flex flex-col justify-center">
         {/* Stats */}
-        <div className="grid grid-cols-3 gap-6 p-6 bg-white/[0.04] border border-white/[0.08] mb-10">
+        <div className="grid grid-cols-2 gap-6 p-6 bg-white/[0.04] border border-white/[0.08] mb-10">
           {metrics.map((m) => (
             <div key={m.label}>
               <p className="font-cormorant text-3xl text-gold-light">{m.val}</p>
@@ -74,18 +85,16 @@ export default function CaseStudy() {
         </div>
 
         <p className="text-[0.92rem] opacity-65 leading-relaxed mb-6">
-          The property was listed as a three-bedroom home in need of updating.
-          At $820,000 it appeared unremarkable. Our analysis identified a 685m²
-          lot in a General Residential Zone with no overlays restricting a
-          second dwelling. Council&apos;s as-of-right provisions meant no
-          planning permit was required.
+          The property was listed as a distressed 4-bedroom home in need of updating listed at around $620,000. Negotiated and at  $580,000 it appeared unremarkable. Our analysis identified the lot in a General Residential Zone with no overlays restricting a second dwelling. Council's as-of-right provisions meant no planning permit was required. Our relationship with council and on ground staff's information showed massive demand for second dwelling but even before that massive demand for rental. Our database of tenants also were ready to pour into the suburb.
         </p>
+        <p className="text-[0.92rem] opacity-65 leading-relaxed mb-6">
+          Our client purchased within 2 days of our recommendation. Construction of  three units for triple tenancy was completed within 3 months.They  now return a combined $68,000 per annum in rent, on a total investment of $820K — a yield of 8.2% on cost with $170,000 in unrealised capital gain.
+        </p>
+
         <p className="text-[0.92rem] opacity-65 leading-relaxed mb-10">
-          Our client purchased within 12 days of our recommendation.
-          Construction of a three-bedroom second dwelling at the rear was
-          completed within 14 months. Both dwellings now return a combined
-          $68,000 per annum in rent, on a total investment of $1.18M — a yield
-          of 5.8% on cost with $170,000 in unrealised capital gain.
+          <em className="italic text-gold-light">
+            8.2% Rental return on a house with 720 sqm land - Remarkable for borrowing capacity and servicing the loan and the next Borrowing potential
+          </em>
         </p>
 
         <Link
