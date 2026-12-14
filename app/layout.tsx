@@ -43,6 +43,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="scroll-smooth">
+      <head>
+        {/* Warm up connections to Calendly so the booking calendar loads faster */}
+        <link rel="preconnect" href="https://assets.calendly.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://calendly.com" />
+        <link rel="dns-prefetch" href="https://assets.calendly.com" />
+        <link rel="dns-prefetch" href="https://calendly.com" />
+      </head>
       <body
         className={`${cormorant.variable} ${dmMono.variable} ${archivo.variable} font-archivo bg-paper text-ink antialiased noise-overlay`}
       >
