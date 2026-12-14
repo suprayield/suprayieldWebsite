@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Mono, Archivo_Narrow } from "next/font/google";
 import "./globals.css";
+import BookingProvider from "@/components/booking/BookingProvider";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -45,7 +46,7 @@ export default function RootLayout({
       <body
         className={`${cormorant.variable} ${dmMono.variable} ${archivo.variable} font-archivo bg-paper text-ink antialiased noise-overlay`}
       >
-        {children}
+        <BookingProvider>{children}</BookingProvider>
       </body>
     </html>
   );

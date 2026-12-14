@@ -1,14 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useBooking } from "@/components/booking/BookingProvider";
 
 export default function CtaSection() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = () => {
-    if (email) setSubmitted(true);
-  };
+  const { openBooking } = useBooking();
 
   return (
     <section
@@ -41,27 +36,13 @@ export default function CtaSection() {
           listing fee. Just specialist intelligence working for you.
         </p>
 
-        {submitted ? (
-          <div className="inline-flex items-center gap-3 border border-gold/40 px-8 py-4 text-gold font-mono text-[0.8rem] tracking-[0.1em]">
-            ✓ &nbsp; We&apos;ll be in touch shortly
-          </div>
-        ) : (
-          <div className="flex flex-col sm:flex-row max-w-md mx-auto">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Your email address"
-              className="flex-1 bg-white/[0.06] border border-white/15 sm:border-r-0 text-white placeholder:text-white/35 px-6 py-4 font-mono text-[0.8rem] tracking-[0.05em] outline-none focus:border-gold transition-colors duration-200"
-            />
-            <button
-              onClick={handleSubmit}
-              className="bg-gold text-ink border-none px-8 py-4 font-mono text-[0.7rem] tracking-[0.15em] uppercase font-medium hover:bg-gold-light transition-colors duration-200"
-            >
-              Book a Call →
-            </button>
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => openBooking("cta_section")}
+          className="bg-gold text-ink border-none px-10 py-4 font-mono text-[0.72rem] tracking-[0.15em] uppercase font-medium hover:bg-gold-light transition-colors duration-200"
+        >
+          Book a Call →
+        </button>
 
         <p className="mt-6 font-mono text-[0.6rem] tracking-[0.1em] text-white/20">
           No spam. Conversations are confidential.
