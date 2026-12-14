@@ -33,6 +33,19 @@
   }
 }
 
+/* Booking modal: restore the native cursor (the custom cursor can't track inside the Calendly iframe) */
+.booking-modal,
+body .booking-modal * {
+  cursor: auto !important;
+}
+body .booking-modal button {
+  cursor: pointer !important;
+}
+@keyframes bookingFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @layer utilities {
   .noise-overlay::before {
     content: "";

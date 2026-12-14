@@ -1,6 +1,11 @@
 import Link from "next/link";
 
-const links = ["Privacy", "Disclaimer", "Contact"];
+const links: [string, string][] = [
+  ["Property Intelligence", "/property-intelligence"],
+  ["Privacy", "#"],
+  ["Disclaimer", "#"],
+  ["Contact", "#"],
+];
 
 export default function Footer() {
   return (
@@ -13,11 +18,11 @@ export default function Footer() {
         © {new Date().getFullYear()} SupraYield Pty Ltd. Buyer&apos;s Agent — Lic. 12345678
       </p>
 
-      <ul className="flex gap-8 list-none">
-        {links.map((l) => (
+      <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 list-none">
+        {links.map(([l, href]) => (
           <li key={l}>
             <Link
-              href="#"
+              href={href}
               className="font-mono text-[0.62rem] tracking-[0.12em] uppercase text-white/25 no-underline hover:text-gold transition-colors duration-200"
             >
               {l}
