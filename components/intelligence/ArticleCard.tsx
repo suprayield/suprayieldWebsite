@@ -20,7 +20,7 @@ export default function ArticleCard({ article }: { article: Article }) {
       </Link>
       <div className="flex flex-1 flex-col p-7">
         <p className="mb-4 flex items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.18em]">
-          <span className="text-gold">{cat}</span>
+          <span className="text-gold-ink">{cat}</span>
           <span className="text-ink/30" aria-hidden="true">/</span>
           <span className="text-muted">{article.readingMinutes} min read</span>
         </p>

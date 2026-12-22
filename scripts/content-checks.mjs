@@ -1,0 +1,107 @@
+// Content-integrity checks. Run: node --import ./scripts/register-ts.mjs scripts/content-checks.mjs
+// Guards the brand and honesty rules: no placeholder licences, invented stats/testimonials, old brand,
+// Perth-only positioning, broken anchors, or FAQ drift.
+import fs from "node:fs";
+import path from "node:path";
+import { FAQ_GROUPS, FAQ_ITEMS } from "../lib/faq.ts";
+
+let checks = 0, fails = 0;
+const ok = (c, m) => { checks++; if (!c) { fails++; console.error("FAIL:", m); } };
+const root = path.resolve(import.meta.dirname, "..");
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (["node_modules", ".next", ".vercel", "owner-review", "scripts"].includes(e.name)) continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out);
+    else if (/\.(tsx?|json|mjs|css)$/.test(e.name) && e.name !== "package-lock.json" && e.name !== "tsconfig.tsbuildinfo") out.push(p);
+  }
+  return out;
+}
+const files = ["app", "components", "lib", "content"].flatMap((d) => walk(path.join(root, d)));
+const rel = (f) => path.relative(root, f).replaceAll("\\", "/");
+const text = Object.fromEntries(files.map((f) => [rel(f), fs.readFileSync(f, "utf8")]));
+
+// --- FAQ
+ok(FAQ_GROUPS.length === 4, "four FAQ groups");
+ok(FAQ_ITEMS.length === 18, "18 FAQ questions, got " + FAQ_ITEMS.length);
+ok(new Set(FAQ_ITEMS.map((f) => f.id)).size === 18, "unique FAQ anchors");
+ok(FAQ_ITEMS.every((f) => f.q.endsWith("?") && f.a.length > 40), "FAQ entries well formed");
+ok(!FAQ_ITEMS.some((f) => /\$\s?\d|\d\s?%|guarantee(?!d|\s*(positive|growth))/i.test(f.a.replace(/not guaranteed|Neither objective is guaranteed|does not guarantee|are not guarantees/gi, ""))), "no fee figures or guarantees in FAQ");
+for (const topic of ["cash-flow", "yield", "growth", "first-investment", "value-add", "renovation", "dual-income", "due-diligence", "interstate", "overseas", "buyers-agent", "fees", "pre-approval", "property-assessment", "book-a-consultation"])
+  ok(FAQ_ITEMS.some((f) => f.id.includes(topic)), "FAQ topic present: " + topic);
+
+// --- Banned claims / placeholders (anywhere in shipped source)
+const banned = [
+  [/Lic\.\s*\d/i, "placeholder licence number"], [/Pty\s*Ltd/i, "unverified company name"], [/fire\s?up/i, "old brand"],
+  [/Michael R\.|Sarah L\.|James T\./, "fabricated testimonial names"], [/\$2\.4B|210\+|94%|500\+ Properties|12\+ Years|3 States Active/, "unverified statistics"],
+  [/astronomical|manufacture growth/i, "unsupported growth claim"], [/\+\$340K|\$780K/, "unverified hero figure"], [/Supra Yield/, "inconsistent brand spelling (use SupraYield)"],
+  [/No listing fee/i, "unsupported fee claim"], [/12345678/, "placeholder number"], [/Armadale/, "unverified case study"],
+];
+for (const [file, t] of Object.entries(text)) for (const [re, why] of banned) ok(!re.test(t), `${file}: ${why}`);
+
+// --- National positioning: Perth/WA only as a legitimate state/city reference
+for (const [file, t] of Object.entries(text)) {
+  if (file === "content/property-intelligence/articles.json") {
+    const hits = [...t.matchAll(/.{30}Perth.{20}/g)].map((m) => m[0]);
+    ok(hits.every((h) => /Sydney, Melbourne, Perth, Brisbane/.test(h)), "articles: Perth only in the list of home cities: " + hits.join(" | "));
+    ok(!/\bWA licensing|\bin WA\b|Western Australia/.test(t), "articles: no WA-only positioning");
+  } else if (!/lib\/(chatbox|questionnaire)\/content|lib\/faq/.test(file)) {
+    ok(!/Perth|Mandurah/.test(t), `${file}: Perth-specific wording`);
+  }
+}
+
+// --- Domain
+for (const [file, t] of Object.entries(text)) ok(!/localhost:3000|fireup/i.test(t), `${file}: stray localhost/old domain`);
+const site = text["lib/site.ts"];
+ok(site.includes("https://www.suprayield.com.au"), "canonical domain is www.suprayield.com.au");
+
+// --- Articles
+const articles = JSON.parse(text["content/property-intelligence/articles.json"]);
+const pi = text["lib/property-intelligence.ts"];
+const slugs = [...pi.matchAll(/slug: "([^"]+)"/g)].map((m) => m[1]);
+ok(articles.length === 10 && slugs.length === 10 && new Set(slugs).size === 10, "10 articles with unique slugs");
+ok(slugs.every((s) => /^[a-z0-9-]+$/.test(s) && !/perth/.test(s)), "slugs are clean and national");
+const cfg = fs.readFileSync(path.join(root, "next.config.mjs"), "utf8");
+for (const old of ["negotiation-only-buyers-agent-perth", "how-much-does-a-buyers-agent-cost-in-perth", "how-to-compare-buyers-agents-in-perth", "buying-perth-investment-property-interstate-or-overseas"]) {
+  ok(cfg.includes(old) && !slugs.includes(old), "redirect exists for old slug " + old);
+}
+ok(/permanent: true/.test(cfg), "redirects are permanent");
+for (const [i, a] of articles.entries()) {
+  const words = JSON.stringify(a).split(/\s+/).length;
+  ok(words > 350, `article ${i + 1} is not thin (${words} words)`);
+  ok(a.faq.length >= 3, `article ${i + 1} has FAQs`);
+  ok(new Set(a.faq.map((f) => f.q)).size === a.faq.length, `article ${i + 1} FAQ questions unique`);
+}
+ok(new Set(articles.map((a) => a.title)).size === articles.length, "unique article titles");
+
+// --- Anchors: every in-page link target exists
+const ids = new Set(FAQ_ITEMS.map((f) => f.id));
+for (const t of Object.values(text)) for (const m of t.matchAll(/\bid="([A-Za-z0-9_-]+)"/g)) ids.add(m[1]);
+const internal = [];
+for (const [file, t] of Object.entries(text)) {
+  if (!/\.tsx$/.test(file)) continue;
+  for (const m of t.matchAll(/(?:href|primaryHref|secondaryHref)=["'{`]+\/?#([A-Za-z0-9_-]+)/g)) internal.push([file, m[1]]);
+  for (const m of t.matchAll(/\["[^"]+",\s*"\/?#([A-Za-z0-9_-]+)"\]/g)) internal.push([file, m[1]]);
+}
+for (const [file, id] of internal) ok(ids.has(id), `${file}: anchor #${id} has a target`);
+ok(internal.length >= 10, "anchor scan found links (" + internal.length + ")");
+
+// --- Privacy: nothing in analytics calls carries answers; no secrets in source
+for (const [file, t] of Object.entries(text)) {
+  for (const m of t.matchAll(/track\(\s*"([a-z_]+)"\s*(?:,\s*\{([^}]*)\})?/g)) {
+    const payload = m[2] || "";
+    ok(!/answer|email|budget|name|brief|label|code/i.test(payload.replace(/step:\s*[^,}]+/, "")), `${file}: track(${m[1]}) payload looks sensitive: ${payload}`);
+  }
+  ok(!/(sk_live|AKIA[0-9A-Z]{12,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|calendly_api_token\s*=\s*["'][^"']+)/i.test(t), `${file}: secret-like string`);
+}
+ok(!/NEXT_PUBLIC_[A-Z_]*(TOKEN|SECRET|KEY)/.test(Object.values(text).join("\n")), "no secret in NEXT_PUBLIC_ variable");
+
+// --- Chatbox and questionnaire stay independent
+ok(!/questionnaire/i.test(text["lib/chatbox/content.ts"] + text["lib/chatbox/engine.ts"]), "chatbox does not depend on the questionnaire");
+ok(!/chatbox/i.test(text["lib/questionnaire/engine.ts"] + text["lib/questionnaire/content.ts"]), "questionnaire does not depend on the chatbox");
+ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(text["components/chatbox/Chatbox.tsx"] + text["components/questionnaire/BuyerQuestionnaire.tsx"] + text["lib/chatbox/engine.ts"] + text["lib/questionnaire/engine.ts"]), "chatbox and questionnaire make no network requests");
+ok(!/localStorage|sessionStorage|document\.cookie/.test(text["components/chatbox/Chatbox.tsx"] + text["components/questionnaire/BuyerQuestionnaire.tsx"]), "no browser storage of answers");
+
+console.log(`${checks} checks, ${fails} failed`);
+process.exitCode = fails ? 1 : 0;

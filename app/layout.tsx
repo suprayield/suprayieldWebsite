@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Mono, Archivo_Narrow } from "next/font/google";
 import "./globals.css";
 import BookingProvider from "@/components/booking/BookingProvider";
+import Chatbox from "@/components/chatbox/Chatbox";
+import { FOUNDER_NAME, IS_NON_PRODUCTION_DEPLOY, SITE_URL } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -25,24 +27,35 @@ const archivo = Archivo_Narrow({
   display: "swap",
 });
 
+const TITLE = "SupraYield | Australia-wide Buyer's Agent for Property Investors & Home Buyers";
+const DESCRIPTION =
+  "Australia-wide property buying and investment support led by Supra Mitra. Understand the numbers, uncover value and book an introductory consultation.";
+
 export const metadata: Metadata = {
-  title: "Supra Yield — Unlock Hidden Property Value",
-  description:
-    "Supra Yield sources properties with dual occupancy, subdivision, and development potential priced at single-use value. Specialist buyer's agency.",
-  keywords: [
-    "buyer's agent",
-    "dual occupancy",
-    "subdivision",
-    "property investment",
-    "off-market",
-  ],
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: "%s | SupraYield" },
+  description: DESCRIPTION,
+  applicationName: "SupraYield",
+  authors: [{ name: FOUNDER_NAME }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_AU",
+    siteName: "SupraYield",
+    url: "/",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
+  // Preview and staging deployments are never indexed.
+  robots: IS_NON_PRODUCTION_DEPLOY ? { index: false, follow: false } : { index: true, follow: true },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en-AU" className="scroll-smooth">
       <head>
         {/* Warm up connections to Calendly so the booking calendar loads faster */}
         <link rel="preconnect" href="https://assets.calendly.com" crossOrigin="anonymous" />
@@ -53,7 +66,16 @@ export default function RootLayout({
       <body
         className={`${cormorant.variable} ${dmMono.variable} ${archivo.variable} font-archivo bg-paper text-ink antialiased noise-overlay`}
       >
-        <BookingProvider>{children}</BookingProvider>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[3000] focus:bg-ink focus:px-5 focus:py-3 focus:font-mono focus:text-[0.7rem] focus:uppercase focus:tracking-[0.15em] focus:text-paper"
+        >
+          Skip to main content
+        </a>
+        <BookingProvider>
+          {children}
+          <Chatbox />
+        </BookingProvider>
       </body>
     </html>
   );

@@ -14,7 +14,7 @@ export default function FaqList({ faq }: { faq: Faq[] }) {
               <h3 className="font-archivo text-[1.05rem] font-semibold leading-snug text-ink">{f.q}</h3>
               <span
                 aria-hidden="true"
-                className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center border border-border font-mono text-sm text-gold transition-transform duration-300 group-open:rotate-45"
+                className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center border border-border font-mono text-sm text-gold-ink transition-transform duration-300 group-open:rotate-45"
               >
                 +
               </span>

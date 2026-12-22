@@ -32,11 +32,11 @@ type Meta = {
 
 const meta: Record<number, Meta> = {
   1: {
-    slug: "how-much-does-a-buyers-agent-cost-in-perth",
+    slug: "how-much-does-a-buyers-agent-cost-in-australia",
     category: "fees",
     leadCount: 1,
     motif: "chart",
-    coverAlt: "A Perth family home with a for-sale sign, representing the cost of buying with professional help",
+    coverAlt: "An Australian family home with a for-sale sign, representing the cost of buying with professional help",
     related: [9, 5, 10],
     ctaLabel: "Get a Property Checked",
     slots: [
@@ -54,7 +54,7 @@ const meta: Record<number, Meta> = {
     notes: [],
   },
   2: {
-    slug: "negotiation-only-buyers-agent-perth",
+    slug: "negotiation-only-buyers-agent",
     category: "services",
     leadCount: 2,
     motif: "keys",
@@ -102,7 +102,7 @@ const meta: Record<number, Meta> = {
     ],
   },
   4: {
-    slug: "how-to-compare-buyers-agents-in-perth",
+    slug: "how-to-compare-buyers-agents-in-australia",
     category: "services",
     leadCount: 1,
     motif: "keys",
@@ -156,19 +156,19 @@ const meta: Record<number, Meta> = {
     ],
   },
   7: {
-    slug: "buying-perth-investment-property-interstate-or-overseas",
+    slug: "buying-investment-property-interstate-or-overseas",
     category: "assessment",
     leadCount: 2,
     motif: "plan",
-    coverAlt: "Perth skyline and suburban homes, for buyers purchasing from interstate or overseas",
+    coverAlt: "An Australian city skyline and suburban homes, for buyers purchasing interstate or from overseas",
     related: [3, 2, 1],
     ctaLabel: "Tell Us What You're Looking For",
     slots: [
       {
         afterSection: 1,
         motif: "plan",
-        alt: "A Perth street with houses, illustrating the importance of local knowledge",
-        caption: "A Perth streetscape.",
+        alt: "A suburban street with houses, illustrating the importance of local knowledge",
+        caption: "A suburban streetscape.",
       },
     ],
     links: [
@@ -302,9 +302,8 @@ export const getRelated = (a: Article) => a.related.map(getArticleById);
 /* Site constants                                                      */
 /* ------------------------------------------------------------------ */
 
-/** Set NEXT_PUBLIC_SITE_URL in production. Used for canonicals, sitemap and JSON-LD. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-export const ORG_NAME = "SupraYield";
+/** Canonical origin (https://www.suprayield.com.au). Defined once in lib/site.ts. */
+export { SITE_URL, ORG_NAME } from "./site";
 
 /** In-article image n (1-based) for an article, if a file has been supplied: <slug>-<n>.jpg */
 export function slotImage(slug: string, n: number): string | null {

@@ -16,7 +16,11 @@ const config: Config = {
         "gold-light": "#d4af6a",
         sage: "#4a5c4e",
         rust: "#8b3a2a",
-        muted: "#7a7367",
+        // Darkened from #7a7367 so secondary text meets WCAG AA (4.5:1) on paper and cream.
+        muted: "#6b6458",
+        // Darker golds for text on light backgrounds (gold itself stays for fills and dark backgrounds).
+        "gold-ink": "#7a5b14",
+        "gold-deep": "#8f6f22",
         border: "#d4ccbc",
       },
       fontFamily: {

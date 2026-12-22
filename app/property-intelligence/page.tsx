@@ -14,9 +14,9 @@ import {
   featuredArticle as f,
 } from "@/lib/property-intelligence";
 
-const TITLE = "SupraYield Property Intelligence: Property Buying Guides for Western Australia";
+const TITLE = "SupraYield Property Intelligence: Australia-Wide Property Buying Guides";
 const DESCRIPTION =
-  "Practical property guides and independent insights on buyer's agent fees, property assessment, negotiation, rental potential and buying in Perth and Western Australia.";
+  "Practical property guides and independent insights on buyer's agent fees, property assessment, negotiation, rental potential and buying property across Australia. General information only.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -24,9 +24,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/property-intelligence" },
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/property-intelligence", type: "website", locale: "en_AU" },
 };
-
-const eyebrow =
-  "mb-6 flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-gold after:block after:h-px after:w-14 after:bg-gold/50 after:content-['']";
 
 export default function PropertyIntelligencePage() {
   const org = { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: ORG_NAME, url: SITE_URL };
@@ -72,7 +69,7 @@ export default function PropertyIntelligencePage() {
       <section className="relative overflow-hidden bg-paper px-6 pb-20 pt-36 lg:px-16 lg:pb-24 lg:pt-40" aria-labelledby="pi-h1">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div>
-            <p className="mb-8 flex items-center gap-4 font-mono text-[0.68rem] uppercase tracking-[0.25em] text-gold">
+            <p className="mb-8 flex items-center gap-4 font-mono text-[0.68rem] uppercase tracking-[0.25em] text-gold-ink">
               <span className="block h-px w-10 bg-gold" />
               SupraYield Property Intelligence
             </p>
@@ -81,11 +78,11 @@ export default function PropertyIntelligencePage() {
               className="mb-8 font-cormorant text-5xl font-light leading-[1.02] text-ink sm:text-6xl xl:text-7xl"
             >
               Make Better Property Decisions.{" "}
-              <em className="italic text-gold">Start With Better Information.</em>
+              <em className="italic text-gold-deep">Start With Better Information.</em>
             </h1>
             <p className="mb-10 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               Explore practical property guides, independent insights and detailed explanations designed to help you
-              understand the decisions behind buying property in Western Australia.
+              understand the decisions behind buying property anywhere in Australia.
             </p>
             <div className="flex flex-wrap items-center gap-6">
               <Link
@@ -105,7 +102,7 @@ export default function PropertyIntelligencePage() {
 
           <div className="relative">
             <ImageSlot
-              alt="Western Australian home with architectural plans overlaid, representing property research"
+              alt="Illustration of a home with architectural plans overlaid, representing property research"
               motif="plan"
               ratio="aspect-[5/4]"
               priority
@@ -114,7 +111,7 @@ export default function PropertyIntelligencePage() {
             <div className="absolute -bottom-6 left-6 bg-ink px-6 py-5 text-paper sm:left-auto sm:right-6">
               <p className="font-cormorant text-4xl font-light leading-none text-gold-light">{articles.length}</p>
               <p className="mt-1.5 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-white/55">
-                In-depth guides · Perth &amp; WA
+                In-depth guides · Australia-wide
               </p>
             </div>
           </div>

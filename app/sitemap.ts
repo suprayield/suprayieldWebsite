@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, articleHref, articles } from "@/lib/property-intelligence";
+import { articleHref, articles } from "@/lib/property-intelligence";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -10,5 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    { url: `${SITE_URL}/privacy`, changeFrequency: "yearly" as const, priority: 0.3 },
+    { url: `${SITE_URL}/disclaimer`, changeFrequency: "yearly" as const, priority: 0.3 },
   ];
 }

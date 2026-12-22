@@ -37,18 +37,30 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
   const mountedFor = useRef<string | null>(null);
   const emailRef = useRef("");
 
-  // Scroll lock, Escape, initial focus
+  // Scroll lock, Escape, initial focus, focus trap, and focus restore on close
   useEffect(() => {
     const prev = document.body.style.overflow;
+    const opener = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") return onClose();
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'),
+      ).filter((el) => el.offsetParent !== null && el.closest("[aria-hidden='true']") === null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !dialogRef.current.contains(active))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (active === last || !dialogRef.current.contains(active))) { e.preventDefault(); first.focus(); }
     };
     window.addEventListener("keydown", onKey);
     emailInputRef.current?.focus();
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      opener?.focus?.();
     };
   }, [onClose]);
 
@@ -57,8 +69,10 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
       const res = await fetch(`/api/calendly/event?uri=${encodeURIComponent(eventUri)}`);
       if (!res.ok) return;
       setDetails(await res.json());
+      // Server-side check against Calendly's API says the event is active: only now is it "confirmed".
+      track("booking_confirmed");
     } catch {
-      /* details are optional; booking is already confirmed by Calendly */
+      /* details are optional; without them the success screen stays neutral (unverified) */
     }
   }, []);
 
@@ -87,10 +101,13 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
   // 1) Start loading Calendly the moment the modal opens (email screen is already interactive).
   useEffect(() => {
     mountEmbed("");
+    const container = embedRef.current;
+    const gen = genRef;
+    const mounted = mountedFor;
     return () => {
-      genRef.current++;
-      mountedFor.current = null;
-      if (embedRef.current) embedRef.current.innerHTML = "";
+      gen.current++; // invalidate any in-flight script load for this mount
+      mounted.current = null;
+      if (container) container.innerHTML = "";
     };
   }, [mountEmbed]);
 
@@ -104,10 +121,12 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
 
   // Slow-network notice (the calendar itself is Calendly's own page; we never fake it)
   useEffect(() => {
-    setSlow(false);
     if (step !== "calendar" || loadState !== "loading") return;
     const id = setTimeout(() => setSlow(true), 10000);
-    return () => clearTimeout(id);
+    return () => {
+      clearTimeout(id);
+      setSlow(false);
+    };
   }, [step, loadState]);
 
   // Calendly postMessage events (only trusted from Calendly's origin AND our current iframe)
@@ -126,10 +145,11 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
           track("booking_time_selected");
           break;
         case "calendly.event_scheduled":
-          // Calendly itself confirmed the booking — only now do we show success.
+          // Calendly's widget reports a scheduled time. That is a client-side message, so we show neutral
+          // wording until the server-side lookup (fetchDetails) verifies the event.
           if (bookedRef.current) break;
           bookedRef.current = true;
-          track("booking_confirmed");
+          track("booking_submitted");
           setStep("success");
           if (data.payload?.event?.uri) void fetchDetails(data.payload.event.uri);
           break;
@@ -179,14 +199,14 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center font-mono text-xl text-ink/50 transition-colors hover:text-gold"
+          className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center font-mono text-xl text-ink/65 transition-colors hover:text-gold"
         >
           ×
         </button>
 
         {!CALENDLY_URL ? (
           <div className="px-8 py-16 text-center sm:px-14">
-            <p className="mb-4 font-mono text-[0.68rem] uppercase tracking-[0.25em] text-gold">Booking unavailable</p>
+            <p className="mb-4 font-mono text-[0.68rem] uppercase tracking-[0.25em] text-gold-ink">Booking unavailable</p>
             <h2 className="mb-4 font-cormorant text-3xl font-light">Online booking isn&apos;t connected yet</h2>
             <p className="text-sm leading-relaxed text-muted">
               The scheduling calendar hasn&apos;t been configured. Please check back shortly.
@@ -194,9 +214,9 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
           </div>
         ) : step === "email" ? (
           <form onSubmit={submitEmail} noValidate className="px-6 py-14 text-center sm:px-14 sm:py-16">
-            <p className="mb-5 font-mono text-[0.68rem] uppercase tracking-[0.25em] text-gold">Book a Call</p>
+            <p className="mb-5 font-mono text-[0.68rem] uppercase tracking-[0.25em] text-gold-ink">Book a Call</p>
             <h2 className="mb-4 font-cormorant text-4xl font-light leading-[1.1]">
-              Let&apos;s Schedule a <em className="italic text-gold">Conversation</em>
+              Let&apos;s Schedule a <em className="italic text-gold-deep">Conversation</em>
             </h2>
             <p className="mx-auto mb-9 max-w-sm text-[0.95rem] leading-relaxed text-muted">
               Enter your email address to see available consultation times and book a call with SupraYield.
@@ -231,8 +251,15 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
             >
               Continue to Available Times →
             </button>
-            <p className="mt-6 font-mono text-[0.6rem] tracking-[0.1em] text-ink/35">
-              No spam. Conversations are confidential.
+            <p className="mt-6 text-[0.85rem] text-muted">
+              Prefer to go straight to Calendly?{" "}
+              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-gold">
+                Open the booking page in a new tab
+              </a>
+              .
+            </p>
+            <p className="mt-3 font-mono text-[0.6rem] tracking-[0.1em] text-muted">
+              Your time is only booked once Calendly confirms it by email.
             </p>
           </form>
         ) : step === "calendar" ? (
@@ -243,17 +270,26 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
             >
               ← Change email
             </button>
-            <span className="hidden font-mono text-[0.62rem] tracking-[0.08em] text-ink/40 sm:block">{emailRef.current}</span>
+            <span className="hidden font-mono text-[0.62rem] tracking-[0.08em] text-ink/60 sm:block">{email.trim()}</span>
           </div>
         ) : (
           <div className="px-6 py-16 text-center sm:px-14">
-            <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-gold text-2xl text-gold">✓</div>
-            <h2 className="mb-4 font-cormorant text-4xl font-light">
-              Your Call Is <em className="italic text-gold">Booked!</em>
+            <div aria-hidden="true" className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-gold text-2xl text-gold-deep">{details ? "✓" : "…"}</div>
+            <h2 className="mb-4 font-cormorant text-4xl font-light" role="status">
+              {details ? (
+                <>
+                  Your Call Is <em className="italic text-gold-deep">Booked</em>
+                </>
+              ) : (
+                <>
+                  Your Time Has Been <em className="italic text-gold-deep">Submitted</em>
+                </>
+              )}
             </h2>
             <p className="mx-auto mb-8 max-w-sm text-[0.95rem] leading-relaxed text-muted">
-              Thank you for scheduling a conversation with SupraYield. Your appointment has been successfully confirmed. A
-              confirmation email and calendar invitation will be sent to your email address.
+              {details
+                ? "Calendly has confirmed your appointment. A confirmation email and calendar invitation will be sent to your email address."
+                : "Calendly has received your selected time. Your booking is confirmed once you receive Calendly's confirmation email, so please check your inbox (and spam folder)."}
             </p>
             {details && (
               <dl className="mx-auto mb-8 grid max-w-sm grid-cols-[auto_1fr] gap-x-6 gap-y-2 border border-border bg-white/50 p-5 text-left font-mono text-[0.72rem]">
@@ -316,7 +352,10 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
             )}
             {step === "calendar" && loadState === "failed" && (
               <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 bg-paper px-8 text-center">
-                <p className="text-sm text-muted">We couldn&apos;t load available times. Please check your connection and try again.</p>
+                <p className="text-sm text-muted">We couldn&apos;t load available times. Please check your connection and try again, or open the booking page directly.</p>
+                <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-ink underline underline-offset-2 decoration-gold">
+                  Open Calendly in a new tab
+                </a>
                 <button
                   onClick={() => mountEmbed(emailRef.current)}
                   className="bg-ink px-8 py-3 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-gold hover:text-ink"
