@@ -38,7 +38,7 @@ const meta: Record<number, Meta> = {
     motif: "chart",
     coverAlt: "An Australian family home with a for-sale sign, representing the cost of buying with professional help",
     related: [9, 5, 10],
-    ctaLabel: "Get a Property Checked",
+    ctaLabel: "Talk to Us About a Property",
     slots: [
       {
         afterSection: 1,
@@ -84,7 +84,7 @@ const meta: Record<number, Meta> = {
     motif: "plan",
     coverAlt: "Close inspection of a house exterior and roofline before making an offer",
     related: [7, 2, 6],
-    ctaLabel: "Get This Property Assessed",
+    ctaLabel: "Discuss a Property Assessment",
     slots: [
       {
         afterSection: 1,
@@ -108,7 +108,7 @@ const meta: Record<number, Meta> = {
     motif: "keys",
     coverAlt: "Two documents side by side being compared, representing buyer's agent proposals",
     related: [10, 9, 1],
-    ctaLabel: "Register Your Interest",
+    ctaLabel: "Talk to Us About Your Search",
     slots: [],
     links: [
       { phrase: "limited-service arrangement", to: 2 },
@@ -138,7 +138,7 @@ const meta: Record<number, Meta> = {
     motif: "floor",
     coverAlt: "A dated but structurally sound house with renovation potential",
     related: [8, 3, 7],
-    ctaLabel: "Send Us the Listing",
+    ctaLabel: "Discuss a Property You've Found",
     slots: [
       {
         afterSection: 1,
@@ -162,7 +162,7 @@ const meta: Record<number, Meta> = {
     motif: "plan",
     coverAlt: "An Australian city skyline and suburban homes, for buyers purchasing interstate or from overseas",
     related: [3, 2, 1],
-    ctaLabel: "Tell Us What You're Looking For",
+    ctaLabel: "Talk to Us About What You Need",
     slots: [
       {
         afterSection: 1,
@@ -184,7 +184,7 @@ const meta: Record<number, Meta> = {
     motif: "floor",
     coverAlt: "Home exterior with a separate entrance, illustrating a dual-income property",
     related: [6, 3, 7],
-    ctaLabel: "Send Us the Listing and Floor Plan",
+    ctaLabel: "Discuss a Listing and Floor Plan",
     slots: [
       {
         afterSection: 1,
@@ -225,7 +225,7 @@ const meta: Record<number, Meta> = {
     motif: "keys",
     coverAlt: "Several proposals arriving for a single buyer's brief, representing a buyer's agent marketplace",
     related: [4, 9, 2],
-    ctaLabel: "Register Your Interest",
+    ctaLabel: "Talk to Us About What You Want",
     slots: [],
     links: [
       {
