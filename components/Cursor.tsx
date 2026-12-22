@@ -10,6 +10,8 @@ export default function Cursor() {
   const rafRef = useRef<number>(0);
 
   useEffect(() => {
+    // Touch / coarse-pointer devices: no custom cursor at all.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const onMove = (e: MouseEvent) => {
       mouse.current = { x: e.clientX, y: e.clientY };
       if (cursorRef.current) {
@@ -41,11 +43,13 @@ export default function Cursor() {
     <>
       <div
         ref={cursorRef}
-        className="fixed w-2 h-2 bg-gold rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 transition-[width,height] duration-200"
+        aria-hidden="true"
+        className="hidden [@media(hover:hover)_and_(pointer:fine)]:block fixed w-2 h-2 bg-gold rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 transition-[width,height] duration-200"
       />
       <div
         ref={ringRef}
-        className="fixed w-8 h-8 border border-gold rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 opacity-60"
+        aria-hidden="true"
+        className="hidden [@media(hover:hover)_and_(pointer:fine)]:block fixed w-8 h-8 border border-gold rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 opacity-60"
       />
     </>
   );

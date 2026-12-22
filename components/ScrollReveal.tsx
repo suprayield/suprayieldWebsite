@@ -19,6 +19,13 @@ export default function ScrollReveal({
     const el = ref.current;
     if (!el) return;
 
+    // Reduced motion (or no IntersectionObserver): show immediately, no movement.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

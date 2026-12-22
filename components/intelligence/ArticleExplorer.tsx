@@ -44,11 +44,11 @@ export default function ArticleExplorer({
       {/* Explore topics */}
       <section id="topics" className="bg-cream px-6 py-24 lg:px-16 lg:py-28" aria-labelledby="topics-h">
         <div className="mb-14 max-w-2xl">
-          <p className="mb-6 flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-gold after:block after:h-px after:w-14 after:bg-gold/50 after:content-['']">
+          <p className="mb-6 flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-gold-ink after:block after:h-px after:w-14 after:bg-gold/50 after:content-['']">
             Explore Topics
           </p>
           <h2 id="topics-h" className="font-cormorant text-4xl font-light leading-[1.1] text-ink lg:text-5xl">
-            Start with the question <em className="italic text-gold">on your mind</em>
+            Start with the question <em className="italic text-gold-deep">on your mind</em>
           </h2>
         </div>
         <div className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
@@ -79,11 +79,11 @@ export default function ArticleExplorer({
       <section id="articles" className="scroll-mt-20 bg-paper px-6 py-24 lg:px-16 lg:py-28" aria-labelledby="articles-h">
         <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="mb-6 flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-gold after:block after:h-px after:w-14 after:bg-gold/50 after:content-['']">
+            <p className="mb-6 flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-gold-ink after:block after:h-px after:w-14 after:bg-gold/50 after:content-['']">
               All Articles
             </p>
             <h2 id="articles-h" className="font-cormorant text-4xl font-light leading-[1.1] text-ink lg:text-5xl">
-              The full <em className="italic text-gold">library</em>
+              The full <em className="italic text-gold-deep">library</em>
             </h2>
           </div>
           <div className="w-full lg:max-w-sm">
@@ -132,7 +132,7 @@ export default function ArticleExplorer({
                 setQuery("");
                 setActive("all");
               }}
-              className="font-mono text-[0.68rem] uppercase tracking-[0.15em] text-gold underline underline-offset-4"
+              className="font-mono text-[0.68rem] uppercase tracking-[0.15em] text-gold-ink underline underline-offset-4"
             >
               Clear filters
             </button>

@@ -24,23 +24,46 @@
     color: #0f0e0c;
     font-family: var(--font-archivo), sans-serif;
     overflow-x: hidden;
-    cursor: none;
   }
 
-  /* Custom cursor */
-  body * {
-    cursor: none !important;
+  /* Custom gold cursor: only for devices with a precise pointer (mouse/trackpad). Touch and
+     coarse-pointer devices keep their normal behaviour. */
+  @media (hover: hover) and (pointer: fine) {
+    body,
+    body * {
+      cursor: none !important;
+    }
+  }
+
+  /* One consistent, visible keyboard focus style (light variant on dark sections). */
+  :focus-visible {
+    outline: 2px solid #0f0e0c;
+    outline-offset: 2px;
+  }
+  .bg-ink :focus-visible,
+  .bg-sage :focus-visible {
+    outline-color: #d4af6a;
   }
 }
 
-/* Booking modal: restore the native cursor (the custom cursor can't track inside the Calendly iframe) */
+/* Dialogs (booking modal, chatbox) restore the native cursor: the custom cursor can't track inside
+   the Calendly iframe and is distracting over form controls. */
 .booking-modal,
-body .booking-modal * {
+body .booking-modal *,
+.chatbox,
+body .chatbox * {
   cursor: auto !important;
 }
-body .booking-modal button {
+body .booking-modal button,
+body .chatbox button,
+body .chatbox a,
+body .chatbox summary {
   cursor: pointer !important;
 }
+body .chatbox button:disabled {
+  cursor: not-allowed !important;
+}
+
 @keyframes bookingFade {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -87,5 +110,20 @@ body .booking-modal button {
 
   .opp-card-border:hover::before {
     transform: scaleX(1);
+  }
+}
+
+/* Respect reduced-motion preferences: no entrance animation, no smooth scrolling, no parallax-style movement. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

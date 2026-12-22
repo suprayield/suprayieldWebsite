@@ -14,7 +14,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   const openBooking = useCallback((source = "unknown") => {
-    track("book_call_click", { source });
+    track("booking_click", { source }); // opening the scheduling flow only: not a confirmed booking
     setOpen(true);
   }, []);
 

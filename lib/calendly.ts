@@ -2,7 +2,9 @@
  * Official Calendly inline-embed helpers (https://assets.calendly.com/assets/external/widget.js).
  * The widget script is loaded at most once per page, however many callers ask for it.
  */
-export const CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL?.trim() || "";
+/** The verified SupraYield introductory consultation event. Used if NEXT_PUBLIC_CALENDLY_URL is not set. */
+export const DEFAULT_CALENDLY_URL = "https://calendly.com/suprayield/suprayield-property-consultation";
+export const CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL?.trim() || DEFAULT_CALENDLY_URL;
 const WIDGET_SRC = "https://assets.calendly.com/assets/external/widget.js";
 
 declare global {

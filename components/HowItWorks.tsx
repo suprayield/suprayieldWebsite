@@ -4,33 +4,33 @@ import ScrollReveal from "./ScrollReveal";
 const steps = [
   {
     num: "01",
-    title: "Deep Market Scanning",
-    text: "We systematically screen hundreds of listings weekly using zoning data, lot dimensions, council overlays, and slope analysis — identifying properties whose listed price doesn't reflect their development ceiling.",
+    title: "Understand your brief",
+    text: "We start with your goals, budget, timing and how hands-on you want to be, so the search is shaped around you and not around a set suburb.",
   },
   {
     num: "02",
-    title: "Potential Assessment",
-    text: "Each shortlisted property is assessed for dual occupancy viability, subdivision potential, STCA development capacity, and any covenants or encumbrances that could restrict upside.",
+    title: "Screen for potential",
+    text: "Properties are screened using available information such as zoning, lot dimensions, council overlays and comparable sales, looking for places where the asking price may not reflect the potential.",
   },
   {
     num: "03",
-    title: "Financial Modelling",
-    text: "We run full feasibility models across multiple development scenarios — build cost, holding costs, end values — so you see the risk-adjusted return before you commit.",
+    title: "Test the numbers",
+    text: "Where relevant, we model purchase costs, holding costs, likely rent and improvement scenarios, including downside cases, so the assumptions are clear before you commit.",
   },
   {
     num: "04",
-    title: "Acquisition & Negotiation",
-    text: "We negotiate as your buyer's agent, leveraging market intelligence to secure the best price and conditions — often before the property reaches the open market.",
+    title: "Acquisition & negotiation",
+    text: "Support with due diligence coordination and negotiation, with clear reasoning behind each recommendation. The final decision always stays with you.",
   },
   {
     num: "05",
-    title: "Handover & Connection",
-    text: "Post-settlement, we connect you with our trusted network of town planners, architects, and project managers to help you action the strategy without delay.",
+    title: "Handover & connection",
+    text: "After settlement, we can introduce relevant professionals such as town planners, architects and project managers, where that suits your plans.",
   },
   {
     num: "06",
-    title: "Uplift Growth & Cash Flow",
-    text: "Work closely with your project manager to unlock hidden value that results in uplift in growth and cash flow ",
+    title: "Value and cash flow",
+    text: "Work with your chosen professionals on improvements that may lift value and rent. Outcomes depend on approvals, costs and the market, and are never guaranteed.",
   },
 ];
 
@@ -43,27 +43,26 @@ export default function HowItWorks() {
       {/* Left sticky */}
       <div className="lg:sticky lg:top-24">
         <ScrollReveal>
-          <p className="font-mono text-[0.65rem] tracking-[0.25em] uppercase text-gold mb-6 flex items-center gap-3 after:content-[''] after:block after:w-14 after:h-px after:bg-gold/50">
+          <p className="font-mono text-[0.65rem] tracking-[0.25em] uppercase text-gold-ink mb-6 flex items-center gap-3 after:content-[''] after:block after:w-14 after:h-px after:bg-gold/50">
             Our Methodology
           </p>
         </ScrollReveal>
         <ScrollReveal delay={100}>
           <h2 className="font-cormorant font-light text-4xl lg:text-5xl xl:text-6xl text-ink leading-[1.1] mb-6">
-            We find what others <em className="italic text-gold">overlook</em>
+            We find what others <em className="italic text-gold-deep">overlook</em>
           </h2>
         </ScrollReveal>
         <ScrollReveal delay={200}>
           <p className="text-base leading-relaxed text-muted max-w-md mb-10">
-            Most buyers and their agents look at a property as it is. We look
-            at what it can become — analysing zoning, lot dimensions, overlays,
-            and comparable approvals to find hidden potential priced out of the
-            market.
+            Most buyers look at a property as it is. I also look at what it
+            could become: checking zoning, lot dimensions, overlays and comparable
+            approvals to find potential that the asking price may not reflect.
           </p>
           <Link
-            href="#contact"
+            href="#buyer-brief"
             className="inline-block bg-ink text-paper font-mono text-[0.72rem] tracking-[0.18em] uppercase px-10 py-4 no-underline hover:bg-gold hover:text-ink transition-colors duration-200"
           >
-            See Some Projects
+            Build your buyer brief
           </Link>
         </ScrollReveal>
       </div>

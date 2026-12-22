@@ -127,7 +127,7 @@ export default function ImageSlot({
         <Motif motif={motif} />
       </svg>
       {label && (
-        <span className="absolute left-4 top-4 bg-paper/90 px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.15em] text-gold">
+        <span className="absolute left-4 top-4 bg-paper/90 px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.15em] text-gold-ink">
           {label}
         </span>
       )}

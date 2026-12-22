@@ -76,7 +76,7 @@ export default function ArticleBody({ article }: { article: Article }) {
         if (notes.has(b.text)) {
           return (
             <aside key={key} className="my-8 border-l-2 border-gold bg-cream px-6 py-5 text-[0.98rem] leading-relaxed text-ink/80">
-              <span className="mb-1 block font-mono text-[0.6rem] uppercase tracking-[0.2em] text-gold">Please note</span>
+              <span className="mb-1 block font-mono text-[0.6rem] uppercase tracking-[0.2em] text-gold-ink">Please note</span>
               {withLinks(b.text, article, used)}
             </aside>
           );
