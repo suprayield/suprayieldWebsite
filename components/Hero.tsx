@@ -95,7 +95,7 @@ export default function Hero() {
         </div>
 
         {/* Coverage card (replaces an unverified "latest acquisition" figure) */}
-        <div className="absolute bottom-16 -left-12 bg-paper p-6 w-72 shadow-2xl z-10">
+        <div className="absolute bottom-16 left-8 bg-paper p-6 w-72 shadow-2xl z-10">
           <p className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-gold-ink mb-3">Australia-wide search</p>
           <p className="font-cormorant text-2xl font-semibold text-ink leading-tight">All states and territories</p>
           <ul className="mt-4 flex flex-wrap gap-1.5 list-none">
