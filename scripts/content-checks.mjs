@@ -78,6 +78,8 @@ for (const [file, t] of Object.entries(text)) {
 
 ok(!/process\.env\.NEXT_PUBLIC_CALENDLY/.test(Object.values(text).join("")), "booking address is not read from the environment");
 
+ok(!Object.entries(text).some(([f, t]) => /^(components|lib)\//.test(f) && /API_TOKEN/.test(t)), "no API token is referenced in browser code");
+
 // --- Domain
 for (const [file, t] of Object.entries(text)) ok(!/localhost:3000|fireup/i.test(t), `${file}: stray localhost/old domain`);
 const site = text["lib/site.ts"];
