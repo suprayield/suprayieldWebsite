@@ -1,30 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
+import Wordmark from "@/components/Wordmark";
+import { useSupra } from "@/components/supra/SupraProvider";
 
-const LINKS: [string, string][] = [
-  ["How It Works", "/#how"],
-  ["Opportunities", "/#opportunities"],
-  ["Buyer Stories", "/#stories"],
-  ["FAQs", "/#faq"],
-  ["About", "/#about"],
-  ["Property Intelligence", "/property-intelligence"],
+const LINKS = [
+  { label: "How It Works", href: "/#how", section: "how" },
+  { label: "Opportunities", href: "/#opportunities", section: "opportunities" },
+  { label: "Scenarios", href: "/#stories", section: "stories" },
+  { label: "About", href: "/#about", section: "about" },
+  { label: "Property Intelligence", href: "/property-intelligence", section: null },
 ];
+/** Extra entries for the mobile menu, where there is room. */
+const MOBILE_LINKS = [...LINKS, { label: "FAQs", href: "/#faq", section: "faq" }];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [section, setSection] = useState("");
   const { openBooking } = useBooking();
+  const { setOpen: setChatOpen } = useSupra();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      // The active section is the last one whose top has passed the middle of the screen.
+      let current = "";
+      for (const el of document.querySelectorAll<HTMLElement>("main section[id]")) {
+        if (el.getBoundingClientRect().top <= window.innerHeight * 0.5) current = el.id;
+      }
+      setSection(current);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   // Escape closes the mobile menu and returns focus to its button.
   useEffect(() => {
@@ -39,65 +54,68 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
+  const isActive = (link: (typeof LINKS)[number]) =>
+    link.section ? pathname === "/" && section === link.section : pathname.startsWith(link.href);
+
   return (
     <nav
       aria-label="Main"
-      className={`fixed top-0 left-0 right-0 z-[500] transition-all duration-300 ${
-        scrolled || menuOpen ? "bg-paper/95 backdrop-blur-sm shadow-sm" : ""
+      className={`fixed inset-x-0 top-0 z-[500] border-b transition-colors duration-300 ${
+        scrolled || menuOpen ? "border-border bg-paper/95 backdrop-blur" : "border-transparent"
       }`}
     >
-      <div className="flex justify-between items-center gap-4 px-6 lg:px-12 xl:px-16 py-5 lg:py-6">
-        <Link href="/" className="font-cormorant text-2xl font-light tracking-widest text-ink no-underline">
-          Supra<span className="text-gold-deep italic">Yield</span>
-        </Link>
+      <div className="container-site flex h-[76px] items-center justify-between gap-4 max-[359px]:gap-2">
+        <Wordmark />
 
-        <ul className="hidden lg:flex gap-7 xl:gap-9 list-none">
-          {LINKS.map(([label, href]) => (
-            <li key={label}>
+        <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
+          {LINKS.map((link) => (
+            <li key={link.label}>
               <Link
-                href={href}
-                className="font-mono text-[0.66rem] tracking-[0.14em] uppercase text-ink/70 no-underline hover:text-gold-ink transition-colors duration-200"
+                href={link.href}
+                aria-current={isActive(link) ? (link.section ? "location" : "page") : undefined}
+                className="relative py-2 text-[0.78rem] font-medium tracking-[0.02em] text-ink/75 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:text-ink hover:after:scale-x-100 aria-[current]:text-ink aria-[current]:after:scale-x-100"
               >
-                {label}
+                {link.label}
               </Link>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <button
+            id="ask-supra"
             type="button"
-            onClick={() => openBooking("navbar")}
-            className="font-mono text-[0.66rem] tracking-[0.14em] uppercase bg-ink text-paper px-4 sm:px-5 py-2.5 min-h-[44px] hover:bg-gold hover:text-ink transition-colors duration-200"
+            aria-haspopup="dialog"
+            onClick={() => { setMenuOpen(false); setChatOpen(true); }}
+            className="flex h-11 items-center whitespace-nowrap rounded-full border border-gold px-3.5 max-[359px]:px-2.5 text-[0.8rem] font-semibold text-ink transition-colors hover:bg-gold"
           >
-            Book a Call
+            Ask<span className="max-sm:hidden">&nbsp;Supra</span>
+          </button>
+          <button type="button" onClick={() => openBooking("navbar")} className="btn-primary !min-h-[44px] whitespace-nowrap !px-4 max-[359px]:!px-3 sm:!px-5">
+            <span>Book<span className="max-[389px]:hidden"> a Call</span></span>
           </button>
           <button
             ref={toggleRef}
             type="button"
-            className="lg:hidden flex h-11 w-11 items-center justify-center border border-border text-ink"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-ink lg:hidden"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((v) => !v)}
           >
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
             </svg>
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <ul id="mobile-menu" className="lg:hidden list-none border-t border-border bg-paper px-6 pb-6 pt-2">
-          {LINKS.map(([label, href]) => (
-            <li key={label} className="border-b border-border/70 last:border-0">
-              <Link
-                href={href}
-                onClick={() => setMenuOpen(false)}
-                className="block min-h-[48px] py-3.5 font-mono text-[0.72rem] tracking-[0.14em] uppercase text-ink no-underline"
-              >
-                {label}
+        <ul id="mobile-menu" className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-border bg-paper px-5 pb-6 pt-2 lg:hidden">
+          {MOBILE_LINKS.map((link) => (
+            <li key={link.label} className="border-b border-border last:border-0">
+              <Link href={link.href} onClick={() => setMenuOpen(false)} className="flex min-h-[52px] items-center font-display text-2xl text-ink">
+                {link.label}
               </Link>
             </li>
           ))}

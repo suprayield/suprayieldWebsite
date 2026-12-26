@@ -17,13 +17,12 @@ import type { QAction, QState } from "@/lib/questionnaire/types";
  */
 
 const OPTION =
-  "w-full min-h-[48px] border border-border bg-paper px-5 py-3 text-left text-[0.95rem] leading-snug text-ink transition-colors duration-200 " +
+  "w-full min-h-[48px] rounded-xl border border-border bg-ivory px-5 py-3 text-left text-[0.95rem] leading-snug text-ink transition-colors duration-200 " +
   "hover:border-gold hover:bg-cream focus-visible:border-gold focus-visible:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink " +
   "aria-pressed:border-ink aria-pressed:bg-cream";
-const PRIMARY =
-  "bg-ink px-8 py-4 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-paper transition-colors duration-200 hover:bg-gold hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+const PRIMARY = "btn-primary";
 const TEXT_BTN =
-  "min-h-[44px] px-1 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-muted underline-offset-4 transition-colors hover:text-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:no-underline";
+  "min-h-[44px] px-1 font-sans font-semibold text-[0.66rem] uppercase tracking-[0.14em] text-muted underline-offset-4 transition-colors hover:text-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:no-underline";
 
 const reducer = (s: QState, a: QAction) => reduce(s, a);
 
@@ -86,15 +85,13 @@ export default function BuyerQuestionnaire() {
   };
 
   return (
-    <section id="buyer-brief" aria-labelledby="brief-heading" className="bg-cream px-6 py-28 lg:px-16 lg:py-32">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+    <section id="buyer-brief" aria-labelledby="brief-heading" className="section scroll-mt-16 border-t border-border bg-cream">
+      <div className="container-site grid grid-cols-1 items-start gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div className="lg:sticky lg:top-28">
           <ScrollReveal>
-            <p className="mb-6 flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-gold-ink after:block after:h-px after:w-14 after:bg-gold/50 after:content-['']">
-              Your buyer brief
-            </p>
-            <h2 id="brief-heading" className="mb-6 font-cormorant text-4xl font-light leading-[1.1] text-ink lg:text-5xl">
-              Seven quick questions. <em className="italic text-gold-deep">Then we talk.</em>
+            <p className="eyebrow mb-5">Your buyer brief</p>
+            <h2 id="brief-heading" className="h-section mb-6">
+              Seven quick questions. <em className="text-gold-deep">Then we talk.</em>
             </h2>
             <p className="mb-5 max-w-md text-base leading-relaxed text-muted">
               Tell me what you are looking for and I&apos;ll have a clearer picture before we speak. A few quick questions first. Then we can talk one to one.
@@ -107,12 +104,12 @@ export default function BuyerQuestionnaire() {
           </ScrollReveal>
         </div>
 
-        <div className="border border-border bg-paper shadow-sm" role="region" aria-label="Buyer questionnaire">
-          <div className="flex items-center justify-between bg-ink px-6 py-4 text-paper">
-            <p className="font-cormorant text-xl font-light tracking-widest">
+        <div className="overflow-hidden rounded-3xl border border-border bg-ivory shadow-card" role="region" aria-label="Buyer questionnaire">
+          <div className="on-dark flex items-center justify-between bg-ink px-6 py-4 text-paper">
+            <p className="font-display text-xl tracking-widest">
               Supra<span className="italic text-gold">Yield</span>
             </p>
-            <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-paper/80">
+            <p className="font-sans font-semibold text-[0.68rem] uppercase tracking-[0.18em] text-paper/80">
               {view === "brief" ? (complete ? "Your brief" : "Brief so far") : `Question ${step + 1} of ${TOTAL}`}
             </p>
           </div>
@@ -133,13 +130,13 @@ export default function BuyerQuestionnaire() {
               <>
                 {prevLabel && (
                   <div className="mb-5 flex justify-end">
-                    <p className="max-w-[85%] bg-ink px-4 py-2 text-[0.85rem] leading-snug text-paper">
+                    <p className="max-w-[85%] rounded-2xl rounded-br-md bg-ink px-4 py-2 text-[0.85rem] leading-snug text-paper">
                       <span className="sr-only">Your previous answer: </span>
                       {prevLabel}
                     </p>
                   </div>
                 )}
-                <h3 ref={headingRef} tabIndex={-1} className="mb-2 font-cormorant text-3xl font-light leading-[1.15] text-ink outline-none sm:text-[2.1rem]">
+                <h3 ref={headingRef} tabIndex={-1} className="mb-2 font-display text-3xl leading-[1.15] text-ink outline-none sm:text-[2.1rem]">
                   {q.prompt}
                 </h3>
                 {q.hint && <p className="mb-6 text-[0.88rem] text-muted">{q.hint}</p>}
@@ -160,17 +157,17 @@ export default function BuyerQuestionnaire() {
               </>
             ) : (
               <>
-                <h3 ref={headingRef} tabIndex={-1} className="mb-3 font-cormorant text-3xl font-light leading-[1.15] text-ink outline-none sm:text-[2.1rem]">
+                <h3 ref={headingRef} tabIndex={-1} className="mb-3 font-display text-3xl leading-[1.15] text-ink outline-none sm:text-[2.1rem]">
                   {complete ? COMPLETION_HEADLINE : "Here's your brief so far."}
                 </h3>
                 <p className="mb-6 text-[0.95rem] leading-relaxed text-muted">
                   {complete ? completionLine(answers) : "You can book now or keep answering. Only the questions you answered are shown."} {NO_OBLIGATION}
                 </p>
 
-                <dl className="mb-6 divide-y divide-border border border-border">
+                <dl className="mb-6 divide-y divide-border rounded-xl border border-border">
                   {lines.map((l) => (
                     <div key={l.key} className="flex items-start justify-between gap-4 px-4 py-3 text-[0.92rem]">
-                      <dt className="w-28 flex-shrink-0 font-mono text-[0.62rem] uppercase tracking-[0.15em] text-muted sm:w-32">{l.label}</dt>
+                      <dt className="w-28 flex-shrink-0 font-sans font-semibold text-[0.68rem] uppercase tracking-[0.15em] text-muted sm:w-32">{l.label}</dt>
                       <dd className="flex-1 text-ink">{l.value}</dd>
                       <dd>
                         <button type="button" className={TEXT_BTN} onClick={() => dispatch({ type: "edit", key: l.key })} aria-label={`Edit ${l.label}`}>
@@ -185,7 +182,7 @@ export default function BuyerQuestionnaire() {
                   <button type="button" className={PRIMARY} onClick={() => openBooking("questionnaire")}>
                     Choose a time on Calendly
                   </button>
-                  <button type="button" onClick={copy} className="border border-ink px-8 py-[0.95rem] font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                  <button type="button" onClick={copy} className="btn-secondary">
                     Copy my buyer brief
                   </button>
                 </div>

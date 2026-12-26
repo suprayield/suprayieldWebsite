@@ -192,30 +192,30 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label="Book a call with SupraYield"
-        className={`relative w-full bg-paper text-ink shadow-2xl max-h-[100dvh] sm:max-h-[92vh] overflow-y-auto overflow-x-hidden transition-[max-width] duration-300 ${
+        className={`relative w-full bg-paper text-ink shadow-2xl sm:rounded-3xl max-h-[100dvh] sm:max-h-[92vh] overflow-y-auto overflow-x-hidden transition-[max-width] duration-300 ${
           step === "calendar" ? "sm:max-w-[1000px]" : "sm:max-w-[520px]"
         }`}
       >
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center font-mono text-xl text-ink/65 transition-colors hover:text-gold"
+          className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center font-sans font-semibold text-xl text-ink/65 transition-colors hover:text-gold"
         >
           ×
         </button>
 
         {!CALENDLY_URL ? (
           <div className="px-8 py-16 text-center sm:px-14">
-            <p className="mb-4 font-mono text-[0.68rem] uppercase tracking-[0.25em] text-gold-ink">Booking unavailable</p>
-            <h2 className="mb-4 font-cormorant text-3xl font-light">Online booking isn&apos;t connected yet</h2>
+            <p className="mb-4 font-sans font-semibold text-[0.68rem] uppercase tracking-[0.25em] text-gold-ink">Booking unavailable</p>
+            <h2 className="mb-4 font-display text-3xl">Online booking isn&apos;t connected yet</h2>
             <p className="text-sm leading-relaxed text-muted">
               The scheduling calendar hasn&apos;t been configured. Please check back shortly.
             </p>
           </div>
         ) : step === "email" ? (
           <form onSubmit={submitEmail} noValidate className="px-6 py-14 text-center sm:px-14 sm:py-16">
-            <p className="mb-5 font-mono text-[0.68rem] uppercase tracking-[0.25em] text-gold-ink">Book a Call</p>
-            <h2 className="mb-4 font-cormorant text-4xl font-light leading-[1.1]">
+            <p className="mb-5 font-sans font-semibold text-[0.68rem] uppercase tracking-[0.25em] text-gold-ink">Book a Call</p>
+            <h2 className="mb-4 font-display text-4xl leading-[1.1]">
               Let&apos;s Schedule a <em className="italic text-gold-deep">Conversation</em>
             </h2>
             <p className="mx-auto mb-9 max-w-sm text-[0.95rem] leading-relaxed text-muted">
@@ -238,16 +238,16 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
               placeholder="Your email address"
               aria-invalid={!!error}
               aria-describedby={error ? "booking-email-error" : undefined}
-              className={`mb-3 w-full border bg-white/60 px-5 py-4 font-mono text-[0.8rem] tracking-[0.05em] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-gold ${
+              className={`mb-3 w-full rounded-full border bg-white/60 px-5 py-4 font-sans font-semibold text-[0.8rem] tracking-[0.05em] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-gold ${
                 error ? "border-rust" : "border-border"
               }`}
             />
-            <p id="booking-email-error" role="alert" className="mb-3 min-h-[1.25rem] text-left font-mono text-[0.68rem] text-rust">
+            <p id="booking-email-error" role="alert" className="mb-3 min-h-[1.25rem] text-left font-sans font-semibold text-[0.68rem] text-rust">
               {error}
             </p>
             <button
               type="submit"
-              className="w-full bg-ink px-8 py-4 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-paper transition-colors duration-200 hover:bg-gold hover:text-ink"
+              className="w-full rounded-full bg-ink px-8 py-4 font-sans font-semibold text-[0.72rem] uppercase tracking-[0.16em] text-paper transition-colors duration-200 hover:bg-gold hover:text-ink"
             >
               Continue to Available Times →
             </button>
@@ -258,7 +258,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
               </a>
               .
             </p>
-            <p className="mt-3 font-mono text-[0.6rem] tracking-[0.1em] text-muted">
+            <p className="mt-3 font-sans font-semibold text-[0.68rem] tracking-[0.1em] text-muted">
               Your time is only booked once Calendly confirms it by email.
             </p>
           </form>
@@ -266,16 +266,16 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
           <div className="flex items-center justify-between border-b border-border px-5 py-3 pr-16">
             <button
               onClick={() => setStep("email")}
-              className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink/60 transition-colors hover:text-gold"
+              className="font-sans font-semibold text-[0.68rem] uppercase tracking-[0.14em] text-ink/60 transition-colors hover:text-gold"
             >
               ← Change email
             </button>
-            <span className="hidden font-mono text-[0.62rem] tracking-[0.08em] text-ink/60 sm:block">{email.trim()}</span>
+            <span className="hidden font-sans font-semibold text-[0.68rem] tracking-[0.08em] text-ink/60 sm:block">{email.trim()}</span>
           </div>
         ) : (
           <div className="px-6 py-16 text-center sm:px-14">
             <div aria-hidden="true" className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-gold text-2xl text-gold-deep">{details ? "✓" : "…"}</div>
-            <h2 className="mb-4 font-cormorant text-4xl font-light" role="status">
+            <h2 className="mb-4 font-display text-4xl" role="status">
               {details ? (
                 <>
                   Your Call Is <em className="italic text-gold-deep">Booked</em>
@@ -292,7 +292,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
                 : "Calendly has received your selected time. Your booking is confirmed once you receive Calendly's confirmation email, so please check your inbox (and spam folder)."}
             </p>
             {details && (
-              <dl className="mx-auto mb-8 grid max-w-sm grid-cols-[auto_1fr] gap-x-6 gap-y-2 border border-border bg-white/50 p-5 text-left font-mono text-[0.72rem]">
+              <dl className="mx-auto mb-8 grid max-w-sm grid-cols-[auto_1fr] gap-x-6 gap-y-2 border border-border bg-white/50 p-5 text-left font-sans font-semibold text-[0.72rem]">
                 <dt className="text-muted">Date</dt>
                 <dd>{fmt(details.start, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</dd>
                 <dt className="text-muted">Time</dt>
@@ -305,7 +305,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
             )}
             <button
               onClick={onClose}
-              className="bg-ink px-9 py-4 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-paper transition-colors duration-200 hover:bg-gold hover:text-ink"
+              className="rounded-full bg-ink px-9 py-4 font-sans font-semibold text-[0.72rem] uppercase tracking-[0.16em] text-paper transition-colors duration-200 hover:bg-gold hover:text-ink"
             >
               Back to SupraYield
             </button>
@@ -340,7 +340,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
                     ))}
                   </div>
                 </div>
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+                <p className="font-sans font-semibold text-[0.7rem] uppercase tracking-[0.2em] text-muted">
                   Preparing available appointment times…
                 </p>
                 {slow && (
@@ -358,7 +358,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
                 </a>
                 <button
                   onClick={() => mountEmbed(emailRef.current)}
-                  className="bg-ink px-8 py-3 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-gold hover:text-ink"
+                  className="rounded-full bg-ink px-8 py-3 font-sans font-semibold text-[0.7rem] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-gold hover:text-ink"
                 >
                   Try again
                 </button>

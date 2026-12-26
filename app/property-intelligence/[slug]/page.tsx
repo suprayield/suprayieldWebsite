@@ -105,10 +105,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <article>
         {/* Header */}
-        <header className="bg-paper px-6 pb-12 pt-32 lg:px-16 lg:pt-36">
+        <header className="bg-paper gutter pb-12 pt-32 lg:pt-36">
           <div className="mx-auto max-w-4xl">
             <nav aria-label="Breadcrumb" className="mb-10">
-              <ol className="flex flex-wrap items-center gap-2 font-mono text-[0.64rem] uppercase tracking-[0.14em] text-muted">
+              <ol className="flex flex-wrap items-center gap-2 font-sans font-semibold text-[0.68rem] uppercase tracking-[0.14em] text-muted">
                 <li>
                   <Link href="/" className="no-underline transition-colors hover:text-gold">
                     Home
@@ -127,12 +127,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </ol>
             </nav>
 
-            <p className="mb-6 flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.2em]">
+            <p className="mb-6 flex items-center gap-3 font-sans font-semibold text-[0.68rem] uppercase tracking-[0.2em]">
               <span className="text-gold-ink">{cat}</span>
               <span className="text-ink/30" aria-hidden="true">/</span>
               <span className="text-muted">{a.readingMinutes} min read</span>
             </p>
-            <h1 className="mb-8 font-cormorant text-4xl font-light leading-[1.08] text-ink sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="mb-8 font-display text-4xl leading-[1.08] text-ink sm:text-5xl lg:text-[3.6rem]">
               {a.title}
             </h1>
             <div className="mb-10 max-w-3xl space-y-3 border-l-2 border-gold pl-6 text-[1.15rem] leading-relaxed text-ink/75 sm:text-[1.25rem]">
@@ -141,7 +141,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
             <div className="flex flex-col gap-5 border-y border-border py-5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-muted">
+              <p className="font-sans font-semibold text-[0.68rem] uppercase tracking-[0.16em] text-muted">
                 By <span className="text-ink">{ORG_NAME}</span> · Property Intelligence
               </p>
               <ShareBar title={a.title} />
@@ -150,7 +150,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </header>
 
         {/* Cover */}
-        <div className="bg-paper px-6 lg:px-16">
+        <div className="bg-paper gutter ">
           <div className="mx-auto max-w-6xl">
             <ImageSlot
               src={a.cover}
@@ -165,11 +165,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
 
         {/* Body + sticky contents */}
-        <div className="bg-paper px-6 pb-24 pt-16 lg:px-16 lg:pt-20">
+        <div className="bg-paper gutter pb-24 pt-16 lg:pt-20">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 lg:grid-cols-[13rem_minmax(0,45rem)] lg:justify-center lg:gap-20">
             <aside className="hidden lg:block">
               <nav aria-label="In this article" className="sticky top-28">
-                <p className="mb-5 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-gold-ink">In this article</p>
+                <p className="mb-5 font-sans font-semibold text-[0.68rem] uppercase tracking-[0.2em] text-gold-ink">In this article</p>
                 <ol className="space-y-3 border-l border-border">
                   {toc.map((t) => (
                     <li key={t.id}>
@@ -194,19 +194,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       </article>
 
       {/* Related */}
-      <section className="bg-cream px-6 py-24 lg:px-16" aria-labelledby="related-h">
+      <section className="bg-cream gutter py-24 " aria-labelledby="related-h">
         <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-6 flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-gold-ink after:block after:h-px after:w-14 after:bg-gold/50 after:content-['']">
+            <p className="mb-6 flex items-center gap-3 font-sans font-semibold text-[0.65rem] uppercase tracking-[0.25em] text-gold-ink after:block after:h-px after:w-14 after:bg-gold/50 after:content-['']">
               Keep Reading
             </p>
-            <h2 id="related-h" className="font-cormorant text-4xl font-light leading-[1.1] text-ink lg:text-5xl">
+            <h2 id="related-h" className="font-display text-4xl leading-[1.1] text-ink lg:text-5xl">
               Related <em className="italic text-gold-deep">articles</em>
             </h2>
           </div>
           <Link
             href="/property-intelligence"
-            className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink no-underline transition-colors hover:text-gold"
+            className="font-sans font-semibold text-[0.68rem] uppercase tracking-[0.16em] text-ink no-underline transition-colors hover:text-gold"
           >
             ← All Property Intelligence
           </Link>

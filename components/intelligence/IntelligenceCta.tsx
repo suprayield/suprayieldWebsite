@@ -1,3 +1,4 @@
+import { COVERAGE_LINE, FEES_LINE, OBLIGATION_LINE, SERVICES_LINE } from "@/lib/business";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -31,27 +32,30 @@ export default function IntelligenceCta({
 }: Props) {
   const inner = (
     <div className="relative z-10 mx-auto max-w-3xl text-center">
-      <p className="mb-6 font-mono text-[0.68rem] uppercase tracking-[0.25em] text-gold">{eyebrow}</p>
-      <h2 className="mb-6 font-cormorant text-4xl font-light leading-[1.1] text-paper lg:text-5xl">{heading}</h2>
+      <p className="mb-6 font-sans font-semibold text-[0.68rem] uppercase tracking-[0.25em] text-gold">{eyebrow}</p>
+      <h2 className="mb-6 font-display text-4xl leading-[1.1] text-paper lg:text-5xl">{heading}</h2>
       {paragraphs.map((p) => (
         <p key={p} className="mx-auto mb-4 max-w-xl text-base leading-relaxed text-white/60">
           {p}
         </p>
       ))}
+      <p className="mb-6 text-[0.9rem] leading-relaxed text-paper/70">
+        {COVERAGE_LINE} {SERVICES_LINE} {FEES_LINE} {OBLIGATION_LINE}
+      </p>
       {tagline && (
-        <p className="mx-auto mb-2 mt-8 max-w-xl font-cormorant text-2xl italic leading-snug text-gold-light">{tagline}</p>
+        <p className="mx-auto mb-2 mt-8 max-w-xl font-display text-2xl italic leading-snug text-gold-light">{tagline}</p>
       )}
       <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
         <Link
           href={primaryHref}
-          className="bg-gold px-9 py-4 font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-ink no-underline transition-colors duration-200 hover:bg-gold-light"
+          className="btn-gold"
         >
           {primaryLabel}
         </Link>
         {secondaryLabel && (
           <Link
             href={secondaryHref}
-            className="border border-white/25 px-9 py-4 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-paper no-underline transition-colors duration-200 hover:border-gold hover:text-gold"
+            className="btn border border-white/25 text-paper hover:border-gold hover:text-gold-light"
           >
             {secondaryLabel}
           </Link>
@@ -61,7 +65,7 @@ export default function IntelligenceCta({
   );
 
   if (variant === "inline") {
-    return <section className="mt-20 bg-ink px-6 py-16 sm:px-12">{inner}</section>;
+    return <section className="on-dark mt-20 rounded-3xl bg-ink px-6 py-16 sm:px-12">{inner}</section>;
   }
-  return <section className="bg-ink px-6 py-28 lg:px-16 lg:py-36">{inner}</section>;
+  return <section className="on-dark bg-ink px-6 py-28 lg:px-16 lg:py-36">{inner}</section>;
 }

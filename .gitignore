@@ -4,3 +4,7 @@ pnpm-lock.yaml
 
 .vercel
 .env*
+
+# internal owner-review notes never go in this public repository
+content/owner-review/
+*.tsbuildinfo

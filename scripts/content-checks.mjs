@@ -46,9 +46,34 @@ for (const [file, t] of Object.entries(text)) {
     const hits = [...t.matchAll(/.{30}Perth.{20}/g)].map((m) => m[0]);
     ok(hits.every((h) => /Sydney, Melbourne, Perth, Brisbane/.test(h)), "articles: Perth only in the list of home cities: " + hits.join(" | "));
     ok(!/\bWA licensing|\bin WA\b|Western Australia/.test(t), "articles: no WA-only positioning");
-  } else if (!/lib\/(chatbox|questionnaire)\/content|lib\/faq/.test(file)) {
+  } else if (!/lib\/questionnaire\/content|lib\/faq|lib\/supra\//.test(file)) {
     ok(!/Perth|Mandurah/.test(t), `${file}: Perth-specific wording`);
   }
+}
+
+// --- Naming and unconfirmed self-descriptions (specification OV-03, OV-04)
+for (const [file, t] of Object.entries(text)) {
+  if (!/supra/i.test(file)) ok(!/(with|ask|contact|call) Supra(?!\s?Mitra|Yield|Chat|Provider|Dock)\b/.test(t), `${file}: "Supra" alone means the assistant, not the person`);
+  ok(!/property investor(?!s)[^"]{0,3}(&apos;|')s perspective|buyer(&apos;|')s agent &amp; property investor/.test(t), `${file}: unconfirmed credential`);
+}
+ok(/Buyer's Agent/.test(text["app/layout.tsx"]), "site title describes the confirmed buyer's agency");
+ok(!/label: "Results"|\["Results"/.test(text["components/Navbar.tsx"] + text["components/Footer.tsx"]), "scenarios are not labelled as results");
+
+ok(!fs.existsSync("content/owner-review/removed-unverified-content.md"), "owner-review notes are not in the public repository");
+
+// --- Confirmed facts stay consistent; licensing stays unclaimed
+for (const [file, t] of Object.entries(text)) {
+  ok(!/\b(we are|SupraYield is|I am|I'm)\s+(a\s+)?(fully\s+)?(licensed|registered|accredited)\b|\bLic\.? ?(No\.?)? ?\d{4,}|licen[cs]e (number|no\.)\s*:?\s*\d|\blicensed buyer(&apos;|')?s agen(t|cy)\b/i.test(t), `${file}: unverified licensing claim`);
+  ok(!/Fees are not published|fees? (is|are) fixed|\bfree consultation\b/i.test(t), `${file}: fee wording conflicts with "depends on scope"`);
+}
+
+// --- The one supplied licence, stated accurately and only that one
+{
+  const all = Object.values(text).join("\n");
+  ok((all.match(/\bRA\d{4,}/g) ?? []).every((n) => n === "RA86738"), "only the supplied licence number appears");
+  ok(!/Australia-wide (real estate )?(agent )?licen[cs]e|licen[cs]ed Australia-wide|SupraYield('s)? (company )?licen[cs]e (number|RA)|SupraYield (is|holds) (a )?licen[cs]/i.test(all), "licence is not presented as company or national");
+  ok(text["lib/business.ts"].includes('holder: "Supratik (Supra) Mitra"'), "licence holder shown with legal and professional name");
+  ok(new Date() <= new Date("2029-03-11T23:59:59+08:00"), "published licence is past its expiry date: update or remove it");
 }
 
 // --- Domain
@@ -97,11 +122,18 @@ for (const [file, t] of Object.entries(text)) {
 }
 ok(!/NEXT_PUBLIC_[A-Z_]*(TOKEN|SECRET|KEY)/.test(Object.values(text).join("\n")), "no secret in NEXT_PUBLIC_ variable");
 
-// --- Chatbox and questionnaire stay independent
-ok(!/questionnaire/i.test(text["lib/chatbox/content.ts"] + text["lib/chatbox/engine.ts"]), "chatbox does not depend on the questionnaire");
-ok(!/chatbox/i.test(text["lib/questionnaire/engine.ts"] + text["lib/questionnaire/content.ts"]), "questionnaire does not depend on the chatbox");
-ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(text["components/chatbox/Chatbox.tsx"] + text["components/questionnaire/BuyerQuestionnaire.tsx"] + text["lib/chatbox/engine.ts"] + text["lib/questionnaire/engine.ts"]), "chatbox and questionnaire make no network requests");
-ok(!/localStorage|sessionStorage|document\.cookie/.test(text["components/chatbox/Chatbox.tsx"] + text["components/questionnaire/BuyerQuestionnaire.tsx"]), "no browser storage of answers");
+// --- Supra assistant: independent of the questionnaire, local only, no AI or external services
+const supra = Object.entries(text).filter(([f]) => /^(lib|components)\/supra\//.test(f));
+const supraText = supra.map(([, t]) => t).join("\n");
+const quiz = text["components/questionnaire/BuyerQuestionnaire.tsx"] + text["lib/questionnaire/engine.ts"] + text["lib/questionnaire/content.ts"];
+ok(supra.length >= 15, "assistant source found (" + supra.length + " files)");
+ok(!/questionnaire\//i.test(supraText), "assistant does not depend on the questionnaire");
+ok(!/supra\//i.test(quiz), "questionnaire does not depend on the assistant");
+ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(supraText + quiz), "assistant and questionnaire make no network requests");
+ok(!/localStorage|sessionStorage|indexedDB|document\.cookie/.test(supraText + quiz), "no browser storage of answers");
+ok(!/dangerouslySetInnerHTML|innerHTML|eval\(|new Function/.test(supraText), "visitor text is never treated as markup or code");
+const pkg = fs.readFileSync(path.join(root, "package.json"), "utf8");
+ok(!/openai|anthropic|@google\/gen|langchain|"ai"|botpress|dialogflow|intercom/i.test(pkg + supraText), "no AI or chatbot service");
 
 console.log(`${checks} checks, ${fails} failed`);
 process.exitCode = fails ? 1 : 0;

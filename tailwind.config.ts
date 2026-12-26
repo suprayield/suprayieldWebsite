@@ -1,47 +1,38 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: "#0f0e0c",
-        paper: "#f5f1ea",
-        cream: "#ede8de",
-        gold: "#b8923a",
-        "gold-light": "#d4af6a",
-        sage: "#4a5c4e",
+        ink: "#171713",
+        charcoal: "#23231d",
+        paper: "#f5f2e9",
+        cream: "#ece7d9",
+        ivory: "#fcfbf7",
+        gold: "#b99a52",
+        "gold-light": "#d6bd80",
+        // Darker golds for text on light backgrounds (gold itself is for fills and dark backgrounds).
+        "gold-ink": "#6e561f",
+        "gold-deep": "#866a28",
+        muted: "#5d594f",
+        border: "#ddd6c4",
         rust: "#8b3a2a",
-        // Darkened from #7a7367 so secondary text meets WCAG AA (4.5:1) on paper and cream.
-        muted: "#6b6458",
-        // Darker golds for text on light backgrounds (gold itself stays for fills and dark backgrounds).
-        "gold-ink": "#7a5b14",
-        "gold-deep": "#8f6f22",
-        border: "#d4ccbc",
       },
       fontFamily: {
-        cormorant: ["var(--font-cormorant)", "serif"],
-        mono: ["var(--font-dm-mono)", "monospace"],
-        archivo: ["var(--font-archivo)", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
-      animation: {
-        "float-card": "floatCard 4s ease-in-out infinite",
-        "fade-up": "fadeUp 0.8s ease forwards",
+      maxWidth: { site: "1240px" },
+      boxShadow: {
+        card: "0 1px 2px rgba(23,23,19,.04), 0 12px 32px -18px rgba(23,23,19,.18)",
+        concierge: "0 40px 80px -36px rgba(23,23,19,.55)",
       },
       keyframes: {
-        floatCard: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-8px)" },
-        },
-        fadeUp: {
-          from: { opacity: "0", transform: "translateY(24px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
+        rise: { from: { opacity: "0", transform: "translateY(8px)" }, to: { opacity: "1", transform: "none" } },
+        blink: { "0%, 80%, 100%": { opacity: ".25" }, "40%": { opacity: "1" } },
       },
+      animation: { rise: "rise .35s ease both", blink: "blink 1.2s infinite both" },
     },
   },
   plugins: [],

@@ -648,7 +648,7 @@
           },
           {
             "t": "p",
-            "text": "SupraYield is exploring a more structured way for buyers to compare agent fees, specialisations, service inclusions and proposals."
+            "text": "A more structured way to compare agent fees, specialisations, service inclusions and proposals would help."
           }
         ]
       }
@@ -674,7 +674,7 @@
     "cta": {
       "heading": "Your property. Your choice of agent.",
       "paragraphs": [
-        "SupraYield is exploring a buyer's agent comparison service. It is not available yet. In the meantime, book an introductory call to talk through what you want to buy, where, and what assistance you need."
+        "No buyer's agent comparison service is offered on this website. You can book an introductory call to talk through what you want to buy, where, and what assistance you need."
       ],
       "tagline": "Finding the right buyer's agent shouldn't require a buyer's agent."
     }
@@ -1486,7 +1486,7 @@
       "When you want a mortgage, you can compare lenders.",
       "When you want insurance, you can compare providers.",
       "So why should finding a buyer's agent involve visiting ten different websites, booking ten discovery calls and explaining your property requirements ten times?",
-      "We think there should be a simpler way."
+      "There should be a simpler way."
     ],
     "sections": [
       {
@@ -1494,7 +1494,7 @@
         "blocks": [
           {
             "t": "p",
-            "text": "SupraYield is exploring a platform where property buyers can submit their requirements once and receive proposals from suitable buyer's agents."
+            "text": "One idea is a platform where property buyers submit their requirements once and receive proposals from suitable buyer's agents."
           },
           {
             "t": "p",
@@ -1515,7 +1515,7 @@
         "blocks": [
           {
             "t": "p",
-            "text": "First, tell us what you want to buy."
+            "text": "First, a buyer would describe what they want to buy."
           },
           {
             "t": "p",
@@ -1582,7 +1582,7 @@
       },
       {
         "q": "Would buyer's agents be checked?",
-        "a": "The proposed marketplace would include appropriate licensing checks for participating agents."
+        "a": "Such a marketplace would need appropriate licensing checks for participating agents."
       },
       {
         "q": "Could I compare negotiation-only services?",
@@ -1594,11 +1594,11 @@
       },
       {
         "q": "Is the marketplace available now?",
-        "a": "The marketplace is currently a proposed service. Registering your interest helps us understand demand and develop the platform around real buyer requirements."
+        "a": "No. It is an idea only and no marketplace is offered on this website."
       }
     ],
     "cta": {
-      "heading": "Help us build a better way to buy property",
+      "heading": "A better way to compare buyer's agents",
       "paragraphs": [
         "The marketplace is a proposal only and is not available yet. If you would like to talk about what you want to buy and what you would like from a buyer's agent, book an introductory call."
       ],

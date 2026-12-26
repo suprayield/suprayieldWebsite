@@ -1,3 +1,4 @@
+import { FEES_LINE, OBLIGATION_LINE } from "../business";
 import type { QOption, QuestionDef } from "./types";
 
 /** Question wording and allowed values (specification section 5.1). Codes are stored; labels are display only. */
@@ -79,11 +80,11 @@ export const SUPPORT: QOption[] = [
   { code: "understand_options", label: "Understanding my options first" },
 ];
 
-export const COMPLETION_HEADLINE = "Let's book a call with Supra.";
+export const COMPLETION_HEADLINE = "Let's book a call with Supra Mitra.";
 export const COMPLETION_LINES = {
   investment: "We can talk through your investment goals, budget and possible opportunities.",
   home: "We can talk through your ideal home and what to look for.",
   other: "We can talk through your goals and the best next steps.",
 };
-export const NO_OBLIGATION = "No obligation to proceed.";
+export const NO_OBLIGATION = `${OBLIGATION_LINE} ${FEES_LINE}`;
 export const BRIEF_TITLE = "SupraYield buyer brief";

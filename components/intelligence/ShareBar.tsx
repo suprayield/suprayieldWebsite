@@ -21,11 +21,11 @@ export default function ShareBar({ title }: { title: string }) {
   };
 
   const btn =
-    "border border-border px-3.5 py-2 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted transition-colors hover:border-gold hover:text-ink";
+    "rounded-full border border-border px-3.5 py-2 font-sans font-semibold text-[0.68rem] uppercase tracking-[0.14em] text-muted transition-colors hover:border-gold hover:text-ink";
 
   return (
     <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Share this article">
-      <span className="mr-2 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted">Share</span>
+      <span className="mr-2 font-sans font-semibold text-[0.68rem] uppercase tracking-[0.18em] text-muted">Share</span>
       <button type="button" className={btn} onClick={open((u) => `https://www.linkedin.com/sharing/share-offsite/?url=${u}`)}>
         LinkedIn
       </button>

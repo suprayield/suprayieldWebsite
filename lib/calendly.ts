@@ -52,8 +52,8 @@ export function buildEmbedUrl(base: string, email?: string) {
   u.searchParams.set("embed_type", "Inline");
   u.searchParams.set("hide_gdpr_banner", "1");
   // Brand colours (applied by Calendly on plans that support custom colours)
-  u.searchParams.set("background_color", "f5f1ea");
-  u.searchParams.set("text_color", "0f0e0c");
-  u.searchParams.set("primary_color", "b8923a");
+  u.searchParams.set("background_color", "f5f2e9");
+  u.searchParams.set("text_color", "171713");
+  u.searchParams.set("primary_color", "b99a52");
   return u.toString();
 }

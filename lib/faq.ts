@@ -1,8 +1,7 @@
 /**
  * Homepage FAQ: the 18 questions from the specification, in four groups.
  * Single source of truth for the visible FAQ and the FAQPage structured data (they must match exactly).
- * Statements about what SupraYield "can" do are subject to owner confirmation of service scope.
- * No fees, licences or guarantees are stated.
+ * Owner-confirmed facts live in ./business. No fee figures, licence details or guarantees are stated.
  */
 export type FaqItem = { id: string; q: string; a: string };
 export type FaqGroup = { id: string; title: string; items: FaqItem[] };
@@ -57,7 +56,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "first-investment-property",
         q: "How do I buy my first investment property in Australia?",
-        a: "Clarify budget, financing, goals, timeframe and expenses. Compare locations and properties, arrange independent inspections and legal review, and establish assumptions before an offer. SupraYield can help define and coordinate the search.",
+        a: "Clarify budget, financing, goals, timeframe and expenses. Compare locations and properties, arrange independent inspections and legal review, and establish assumptions before an offer. SupraYield can search for and shortlist properties, coordinate due diligence and assist with negotiation or auction bidding.",
       },
       {
         id: "due-diligence",
@@ -83,7 +82,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "states-and-territories",
         q: "Which states and territories does SupraYield help buyers explore?",
-        a: "New South Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the ACT and the NT. Search is shaped by goals, not a predetermined city. Representation depends on applicable local licensing and service arrangements.",
+        a: "New South Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the ACT and the NT. Search is shaped by goals, not a predetermined city.",
       },
       {
         id: "interstate",
@@ -103,7 +102,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "what-a-buyers-agent-does",
         q: "What does an Australia-wide buyer's agent do for an investor?",
-        a: "SupraYield can define the brief, identify suitable properties, compare evidence, screen improvement potential, coordinate due diligence and assist with negotiation within the agreed scope. The final decision remains with the buyer.",
+        a: "SupraYield can define the brief, identify suitable properties, compare evidence, screen improvement potential, coordinate due diligence and assist with negotiation and auction bidding within the agreed scope. The final decision remains with the buyer.",
       },
       {
         id: "is-a-buyers-agent-worth-it",
@@ -113,7 +112,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "fees",
         q: "How much does SupraYield charge for a buyer's agent service?",
-        a: "Fees depend on scope, from assessment of an identified property to full acquisition support. Discuss fees with Supra; agree terms before work begins.",
+        a: "Fees depend on the scope of work, from assessment of an identified property to full acquisition support. Discuss fees with Supra Mitra; agree terms before work begins.",
       },
       {
         id: "book-a-consultation",

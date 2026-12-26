@@ -93,7 +93,7 @@ export default function ImageSlot({
   className = "",
   rounded = true,
 }: Props) {
-  const shape = rounded ? "rounded-md" : "";
+  const shape = rounded ? "rounded-2xl" : "";
   if (src) {
     return (
       <div className={`relative overflow-hidden bg-cream ${ratio} ${shape} ${className}`}>
@@ -106,7 +106,7 @@ export default function ImageSlot({
       role="img"
       aria-label={alt}
       data-image-slot
-      className={`relative overflow-hidden border border-border bg-gradient-to-br from-cream via-[#e4dccb] to-[#d6ccb6] text-ink/35 ${ratio} ${shape} ${className}`}
+      className={`relative overflow-hidden border border-border bg-gradient-to-br from-cream via-[#e3ddcd] to-[#d8cfb8] text-ink/35 ${ratio} ${shape} ${className}`}
     >
       {/* fine grid for a "research" feel */}
       <div
@@ -127,7 +127,7 @@ export default function ImageSlot({
         <Motif motif={motif} />
       </svg>
       {label && (
-        <span className="absolute left-4 top-4 bg-paper/90 px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.15em] text-gold-ink">
+        <span className="absolute left-4 top-4 bg-paper/90 px-2.5 py-1 font-sans font-semibold text-[0.68rem] uppercase tracking-[0.15em] text-gold-ink">
           {label}
         </span>
       )}

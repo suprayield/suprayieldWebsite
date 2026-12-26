@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --import ./scripts/register-ts.mjs scripts/chatbox-test.mjs && node --import ./scripts/register-ts.mjs scripts/questionnaire-test.mjs && node --import ./scripts/register-ts.mjs scripts/content-checks.mjs"
+    "test": "node --import ./scripts/register-ts.mjs scripts/supra-test.mjs && node --import ./scripts/register-ts.mjs scripts/questionnaire-test.mjs && node --import ./scripts/register-ts.mjs scripts/content-checks.mjs"
   },
   "dependencies": {
     "next": "^16.2.1",
