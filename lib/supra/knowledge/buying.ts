@@ -4,7 +4,7 @@ import type { Entry } from "./types";
 
 export const buying: Record<string, Entry> = {
   process: {
-    text: "In broad terms:\n1. Clarify your goals, budget and timing, and speak with a lender or broker.\n2. Research locations and shortlist properties.\n3. Check comparable sales, inspections and the contract with qualified specialists.\n4. Make an offer or bid, then work through to settlement.\n\nSupraYield can help define and coordinate the search.",
+    text: "In broad terms:\n1. Clarify your goals, budget and timing, and speak with a lender or broker.\n2. Research locations and shortlist properties.\n3. Check comparable sales, inspections and the contract with qualified specialists.\n4. Make an offer or bid, then work through to settlement.",
     link: { label: "See how it works", href: "/#how" },
   },
   research: { text: "Research means comparing recent sales and rents, checking zoning, lot size and council overlays, and testing holding costs and downside scenarios, so the assumptions are clear before you commit." },

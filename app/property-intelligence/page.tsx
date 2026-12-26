@@ -176,10 +176,10 @@ export default function PropertyIntelligencePage() {
           </>
         }
         paragraphs={[
-          "Before making a decision, understand what you're looking at. SupraYield can help you investigate a property and explore the right next steps.",
+          "Before making a decision, understand what you're looking at. Book an introductory call to talk through your next step.",
         ]}
-        primaryLabel="Get a Property Checked"
-        secondaryLabel="Explore SupraYield Services"
+        primaryLabel="Book an Introductory Call"
+        secondaryLabel="About SupraYield"
       />
     </>
   );

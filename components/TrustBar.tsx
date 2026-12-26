@@ -1,9 +1,8 @@
 const points = [
   { title: "Investment-led thinking", text: "Yield, cash flow and growth kept separate" },
   { title: "Australia-wide search", text: "Shaped by your goals, not a set city" },
-  { title: "One-to-one approach", text: "You deal with the person who leads SupraYield" },
+  { title: "Founder-led", text: "SupraYield is led by Supra Mitra" },
 ];
-const COVERAGE = ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"];
 
 export default function TrustBar() {
   return (
@@ -17,9 +16,6 @@ export default function TrustBar() {
         ))}
       </ul>
       <div className="container-site flex flex-col gap-3 border-t border-border py-4 text-[0.75rem] text-muted sm:flex-row sm:items-center sm:justify-between">
-        <ul aria-label="States and territories in the search" className="flex flex-wrap gap-x-4 gap-y-1 font-semibold tracking-[0.1em] text-ink/80">
-          {COVERAGE.map((c) => <li key={c}>{c}</li>)}
-        </ul>
         <p>Representation depends on local licensing and service arrangements.</p>
       </div>
     </div>

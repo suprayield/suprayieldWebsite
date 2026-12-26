@@ -84,7 +84,7 @@ export default function SupraChat({ className = "", onClose }: { className?: str
 
       <div className="border-t border-white/10 px-3 pb-2.5 pt-3 sm:px-4">
         <ChatInput id={`${uid}-input`} ref={inputRef} busy={pending} onSend={(text) => send(text)} />
-        <div className="mt-1.5 flex items-center justify-between gap-3 px-1">
+        <div className="mt-1.5 flex items-center justify-between gap-3 px-1 [@media(max-height:560px)]:hidden">
           <p className="text-[0.68rem] leading-snug text-paper/55">Automated, not a person. Please don&apos;t share personal details.</p>
           <button type="button" onClick={() => { dispatch({ type: "topics" }); refocus(); }} className="min-h-[32px] shrink-0 text-[0.7rem] font-semibold text-gold-light underline-offset-4 hover:underline">
             Topics

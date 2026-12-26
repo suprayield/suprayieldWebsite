@@ -59,6 +59,8 @@ for (const [file, t] of Object.entries(text)) {
 ok(!/Buyer's Agent/.test(text["app/layout.tsx"]), "site title uses the approved fallback wording");
 ok(!/label: "Results"|\["Results"/.test(text["components/Navbar.tsx"] + text["components/Footer.tsx"]), "scenarios are not labelled as results");
 
+ok(!fs.existsSync("content/owner-review/removed-unverified-content.md"), "owner-review notes are not in the public repository");
+
 // --- Domain
 for (const [file, t] of Object.entries(text)) ok(!/localhost:3000|fireup/i.test(t), `${file}: stray localhost/old domain`);
 const site = text["lib/site.ts"];

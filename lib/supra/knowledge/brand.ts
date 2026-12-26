@@ -11,7 +11,7 @@ export const brand: Record<string, Entry> = {
     cta: true,
   },
   advocacy: {
-    text: "A buyer's agent works for the buyer, not the seller. That can include defining your brief, shortlisting properties, comparing sales and rental evidence, coordinating due diligence and supporting negotiation within an agreed scope. The final decision always stays with you.",
+    text: "A buyer's agent works for the buyer, not the seller. That can include defining your brief, shortlisting properties, comparing sales and rental evidence, coordinating due diligence and supporting negotiation within an agreed scope. What is offered, and where, depends on the provider and local licensing. The final decision always stays with you.",
   },
   services: { text: faq("what-a-buyers-agent-does") + " The exact services for your situation are confirmed in a consultation." },
   fees: { text: faq("fees") + " I can't quote a figure here.", cta: true },
@@ -23,6 +23,6 @@ export const brand: Record<string, Entry> = {
     link: { label: "Read the privacy summary", href: "/privacy" },
   },
   contact: { text: "The way to reach the SupraYield team is to book an introductory call. Pick a time that suits you and Calendly will email the confirmation.", cta: true },
-  consultation: { text: "The first call covers your goals, budget range and timing, whether SupraYield's approach suits you, and sensible next steps. There's no obligation to proceed.", cta: true },
+  consultation: { text: "The first call covers your goals, budget range and timing, whether SupraYield's approach suits you, and sensible next steps.", cta: true },
   booking: { text: "You can choose a time below. Your booking is only confirmed once Calendly confirms it by email.", cta: true },
 };

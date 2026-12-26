@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   robots: IS_NON_PRODUCTION_DEPLOY ? { index: false, follow: false } : { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#f5f2e9" };
+export const viewport: Viewport = { themeColor: "#f5f2e9", interactiveWidget: "resizes-content" };
 
 export default function RootLayout({
   children,

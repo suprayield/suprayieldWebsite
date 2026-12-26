@@ -1,16 +1,16 @@
 import ScrollReveal from "./ScrollReveal";
 
 const values = [
-  "Research-first: recommendations are backed by evidence and due diligence",
+  "Research-first: look at the evidence before the asking price",
   "Numbers-conscious: yield, cash flow and growth are kept separate",
   "Honest about risk: no guaranteed returns, growth or outcomes",
-  "Personal: you deal with the founder, one to one",
+  "Founder-led: SupraYield is led by Supra Mitra",
 ];
 
 const firstCall = [
   { title: "Your goals", text: "What you want to buy, your budget range and your timing." },
   { title: "The fit", text: "Whether SupraYield's approach suits you, and what help you actually need." },
-  { title: "Next steps", text: "A clear idea of what to do next. No obligation to proceed." },
+  { title: "Next steps", text: "A clear idea of what to do next." },
 ];
 
 export default function About() {
@@ -27,9 +27,8 @@ export default function About() {
             could be.
           </p>
           <p className="mt-5 text-[0.98rem] leading-relaxed text-paper/75">
-            I help buyers look past the listing, understand the numbers and make a more informed decision anywhere in
-            Australia. The approach combines buyer-side advocacy, attention to planning and building rules, and financial
-            modelling. SupraYield is not a listing platform and it is not a developer. Property outcomes are never
+            The aim is to help buyers look past the listing, understand the numbers and make a more informed decision anywhere in
+            Australia. SupraYield is not a listing platform and it is not a developer. Property outcomes are never
             guaranteed, and the final decision is always yours.
           </p>
           <ul className="mt-9 divide-y divide-white/10 border-y border-white/10">

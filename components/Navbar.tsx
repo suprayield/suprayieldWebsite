@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
 import Wordmark from "@/components/Wordmark";
+import { useSupra } from "@/components/supra/SupraProvider";
 
 const LINKS = [
   { label: "How It Works", href: "/#how", section: "how" },
@@ -22,6 +23,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [section, setSection] = useState("");
   const { openBooking } = useBooking();
+  const { setOpen: setChatOpen } = useSupra();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -62,7 +64,7 @@ export default function Navbar() {
         scrolled || menuOpen ? "border-border bg-paper/95 backdrop-blur" : "border-transparent"
       }`}
     >
-      <div className="container-site flex h-[76px] items-center justify-between gap-4">
+      <div className="container-site flex h-[76px] items-center justify-between gap-4 max-[359px]:gap-2">
         <Wordmark />
 
         <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
@@ -79,9 +81,18 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <button type="button" onClick={() => openBooking("navbar")} className="btn-primary !min-h-[44px] !px-5">
-            Book a Call
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <button
+            id="ask-supra"
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => { setMenuOpen(false); setChatOpen(true); }}
+            className="flex h-11 items-center whitespace-nowrap rounded-full border border-gold px-3.5 max-[359px]:px-2.5 text-[0.8rem] font-semibold text-ink transition-colors hover:bg-gold"
+          >
+            Ask<span className="max-sm:hidden">&nbsp;Supra</span>
+          </button>
+          <button type="button" onClick={() => openBooking("navbar")} className="btn-primary !min-h-[44px] whitespace-nowrap !px-4 max-[359px]:!px-3 sm:!px-5">
+            <span>Book<span className="max-[389px]:hidden"> a Call</span></span>
           </button>
           <button
             ref={toggleRef}

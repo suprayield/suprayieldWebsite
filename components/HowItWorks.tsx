@@ -5,26 +5,26 @@ import SectionHeading from "./SectionHeading";
 const steps = [
   {
     title: "Understand your objectives",
-    text: "We start with your goals, budget, timing and how hands-on you want to be, so the search is shaped around you and not around a set suburb.",
+    text: "Start with your goals, budget, timing and how hands-on you want to be, so the search is shaped around you and not around a set suburb.",
   },
   {
     title: "Research and identify opportunities",
-    text: "Properties are screened using available information such as zoning, lot dimensions, council overlays and comparable sales, looking for places where the asking price may not reflect the potential.",
+    text: "Screen properties using available information such as zoning, lot dimensions, council overlays and comparable sales, looking for places where the asking price may not reflect the potential.",
   },
   {
     title: "Assess properties and potential",
-    text: "Where relevant, we model purchase costs, holding costs, likely rent and improvement scenarios, including downside cases, so the assumptions are clear before you commit.",
+    text: "Where relevant, model purchase costs, holding costs, likely rent and improvement scenarios, including downside cases, so the assumptions are clear before you commit.",
   },
   {
-    title: "Support the purchase",
-    text: "Support with due diligence coordination and negotiation, with clear reasoning behind each recommendation. The final decision always stays with you.",
+    title: "Check, then buy",
+    text: "Complete due diligence with qualified specialists and negotiate with clear reasons for your price. The final decision always stays with you.",
   },
 ];
 
 const after = [
   {
     title: "Handover and connection",
-    text: "After settlement, we can introduce relevant professionals such as town planners, architects and project managers, where that suits your plans.",
+    text: "After settlement, your plans may call for professionals such as town planners, architects and project managers.",
   },
   {
     title: "Value and cash flow",
@@ -37,8 +37,8 @@ export default function HowItWorks() {
     <section id="how" aria-labelledby="how-heading" className="section scroll-mt-16">
       <div className="container-site">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading eyebrow="How it works" id="how-heading" title={<>We find what others <em className="text-gold-deep">overlook</em></>}>
-            Most buyers look at a property as it is. We also look at what it could become, checking zoning, lot
+          <SectionHeading eyebrow="How it works" id="how-heading" title={<>Look for what others <em className="text-gold-deep">overlook</em></>}>
+            Most buyers look at a property as it is. Look as well at what it could become, checking zoning, lot
             dimensions, overlays and comparable approvals.
           </SectionHeading>
           <Link href="#buyer-brief" className="btn-secondary self-start lg:self-auto">Build your buyer brief</Link>

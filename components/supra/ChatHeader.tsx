@@ -13,14 +13,14 @@ export default function ChatHeader({ titleId, canBack, onBack, onRestart, onClos
   titleId: string; canBack: boolean; onBack: () => void; onRestart: () => void; onClose?: () => void;
 }) {
   return (
-    <header className="flex items-center gap-3 border-b border-white/10 py-3.5 pl-4 pr-2 sm:pl-5">
+    <header className="flex items-center gap-3 border-b border-white/10 py-3.5 pl-4 pr-2 sm:pl-5 [@media(max-height:560px)]:py-1">
       <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/60 font-display text-2xl italic text-gold-light max-[359px]:hidden">
         S
       </span>
       <div className="min-w-0 flex-1">
         <h2 id={titleId} className="text-sm font-bold uppercase tracking-[0.24em] text-paper">Supra</h2>
-        <p className="text-[0.75rem] leading-snug text-gold-light">SupraYield Property Assistant</p>
-        <p className="mt-0.5 flex items-center gap-1.5 text-[0.69rem] leading-snug text-paper/65">
+        <p className="text-[0.75rem] leading-snug text-gold-light [@media(max-height:560px)]:hidden">SupraYield Property Assistant</p>
+        <p className="mt-0.5 flex items-center gap-1.5 text-[0.69rem] leading-snug text-paper/65 [@media(max-height:560px)]:hidden">
           <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8fbf8a]" />
           Here to help you explore property opportunities
         </p>

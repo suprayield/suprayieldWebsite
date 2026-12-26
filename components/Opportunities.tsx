@@ -16,7 +16,7 @@ export default function Opportunities() {
       <div className="container-site grid grid-cols-1 gap-14 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div className="self-start lg:sticky lg:top-28">
           <SectionHeading eyebrow="Opportunities" id="opportunities-heading" title={<>Potential worth <em className="text-gold-deep">investigating</em></>}>
-            These are strategies we research, not live listings. Potential is not a promise: every idea depends on
+            These are strategies worth researching, not live listings. Potential is not a promise: every idea depends on
             planning, building rules, costs and the market.
           </SectionHeading>
         </div>

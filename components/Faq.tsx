@@ -37,7 +37,6 @@ export default function Faq() {
             General information only. It is not financial, legal or tax advice, and property outcomes are not guaranteed.
           </SectionHeading>
           <button type="button" onClick={() => openBooking("faq")} className="btn-primary mt-8">Book an introductory call</button>
-          <p className="mt-3 text-[0.82rem] text-muted">No obligation to proceed.</p>
         </div>
 
         <div>

@@ -75,7 +75,7 @@ for (const line of ["I'm looking to invest.", "I'm buying my first home.", "I'm 
   if (s.journey === "family") ok(!("goal" in s.slots), "family journey has no investment goal");
 }
 // Question mid-journey is answered and the pending question is repeated
-{ let s = say("I want to invest"); s = respond(s, "what are your fees?"); eq(s.asked, "goal", "still waiting on goal"); ok(last(s).includes("Fees depend") && last(s).includes("Back to your plans"), "answer then resume"); }
+{ let s = say("I want to invest"); s = respond(s, "what are your fees?"); eq(s.asked, "goal", "still waiting on goal"); ok(last(s).includes("Fees are not published") && last(s).includes("Back to your plans"), "answer then resume"); }
 { let s = say("I want to invest", "both", "Brisbane"); s = respond(s, "what about Perth?"); eq(s.slots.location, "Brisbane", "a question does not overwrite"); }
 // Skip and unsure
 { const s = say("I want to invest", "not sure"); eq(s.slots.goal, "Not sure yet", "unsure stored"); eq(s.asked, "location", "moves on"); }

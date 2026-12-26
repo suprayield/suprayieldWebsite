@@ -15,7 +15,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "high-cash-flow",
         q: "How do I find a high cash-flow investment property in Australia?",
-        a: "Separate rental yield from actual cash flow. Compare achievable rent with vacancy, rates, insurance, management, maintenance and financing costs. SupraYield screens opportunities and explores feasible income improvements. Strong gross yield does not guarantee positive cash flow.",
+        a: "Separate rental yield from actual cash flow. Compare achievable rent with vacancy, rates, insurance, management, maintenance and financing costs. Then check whether any income improvement is actually feasible. Strong gross yield does not guarantee positive cash flow.",
       },
       {
         id: "yield-vs-cash-flow",
@@ -41,7 +41,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "dual-income",
         q: "Can a buyer's agent help find a dual-income or granny flat property in Australia?",
-        a: "SupraYield can investigate existing and potential additional accommodation. Feasibility depends on planning, building rules, approved use, services, safety, costs and demand. Treat a second income stream as hypothetical pending relevant checks and approvals.",
+        a: "Look at both existing and potential additional accommodation. Feasibility depends on planning, building rules, approved use, services, safety, costs and demand. Treat a second income stream as hypothetical pending relevant checks and approvals.",
       },
       {
         id: "renovation-rental-uplift",
@@ -57,7 +57,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "first-investment-property",
         q: "How do I buy my first investment property in Australia?",
-        a: "Clarify budget, financing, goals, timeframe and expenses. Compare locations and properties, arrange independent inspections and legal review, and establish assumptions before an offer. SupraYield can help define and coordinate the search.",
+        a: "Clarify budget, financing, goals, timeframe and expenses. Compare locations and properties, arrange independent inspections and legal review, and establish assumptions before an offer.",
       },
       {
         id: "due-diligence",
@@ -72,7 +72,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "property-assessment",
         q: "Can SupraYield assess a property I have already found?",
-        a: "Bring the listing and objectives to a consultation. Discuss the proposed assessment, comparable sales, rental evidence, improvement opportunities and due diligence requirements.",
+        a: "You can raise it in an introductory consultation. Bring the listing and your objectives, and ask what assessment is offered. Comparable sales, rental evidence, improvement options and due diligence are all worth discussing.",
       },
     ],
   },
@@ -83,27 +83,27 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "states-and-territories",
         q: "Which states and territories does SupraYield help buyers explore?",
-        a: "New South Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the ACT and the NT. Search is shaped by goals, not a predetermined city. Representation depends on applicable local licensing and service arrangements.",
+        a: "SupraYield's focus is Australia-wide, and the search is shaped by your goals rather than a fixed city. What can be provided in a particular state or territory depends on local licensing, so confirm this in a consultation.",
       },
       {
         id: "interstate",
         q: "Can I buy an investment property interstate without visiting in person?",
-        a: "Remote buying can use walkthroughs, independent inspections, local evidence and electronic communication. SupraYield can coordinate the process; obtain appropriate specialist advice.",
+        a: "Remote buying can use walkthroughs, independent inspections, local evidence and electronic communication. Ask who will coordinate each step, and obtain appropriate specialist advice.",
       },
       {
         id: "compare-across-states",
         q: "Can a buyer's agent compare investment properties across Australian states?",
-        a: "SupraYield can compare acquisition costs, income, condition and risks consistently, reflecting local duties, holding costs, rules and market evidence.",
+        a: "To compare properties fairly, look at acquisition costs, income, condition and risks on the same basis, reflecting local duties, holding costs, rules and market evidence.",
       },
       {
         id: "overseas-buyers",
         q: "Can I buy Australian property while living overseas?",
-        a: "Start with an online consultation. Eligibility, financing, foreign-investment and tax requirements depend on circumstances; refer specialist questions to qualified professionals.",
+        a: "Start with an introductory consultation. Eligibility, financing, foreign-investment and tax requirements depend on circumstances; refer specialist questions to qualified professionals.",
       },
       {
         id: "what-a-buyers-agent-does",
         q: "What does an Australia-wide buyer's agent do for an investor?",
-        a: "SupraYield can define the brief, identify suitable properties, compare evidence, screen improvement potential, coordinate due diligence and assist with negotiation within the agreed scope. The final decision remains with the buyer.",
+        a: "A buyer's agent acts for the buyer. Services vary and can include defining the brief, identifying properties, comparing evidence, coordinating due diligence and negotiating. Confirm what any provider, including SupraYield, offers and is licensed to do where you are buying. The final decision remains with the buyer.",
       },
       {
         id: "is-a-buyers-agent-worth-it",
@@ -113,12 +113,12 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "fees",
         q: "How much does SupraYield charge for its property buying service?",
-        a: "Fees depend on scope, from assessment of an identified property to full acquisition support. Discuss fees with Supra Mitra; agree terms before work begins.",
+        a: "Fees are not published on this website. Ask about cost and scope in a consultation, and agree terms in writing before any work begins.",
       },
       {
         id: "book-a-consultation",
         q: "How do I book a consultation with Supra Mitra?",
-        a: "Complete the guide or skip straight to booking. Discuss objectives, budget, timing and whether SupraYield fits. No obligation to proceed.",
+        a: "Complete the guide or skip straight to booking. Discuss objectives, budget, timing and whether SupraYield fits.",
       },
     ],
   },

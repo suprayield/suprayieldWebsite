@@ -85,5 +85,4 @@ export const COMPLETION_LINES = {
   home: "We can talk through your ideal home and what to look for.",
   other: "We can talk through your goals and the best next steps.",
 };
-export const NO_OBLIGATION = "No obligation to proceed.";
 export const BRIEF_TITLE = "SupraYield buyer brief";
