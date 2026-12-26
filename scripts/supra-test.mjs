@@ -157,12 +157,13 @@ ok(!/\bi am (an? )?(ai|human)\b|powered by ai/i.test(everything), "no AI or huma
   expect(["What are your fees?", "how much do you charge?"], /depend on the scope of work/);
   expect(["Is there any obligation?", "do I have to proceed after the call?", "is the consultation free?"], /no obligation to proceed/);
   expect(["What happens after settlement?", "can you recommend an architect?", "do you know a town planner?"], /town planners and architects/);
-  expect(["Are you licensed?", "are you a registered buyer's agent?"], /can't confirm specific licences or registrations/);
+  expect(["Are you licensed?", "are you a registered buyer's agent?"], /Western Australian Real Estate & Business Agent Licence, number RA86738/);
+  expect(["Are you licensed in Victoria?", "what qualifications do you have"], /can't confirm licences or registrations for other states/);
   expect(["are you available in NT", "I'm in Perth, can you help me?"], /all eight states and territories/);
   expect(["do I pay upfront", "how much would it cost me", "what does negotiation-only cost"], /depend on the scope of work/);
   expect(["can you get me a discount"], /no particular price or outcome is guaranteed/i);
   expect(["can you introduce me to a surveyor"], /relevant professionals/);
-  expect(["what qualifications do you have"], /can't confirm specific licences/);
+  expect(["what qualifications do you have"], /RA86738/);
   expect(["is the consultation free?"], /^(?!.*\b(is|it's) free\b)/);
 }
 

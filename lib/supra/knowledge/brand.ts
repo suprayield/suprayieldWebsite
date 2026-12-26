@@ -1,5 +1,5 @@
 /** Brand, buyer advocacy and service facts. Only statements already published on the site or in the approved specification. */
-import { AFTERCARE_LINE, AGENCY_LINE, COVERAGE_LINE, FEES_LINE, LICENSING_NOTE, OBLIGATION_LINE, SERVICES_LINE, STATES } from "../../business";
+import { AFTERCARE_LINE, AGENCY_LINE, COVERAGE_LINE, FEES_LINE, LICENCE, LICENSING_NOTE, OBLIGATION_LINE, SERVICES_LINE, STATES } from "../../business";
 import { FAQ_ITEMS } from "../../faq";
 import type { Entry } from "./types";
 
@@ -27,7 +27,7 @@ export const brand: Record<string, Entry> = {
   compare: { text: "Yes. SupraYield can help you compare properties on the same basis: comparable sales, condition, rental evidence, costs, risks and any renovation or subdivision potential. It does not guarantee how any of them will perform.", cta: true, recap: true },
   aftercare: { text: `${AFTERCARE_LINE} Those professionals provide their own advice and services.`, cta: true },
   obligation: { text: `No. ${OBLIGATION_LINE} ${FEES_LINE}`, cta: true },
-  licensing: { text: `I can't confirm specific licences or registrations here. ${LICENSING_NOTE} You can ask for the licence or registration details on a consultation and check them on that state's public register.`, cta: true },
+  licensing: { text: `${LICENCE.holder} holds an individual Western Australian ${LICENCE.type}, number ${LICENCE.number}, with an expiry date of ${LICENCE.expires}. It is not a company licence. I can't confirm licences or registrations for other states or territories. ${LICENSING_NOTE}`, cta: true, link: { label: "See licensing and credentials", href: "/#licensing" } },
   fees: { text: faq("fees") + " I can't quote a figure here.", cta: true },
   identity: {
     text: "I'm Supra, SupraYield's automated property assistant. I'm not a person, and I work from fixed rules and prepared answers. Supra Mitra, who leads SupraYield, is the person you'd speak with on a consultation.",

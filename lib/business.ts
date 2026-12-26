@@ -25,3 +25,18 @@ export const FEES_LINE = "Fees depend on the scope of work.";
 export const OBLIGATION_LINE = "An initial consultation carries no obligation to proceed.";
 export const AFTERCARE_LINE = "After settlement, SupraYield can introduce you to relevant professionals, including town planners and architects.";
 export const LICENSING_NOTE = "Licensing and registration requirements differ between states and territories, so ask what applies to your purchase.";
+
+/**
+ * The one licence supplied by the owner. It is an individual Western Australian licence: never
+ * present it as a company licence or as covering Australia, and add no other licence without evidence.
+ */
+export const LICENCE = {
+  holder: "Supratik Mitra",
+  type: "Real Estate & Business Agent Licence",
+  number: "RA86738",
+  entity: "Individual",
+  jurisdiction: "Western Australia",
+  expires: "11 March 2029",
+  expiresISO: "2029-03-11",
+  register: "https://www.wa.gov.au/organisation/service-delivery/real-estate-licensing-and-registration",
+};

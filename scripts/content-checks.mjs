@@ -67,6 +67,14 @@ for (const [file, t] of Object.entries(text)) {
   ok(!/Fees are not published|fees? (is|are) fixed|\bfree consultation\b/i.test(t), `${file}: fee wording conflicts with "depends on scope"`);
 }
 
+// --- The one supplied licence, stated accurately and only that one
+{
+  const all = Object.values(text).join("\n");
+  ok((all.match(/\bRA\d{4,}/g) ?? []).every((n) => n === "RA86738"), "only the supplied licence number appears");
+  ok(!/Australia-wide (real estate )?(agent )?licen[cs]e|licen[cs]ed Australia-wide|SupraYield('s)? (company )?licen[cs]e (number|RA)|SupraYield (is|holds) (a )?licen[cs]/i.test(all), "licence is not presented as company or national");
+  ok(new Date() <= new Date("2029-03-11T23:59:59+08:00"), "published licence is past its expiry date: update or remove it");
+}
+
 // --- Domain
 for (const [file, t] of Object.entries(text)) ok(!/localhost:3000|fireup/i.test(t), `${file}: stray localhost/old domain`);
 const site = text["lib/site.ts"];

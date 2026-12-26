@@ -1,4 +1,4 @@
-import { LICENSING_NOTE } from "@/lib/business";
+import { LICENCE, LICENSING_NOTE } from "@/lib/business";
 import Link from "next/link";
 import FooterBookLink from "./FooterBookLink";
 import Wordmark from "./Wordmark";
@@ -38,6 +38,12 @@ export default function Footer() {
           <p>
             General information only. Not financial, legal or tax advice. Property outcomes are not guaranteed.{" "}
             {LICENSING_NOTE}
+          </p>
+          <p className="mt-3">
+            <Link href="/#licensing" className="underline underline-offset-4 hover:text-gold-light">
+              {LICENCE.holder} · WA {LICENCE.type} {LICENCE.number}
+            </Link>{" "}
+            (individual licence)
           </p>
           <p className="mt-3">© {new Date().getFullYear()} SupraYield.</p>
         </div>

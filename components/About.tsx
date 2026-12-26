@@ -1,3 +1,4 @@
+import LicenceCard from "./LicenceCard";
 import ScrollReveal from "./ScrollReveal";
 
 const values = [
@@ -58,6 +59,9 @@ export default function About() {
             </ol>
           </div>
         </ScrollReveal>
+      </div>
+      <div className="container-site">
+        <LicenceCard />
       </div>
     </section>
   );
