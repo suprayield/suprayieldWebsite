@@ -7,3 +7,4 @@ pnpm-lock.yaml
 
 # internal owner-review notes never go in this public repository
 content/owner-review/
+*.tsbuildinfo
