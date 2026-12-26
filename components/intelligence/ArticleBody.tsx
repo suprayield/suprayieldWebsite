@@ -43,7 +43,7 @@ function Table({ rows }: { rows: string[][] }) {
         <thead>
           <tr className="bg-ink text-paper">
             {head.map((h, i) => (
-              <th key={i} scope="col" className="px-5 py-3.5 font-mono text-[0.66rem] font-medium uppercase tracking-[0.14em]">
+              <th key={i} scope="col" className="px-5 py-3.5 font-sans font-semibold text-[0.66rem] font-medium uppercase tracking-[0.14em]">
                 {h}
               </th>
             ))}
@@ -76,7 +76,7 @@ export default function ArticleBody({ article }: { article: Article }) {
         if (notes.has(b.text)) {
           return (
             <aside key={key} className="my-8 border-l-2 border-gold bg-cream px-6 py-5 text-[0.98rem] leading-relaxed text-ink/80">
-              <span className="mb-1 block font-mono text-[0.6rem] uppercase tracking-[0.2em] text-gold-ink">Please note</span>
+              <span className="mb-1 block font-sans font-semibold text-[0.68rem] uppercase tracking-[0.2em] text-gold-ink">Please note</span>
               {withLinks(b.text, article, used)}
             </aside>
           );
@@ -84,7 +84,7 @@ export default function ArticleBody({ article }: { article: Article }) {
         return <p key={key}>{withLinks(b.text, article, used)}</p>;
       case "h3":
         return (
-          <h3 key={key} className="mb-3 mt-10 font-cormorant text-[1.7rem] font-semibold leading-snug text-ink">
+          <h3 key={key} className="mb-3 mt-10 font-display text-[1.7rem] leading-snug text-ink">
             {b.text}
           </h3>
         );
@@ -119,7 +119,7 @@ export default function ArticleBody({ article }: { article: Article }) {
           <section key={s.heading} aria-labelledby={slugify(s.heading)} className="!mt-14">
             <h2
               id={slugify(s.heading)}
-              className="mb-6 scroll-mt-28 font-cormorant text-3xl font-light leading-[1.15] text-ink lg:text-[2.35rem]"
+              className="mb-6 scroll-mt-28 font-display text-3xl leading-[1.15] text-ink lg:text-[2.35rem]"
             >
               {s.heading}
             </h2>
@@ -134,7 +134,7 @@ export default function ArticleBody({ article }: { article: Article }) {
                   sizes="(min-width: 1024px) 720px, 100vw"
                 />
                 {slotImage(article.slug, slotIdx + 1) && (
-                  <figcaption className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted">
+                  <figcaption className="mt-3 font-sans font-semibold text-[0.68rem] uppercase tracking-[0.1em] text-muted">
                     {slot.caption}
                   </figcaption>
                 )}

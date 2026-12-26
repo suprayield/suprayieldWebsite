@@ -1,31 +1,20 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Mono, Archivo_Narrow } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Instrument_Serif, Manrope } from "next/font/google";
 import "./globals.css";
 import BookingProvider from "@/components/booking/BookingProvider";
-import Chatbox from "@/components/chatbox/Chatbox";
+import SupraDock from "@/components/supra/SupraDock";
+import SupraProvider from "@/components/supra/SupraProvider";
 import { FOUNDER_NAME, IS_NON_PRODUCTION_DEPLOY, SITE_URL } from "@/lib/site";
 
-const cormorant = Cormorant_Garamond({
+const display = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["300", "400", "600"],
+  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-display",
   display: "swap",
 });
 
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-dm-mono",
-  display: "swap",
-});
-
-const archivo = Archivo_Narrow({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-archivo",
-  display: "swap",
-});
+const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 const TITLE = "SupraYield | Australia-wide Buyer's Agent for Property Investors & Home Buyers";
 const DESCRIPTION =
@@ -51,30 +40,30 @@ export const metadata: Metadata = {
   robots: IS_NON_PRODUCTION_DEPLOY ? { index: false, follow: false } : { index: true, follow: true },
 };
 
+export const viewport: Viewport = { themeColor: "#f5f2e9" };
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-AU" className="scroll-smooth">
+    <html lang="en-AU" className={`${display.variable} ${sans.variable}`}>
       <head>
         {/* Warm up connections to Calendly so the booking calendar loads faster */}
         <link rel="preconnect" href="https://assets.calendly.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://calendly.com" />
-        <link rel="dns-prefetch" href="https://assets.calendly.com" />
-        <link rel="dns-prefetch" href="https://calendly.com" />
       </head>
-      <body
-        className={`${cormorant.variable} ${dmMono.variable} ${archivo.variable} font-archivo bg-paper text-ink antialiased noise-overlay`}
-      >
+      <body className="bg-paper font-sans text-ink antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[3000] focus:bg-ink focus:px-5 focus:py-3 focus:font-mono focus:text-[0.7rem] focus:uppercase focus:tracking-[0.15em] focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[3000] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-paper"
         >
           Skip to main content
         </a>
         <BookingProvider>
-          {children}
-          <Chatbox />
+          <SupraProvider>
+            {children}
+            <SupraDock />
+          </SupraProvider>
         </BookingProvider>
       </body>
     </html>

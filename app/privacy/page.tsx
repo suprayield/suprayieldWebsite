@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     >
       <h2>What this website collects</h2>
       <ul>
-        <li><strong>The guided chat and the buyer questionnaire.</strong> Your answers stay in your browser while the page is open. They are not sent to SupraYield or to any other service, they are not saved, and they disappear when you refresh or close the page.</li>
+        <li><strong>The Supra chat assistant and the buyer questionnaire.</strong> What you type or choose stays in your browser while the page is open. They are not sent to SupraYield or to any other service, they are not saved, and they disappear when you refresh or close the page.</li>
         <li><strong>Booking a call.</strong> If you book, you enter your email address and choose a time in Calendly, an external scheduling service. Calendly receives what you enter and handles the booking, confirmation emails and calendar invitations under its own privacy terms. SupraYield sees the booking details that Calendly provides to the account holder.</li>
         <li><strong>Copying your buyer brief.</strong> If you copy your brief and paste it into an optional booking question, you are choosing to share it. Do not include sensitive personal or financial details.</li>
         <li><strong>Analytics.</strong> The site has no analytics service switched on at the time of writing. If one is added, it will count events such as page views and button clicks without names, email addresses or your questionnaire answers, and this page will be updated.</li>

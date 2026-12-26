@@ -1,59 +1,29 @@
 "use client";
 
-import { useEffect, useRef, ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
-interface ScrollRevealProps {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}
-
-export default function ScrollReveal({
-  children,
-  className = "",
-  delay = 0,
-}: ScrollRevealProps) {
+/**
+ * Gentle entrance for content below the fold. Content is visible in the server HTML; it is only
+ * hidden once JavaScript knows it is off screen and the visitor allows motion.
+ */
+export default function ScrollReveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    // Reduced motion (or no IntersectionObserver): show immediately, no movement.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") {
-      el.style.opacity = "1";
-      el.style.transform = "none";
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            el.style.opacity = "1";
-            el.style.transform = "translateY(0)";
-          }, delay);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.12 }
-    );
-
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.dataset.reveal = "hidden";
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      el.style.transitionDelay = `${delay}ms`;
+      el.dataset.reveal = "shown";
+      observer.disconnect();
+    }, { threshold: 0.08 });
     observer.observe(el);
     return () => observer.disconnect();
   }, [delay]);
 
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: 0,
-        transform: "translateY(30px)",
-        transition: "opacity 0.7s ease, transform 0.7s ease",
-      }}
-    >
-      {children}
-    </div>
-  );
+  return <div ref={ref} className={className}>{children}</div>;
 }

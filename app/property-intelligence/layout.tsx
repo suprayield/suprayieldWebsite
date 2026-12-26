@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Cursor from "@/components/Cursor";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { IS_NON_PRODUCTION_DEPLOY, SITE_URL } from "@/lib/site";
@@ -14,7 +13,6 @@ export const metadata: Metadata = {
 export default function PropertyIntelligenceLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Cursor />
       <Navbar />
       <main id="main">{children}</main>
       <Footer />

@@ -1,34 +1,32 @@
 import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
+import SectionHeading from "./SectionHeading";
 
 const steps = [
   {
-    num: "01",
-    title: "Understand your brief",
+    title: "Understand your objectives",
     text: "We start with your goals, budget, timing and how hands-on you want to be, so the search is shaped around you and not around a set suburb.",
   },
   {
-    num: "02",
-    title: "Screen for potential",
+    title: "Research and identify opportunities",
     text: "Properties are screened using available information such as zoning, lot dimensions, council overlays and comparable sales, looking for places where the asking price may not reflect the potential.",
   },
   {
-    num: "03",
-    title: "Test the numbers",
+    title: "Assess properties and potential",
     text: "Where relevant, we model purchase costs, holding costs, likely rent and improvement scenarios, including downside cases, so the assumptions are clear before you commit.",
   },
   {
-    num: "04",
-    title: "Acquisition & negotiation",
+    title: "Support the purchase",
     text: "Support with due diligence coordination and negotiation, with clear reasoning behind each recommendation. The final decision always stays with you.",
   },
+];
+
+const after = [
   {
-    num: "05",
-    title: "Handover & connection",
+    title: "Handover and connection",
     text: "After settlement, we can introduce relevant professionals such as town planners, architects and project managers, where that suits your plans.",
   },
   {
-    num: "06",
     title: "Value and cash flow",
     text: "Work with your chosen professionals on improvements that may lift value and rent. Outcomes depend on approvals, costs and the market, and are never guaranteed.",
   },
@@ -36,56 +34,41 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section
-      id="how"
-      className="bg-cream px-8 lg:px-16 py-32 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start"
-    >
-      {/* Left sticky */}
-      <div className="lg:sticky lg:top-24">
-        <ScrollReveal>
-          <p className="font-mono text-[0.65rem] tracking-[0.25em] uppercase text-gold-ink mb-6 flex items-center gap-3 after:content-[''] after:block after:w-14 after:h-px after:bg-gold/50">
-            Our Methodology
-          </p>
-        </ScrollReveal>
-        <ScrollReveal delay={100}>
-          <h2 className="font-cormorant font-light text-4xl lg:text-5xl xl:text-6xl text-ink leading-[1.1] mb-6">
-            We find what others <em className="italic text-gold-deep">overlook</em>
-          </h2>
-        </ScrollReveal>
-        <ScrollReveal delay={200}>
-          <p className="text-base leading-relaxed text-muted max-w-md mb-10">
-            Most buyers look at a property as it is. I also look at what it
-            could become: checking zoning, lot dimensions, overlays and comparable
-            approvals to find potential that the asking price may not reflect.
-          </p>
-          <Link
-            href="#buyer-brief"
-            className="inline-block bg-ink text-paper font-mono text-[0.72rem] tracking-[0.18em] uppercase px-10 py-4 no-underline hover:bg-gold hover:text-ink transition-colors duration-200"
-          >
-            Build your buyer brief
-          </Link>
-        </ScrollReveal>
-      </div>
+    <section id="how" aria-labelledby="how-heading" className="section scroll-mt-16">
+      <div className="container-site">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading eyebrow="How it works" id="how-heading" title={<>We find what others <em className="text-gold-deep">overlook</em></>}>
+            Most buyers look at a property as it is. We also look at what it could become, checking zoning, lot
+            dimensions, overlays and comparable approvals.
+          </SectionHeading>
+          <Link href="#buyer-brief" className="btn-secondary self-start lg:self-auto">Build your buyer brief</Link>
+        </div>
 
-      {/* Steps */}
-      <div>
-        {steps.map((step, i) => (
-          <ScrollReveal key={step.num} delay={i * 80}>
-            <div className="step-item grid grid-cols-[60px_1fr] gap-6 py-8 border-t border-border hover:pl-2 transition-all duration-300 last:border-b last:border-border group">
-              <span className="font-cormorant text-5xl font-light text-border group-hover:text-gold transition-colors duration-300 leading-none">
-                {step.num}
-              </span>
-              <div>
-                <p className="font-archivo font-bold text-[0.82rem] uppercase tracking-[0.08em] text-ink mb-2">
-                  {step.title}
-                </p>
-                <p className="text-[0.9rem] text-muted leading-relaxed">
-                  {step.text}
-                </p>
+        <ol className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, i) => (
+            <li key={step.title}>
+              <ScrollReveal delay={i * 80} className="h-full">
+                <div className="card h-full p-7 transition-shadow duration-300 hover:shadow-card">
+                  <p aria-hidden="true" className="font-display text-5xl italic leading-none text-gold">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-8 font-display text-[1.7rem] leading-[1.15] text-ink">{step.title}</h3>
+                  <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">{step.text}</p>
+                </div>
+              </ScrollReveal>
+            </li>
+          ))}
+        </ol>
+
+        <ScrollReveal className="mt-4">
+          <div className="grid grid-cols-1 gap-6 rounded-2xl border border-border bg-cream p-7 lg:grid-cols-[180px_1fr_1fr] lg:gap-10">
+            <p className="eyebrow self-start">After you buy</p>
+            {after.map((a) => (
+              <div key={a.title}>
+                <h3 className="text-[0.95rem] font-bold text-ink">{a.title}</h3>
+                <p className="mt-1.5 text-[0.88rem] leading-relaxed text-muted">{a.text}</p>
               </div>
-            </div>
-          </ScrollReveal>
-        ))}
+            ))}
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

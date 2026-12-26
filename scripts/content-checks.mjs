@@ -46,7 +46,7 @@ for (const [file, t] of Object.entries(text)) {
     const hits = [...t.matchAll(/.{30}Perth.{20}/g)].map((m) => m[0]);
     ok(hits.every((h) => /Sydney, Melbourne, Perth, Brisbane/.test(h)), "articles: Perth only in the list of home cities: " + hits.join(" | "));
     ok(!/\bWA licensing|\bin WA\b|Western Australia/.test(t), "articles: no WA-only positioning");
-  } else if (!/lib\/(chatbox|questionnaire)\/content|lib\/faq/.test(file)) {
+  } else if (!/lib\/questionnaire\/content|lib\/faq|lib\/supra\//.test(file)) {
     ok(!/Perth|Mandurah/.test(t), `${file}: Perth-specific wording`);
   }
 }
@@ -97,11 +97,18 @@ for (const [file, t] of Object.entries(text)) {
 }
 ok(!/NEXT_PUBLIC_[A-Z_]*(TOKEN|SECRET|KEY)/.test(Object.values(text).join("\n")), "no secret in NEXT_PUBLIC_ variable");
 
-// --- Chatbox and questionnaire stay independent
-ok(!/questionnaire/i.test(text["lib/chatbox/content.ts"] + text["lib/chatbox/engine.ts"]), "chatbox does not depend on the questionnaire");
-ok(!/chatbox/i.test(text["lib/questionnaire/engine.ts"] + text["lib/questionnaire/content.ts"]), "questionnaire does not depend on the chatbox");
-ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(text["components/chatbox/Chatbox.tsx"] + text["components/questionnaire/BuyerQuestionnaire.tsx"] + text["lib/chatbox/engine.ts"] + text["lib/questionnaire/engine.ts"]), "chatbox and questionnaire make no network requests");
-ok(!/localStorage|sessionStorage|document\.cookie/.test(text["components/chatbox/Chatbox.tsx"] + text["components/questionnaire/BuyerQuestionnaire.tsx"]), "no browser storage of answers");
+// --- Supra assistant: independent of the questionnaire, local only, no AI or external services
+const supra = Object.entries(text).filter(([f]) => /^(lib|components)\/supra\//.test(f));
+const supraText = supra.map(([, t]) => t).join("\n");
+const quiz = text["components/questionnaire/BuyerQuestionnaire.tsx"] + text["lib/questionnaire/engine.ts"] + text["lib/questionnaire/content.ts"];
+ok(supra.length >= 15, "assistant source found (" + supra.length + " files)");
+ok(!/questionnaire\//i.test(supraText), "assistant does not depend on the questionnaire");
+ok(!/supra\//i.test(quiz), "questionnaire does not depend on the assistant");
+ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(supraText + quiz), "assistant and questionnaire make no network requests");
+ok(!/localStorage|sessionStorage|indexedDB|document\.cookie/.test(supraText + quiz), "no browser storage of answers");
+ok(!/dangerouslySetInnerHTML|innerHTML|eval\(|new Function/.test(supraText), "visitor text is never treated as markup or code");
+const pkg = fs.readFileSync(path.join(root, "package.json"), "utf8");
+ok(!/openai|anthropic|@google\/gen|langchain|"ai"|botpress|dialogflow|intercom/i.test(pkg + supraText), "no AI or chatbot service");
 
 console.log(`${checks} checks, ${fails} failed`);
 process.exitCode = fails ? 1 : 0;

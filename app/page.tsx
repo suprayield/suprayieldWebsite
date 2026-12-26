@@ -1,4 +1,3 @@
-import Cursor from "@/components/Cursor";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TrustBar from "@/components/TrustBar";
@@ -8,6 +7,7 @@ import Opportunities from "@/components/Opportunities";
 import BuyerStories from "@/components/BuyerStories";
 import ForWho from "@/components/ForWho";
 import Faq from "@/components/Faq";
+import IntelligencePreview from "@/components/IntelligencePreview";
 import About from "@/components/About";
 import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
@@ -60,7 +60,6 @@ export default function Home() {
     <>
       <JsonLd data={jsonLd} />
       <LandingView />
-      <Cursor />
       <Navbar />
       <main id="main">
         <Hero />
@@ -70,8 +69,9 @@ export default function Home() {
         <Opportunities />
         <BuyerStories />
         <ForWho />
-        <Faq />
         <About />
+        <IntelligencePreview />
+        <Faq />
         <CtaSection />
       </main>
       <Footer />
