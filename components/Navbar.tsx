@@ -9,7 +9,7 @@ import Wordmark from "@/components/Wordmark";
 const LINKS = [
   { label: "How It Works", href: "/#how", section: "how" },
   { label: "Opportunities", href: "/#opportunities", section: "opportunities" },
-  { label: "Results", href: "/#stories", section: "stories" },
+  { label: "Scenarios", href: "/#stories", section: "stories" },
   { label: "About", href: "/#about", section: "about" },
   { label: "Property Intelligence", href: "/property-intelligence", section: null },
 ];

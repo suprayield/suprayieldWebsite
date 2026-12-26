@@ -16,7 +16,7 @@ const display = Instrument_Serif({
 
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
-const TITLE = "SupraYield | Australia-wide Buyer's Agent for Property Investors & Home Buyers";
+const TITLE = "SupraYield | Australia-wide Property Buying & Investment Support";
 const DESCRIPTION =
   "Australia-wide property buying and investment support led by Supra Mitra. Understand the numbers, uncover value and book an introductory consultation.";
 

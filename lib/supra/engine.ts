@@ -59,6 +59,7 @@ function journeyFor(scores: Partial<Record<IntentId, number>>, ask: boolean, cur
   const has = (i: IntentId) => (scores[i] ?? 0) >= 3;
   // "Is there a first home owner grant?" is a question about grants, not the start of a journey.
   if (ask && has("grants")) return undefined;
+  if (has("selling") || has("renting") || (ask && has("advice"))) return undefined;
   if (has("existingOwner")) return "existingOwner";
   const home = has("familyHome") ? "family" : has("firstHome") ? "firstHome" : has("ownerOccupier") ? "homeBuyer" : undefined;
   if (home && has("investment")) return "clarify";
@@ -73,7 +74,7 @@ function journeyFor(scores: Partial<Record<IntentId, number>>, ask: boolean, cur
 
 /** Informational topics, most specific first. */
 const TOPICS: IntentId[] = [
-  "identity", "privacy", "booking", "grants", "returns", "marketData", "listings", "evaluation", "overseas", "fees", "contact",
+  "identity", "privacy", "booking", "selling", "renting", "timeline", "grants", "returns", "marketData", "listings", "evaluation", "overseas", "fees", "contact",
   "advice", "dueDiligence", "buyingCosts", "subdivision", "dualOccupancy", "rezoning", "offMarket", "development", "renovation",
   "interstate", "finance", "about", "advocacy", "consultation", "process", "research", "location", "budget", "goals", "services",
 ];
@@ -82,6 +83,7 @@ const YES = /^(yes|yep|yeah|yup|sure|correct|it is|definitely|i am|ok|okay)\b/;
 const JUST_YES = /^(yes|yep|yeah|yup|sure|ok|okay|i do|there are)$/;
 const NO = /^(no|nope|nah|not yet|not really|not for now|not a priority)\b/;
 const UNSURE = /^(not sure( yet)?|unsure|no idea|i do not know|dunno|idk|skip( this)?|pass|prefer (not to say|to discuss)|either|any|anything|whatever|maybe( later)?|flexible|no preference)$/;
+const WHY = /^(why( do you (need|want|ask)( to know)?( that)?)?|what do you mean( by that)?|no idea what you mean|i do not (understand|get it)|huh|meaning)$/;
 const FREE_TEXT: SlotKey[] = ["household", "priorities", "concerns", "reason", "objective"];
 
 /** Interprets a reply to the question currently on screen. */
@@ -89,7 +91,7 @@ function answerFor(slot: SlotKey, raw: string, n: string, found: Slots, question
   if (UNSURE.test(n)) return /discuss/.test(n) ? "Prefer to discuss" : "Not sure yet";
   if (slot === "firstHome") return YES.test(n) ? "Yes" : NO.test(n) ? "No" : found.firstHome;
   if (slot === "valueAdd") return found.valueAdd ?? (YES.test(n) ? "Open to value-add ideas" : NO.test(n) ? "Not a priority" : undefined);
-  if (slot === "finance") return found.finance ?? (/^(yes|yep)\b/.test(n) ? "Pre-approved" : NO.test(n) ? "Not started yet" : undefined);
+  if (slot === "finance") return found.finance ?? (/\bcash\b/.test(n) && !question_ ? "Cash buyer" : /^(yes|yep)\b/.test(n) ? "Pre-approved" : NO.test(n) ? "Not started yet" : undefined);
   if (slot === "goal") return found.goal;
   if (slot === "objective" && !question_) {
     if (/\binvest/.test(n)) return "Investment";
@@ -151,6 +153,14 @@ export function respond(state: State, input: string, forced?: Pick<Chip, "slot" 
   if (PERSONAL.test(raw)) { intent = "personal"; recognition = "partial"; return special(fallback.personal, { cta: true }); }
   if (ABUSE.test(n)) { intent = "abuse"; recognition = "unsupported"; return special(fallback.abuse, { cta: true }); }
 
+  if (asked && WHY.test(n)) { intent = "explain"; misses = 0; replies.push({ text: `${fallback.whyAsk} ${question(asked, journey!)}` }); return commit(); }
+  if (/^(stop|no more questions|enough|never ?mind|cancel)$/.test(n)) {
+    intent = "stop"; asked = null; misses = 0; chips = TOPIC_CHIPS;
+    replies.push({ text: fallback.stopped });
+    return commit();
+  }
+  if (!asked && JUST_YES.test(n)) { intent = "acknowledge"; misses = 0; replies.push({ text: fallback.acknowledge }); return commit(); }
+
   // 2. Read the message.
   const scores = forced?.slot ? {} : scoreIntents(n);
   const ask = isQuestion(raw, n);
@@ -163,7 +173,7 @@ export function respond(state: State, input: string, forced?: Pick<Chip, "slot" 
   const smalltalk = ["greeting", "thanks", "goodbye", "help"].includes(top ?? "");
   const propertyIntent = top !== undefined && !smalltalk;
   const propertyWords = /\b(property|properties|house|home|invest\w*|buy\w*|apartment|unit|suburb|rent\w*|mortgage)\b/.test(n);
-  if (offTopic && !propertyIntent && !propertyWords) {
+  if (offTopic && (!propertyIntent || ["location", "process", "research"].includes(top!)) && !propertyWords) {
     misses += 1;
     intent = "outOfScope";
     recognition = "unsupported";

@@ -79,7 +79,7 @@ export const SUPPORT: QOption[] = [
   { code: "understand_options", label: "Understanding my options first" },
 ];
 
-export const COMPLETION_HEADLINE = "Let's book a call with Supra.";
+export const COMPLETION_HEADLINE = "Let's book a call with Supra Mitra.";
 export const COMPLETION_LINES = {
   investment: "We can talk through your investment goals, budget and possible opportunities.",
   home: "We can talk through your ideal home and what to look for.",

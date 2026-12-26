@@ -23,5 +23,8 @@ export const buying: Record<string, Entry> = {
   grants: { text: "Government grants, concessions and eligibility rules change and differ by state, so I won't guess. Check your state or territory revenue office, or ask your lender or conveyancer." },
   advice: { text: "Tax, SMSF, legal and financial questions need a qualified professional. SupraYield gives general property information and does not provide that advice." },
   evaluation: { text: faq("property-assessment"), cta: true },
+  timeline: { text: "It varies with your finance, how long the search takes, the contract terms and the settlement period, so I can't give a reliable timeframe. A consultation can go through yours.", cta: true },
+  selling: { text: "I'm set up to help with buying property rather than selling it. If selling is part of a next purchase, you can raise it in a consultation.", cta: true },
+  renting: { text: "I'm set up to help with buying property, not finding a place to rent. If you're thinking of buying, or buying to rent out, I can help with that." },
   listings: { text: "I don't hold live listings or current opportunities. SupraYield isn't a listing platform. If you describe what you're after, the team can discuss a search on a call.", cta: true },
 };

@@ -6,10 +6,10 @@
 type Rule = [RegExp, number];
 
 export const INTENTS = {
-  greeting: [[/^(hi|hello|hey|hiya|howdy|g'?day|good (morning|afternoon|evening)|yo)\b( there| supra)?/, 3]],
+  greeting: [[/^how are you\b|^how is it going\b/, 3], [/^(hi|hello|hey|hiya|howdy|g'?day|good (morning|afternoon|evening)|yo)\b( there| supra)?/, 3]],
   thanks: [[/\b(thanks|thank you|appreciate it)\b/, 2]],
   goodbye: [[/^(bye|goodbye|see (you|ya)|that is all)\b/, 3]],
-  identity: [[/\bare you (a )?(real|human|person|bot|robot|ai|chat ?gpt|machine)\b|\b(who|what) are you\b|\bis this (a )?(real|human|bot|ai)\b/, 6]],
+  identity: [[/\bwhat is your name\b|\bwho am i (talking|speaking|chatting) (to|with)\b|\bare you (a )?(real|human|person|bot|robot|ai|chat ?gpt|machine)\b|\b(who|what) are you\b|\bis this (a )?(real|human|bot|ai)\b/, 6]],
   help: [[/\b(what can (you|i) (do|ask|help)|how can you help|menu|topics|options)\b|^(can you )?help( me)?$/, 3], [/\bi (have|got) a question\b|^question$/, 4]],
 
   investment: [
@@ -17,7 +17,7 @@ export const INTENTS = {
     [/\b(buy(ing)?|looking for|need|want) (a |an )?(rental|investment)\b/, 6],
     [/\brental property\b|\bproperty that (generates|earns|makes|produces) (an )?(income|money)\b|\b(generates?|produces?) (rental )?income\b/, 5],
     [/\bi (want|would like|am looking|plan|am planning|am keen) (to )?invest|\bfirst investment\b|\blooking (for|to) invest/, 6],
-    [/\binvest(ment|ing|or)?\b/, 3], [/\b(passive income|negative(ly)? gear|positive(ly)? gear|portfolio)\b/, 3],
+    [/\binvest(ment|ing|or)?\b/, 3], [/\b(passive income|negative(ly)? gear(ed|ing)?|positive(ly)? gear(ed|ing)?|portfolio)\b/, 3],
   ],
   firstHome: [
     [/\bfirst (home|house)\b|\bfirst home buyer\b|\bbuying my first (place|property)\b|\bmy first (place|property)\b/, 7],
@@ -54,7 +54,7 @@ export const INTENTS = {
   fees: [[/\b(fees?|charges?|pricing|price of (your|the) service|how much (do|does|is|would) (you|supra ?yield|it|your service)( cost| charge)?|cost of (your|the) service|commission)\b/, 6]],
   consultation: [[/\b(consultation|consult|intro(ductory)? call|first call|what happens (on|in) (the|a) call)\b/, 4]],
   booking: [[/\b(book|schedule|arrange|set up|make)\b.{0,20}\b(call|consult|consultation|meeting|appointment|time)\b|\bcalendly\b|^book$|\b(speak|talk|chat) (to|with) (someone|a person|supra|the team|you)\b/, 7]],
-  contact: [[/\b(contact|phone( number)?|email address|call you|reach you|your (number|email|office|address))\b/, 5]],
+  contact: [[/\b(contact|phone( number)?|email address|call you|reach you|your (number|email|office|address))\b|\b(your|an|a) office\b|\bwhere are you (located|based)\b/, 6]],
   about: [[/\b(about (supra ?yield|you|your (company|business))|who is (supra|behind)|who (runs|owns) supra|supra mitra|what is supra ?yield|are you licensed|licen[cs]e|testimonials?|reviews?|past clients|track record|results)\b/, 6]],
 
   location: [[/\b(where (should|can|do|is)|best (suburb|area|location|place|city|state)|which (suburb|area|state|city)|what areas|locations?|interstate)\b/, 4]],
@@ -66,7 +66,10 @@ export const INTENTS = {
   marketData: [[/\b(median|market (trend|data|update|forecast)|property prices?|house prices?|prices? (going|rise|fall|drop)|is (now|it) a good time|will prices|rental yields? (in|for)|vacancy rate|interest rates?|boom|crash|hotspots?)\b/, 7]],
   returns: [[/\b(guarantee[ds]?|how much (will|can) i (make|earn)|expected returns?|what returns?|double my money)\b/, 7]],
   grants: [[/\b(grants?|first home (owner|guarantee)|fhog|concessions?|exemption|eligib\w*|government scheme)\b/, 9]],
-  advice: [[/\b(tax|smsf|super(annuation)? fund|legal advice|financial advice|capital gains|depreciation)\b/, 6]],
+  advice: [[/\b(negative(ly)?|positive(ly)?) gear(ed|ing)?\b/, 7], [/\b(tax|smsf|super(annuation)? fund|legal advice|financial advice|capital gains|depreciation)\b/, 6]],
+  timeline: [[/\bhow long\b.{0,30}\b(buy|buying|purchase|process|take|settle|settlement)\b/, 8]],
+  selling: [[/\b(sell|selling)\b.{0,20}\b(house|home|property|apartment|unit|it|mine)\b|\bi (want|need|am looking) to sell\b/, 8]],
+  renting: [[/\b(to rent|for rent|renting)\b|\brental to live\b|\b(want|need|looking) (to|for) (rent|a rental to live)\b|\bfind (me )?a rental\b.{0,15}\blive\b/, 8]],
   evaluation: [[/\b(assess|evaluate|check|review|second opinion|opinion on)\b.{0,30}\b(property|house|listing|unit|apartment|one)\b|\bi (have )?(already )?(found|seen) (a |the )?(property|house|place)\b/, 7]],
   privacy: [[/\b(privacy|my (data|information|details)|do you (store|save|keep|record))\b/, 5]],
 } satisfies Record<string, Rule[]>;

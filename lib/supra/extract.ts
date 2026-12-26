@@ -20,7 +20,7 @@ const title = (s: string) => s.replace(/\b[a-z]/g, (c) => c.toUpperCase());
 export function extractLocation(n: string): string | undefined {
   const found: string[] = [];
   // Longest names first so "western sydney" wins over "sydney".
-  let rest = n;
+  let rest = n.replace(new RegExp(`\\bnot (in )?(${PLACES.join("|")})\\b`, "g"), " ");
   for (const p of [...PLACES].sort((a, b) => b.length - a.length)) {
     const re = new RegExp(`\\b${p}\\b`);
     if (re.test(rest)) { found.push(title(p).replace("Nsw", "NSW")); rest = rest.replace(re, " "); }
@@ -67,8 +67,8 @@ export function extractBudget(n: string, asked = false): string | undefined {
     const v = toAmount(m[1], m[2], m[3], undefined, asked);
     if (!v) continue;
     const before = n.slice(0, m.index);
-    if (/\b(under|below|less than|up to|max|maximum)\s?$/.test(before)) return `Up to ${money(v)}`;
-    if (/\b(over|above|more than|at least)\s?$/.test(before)) return `Over ${money(v)}`;
+    if (/\b(under|below|(?<!(no|not) )less than|up to|max|maximum|(no|not) (more|higher) than|(no|not) (over|above))\s?$/.test(before)) return `Up to ${money(v)}`;
+    if (/\b(over|above|more than|at least|(no|not) less than)\s?$/.test(before)) return `Over ${money(v)}`;
     return money(v);
   }
   return undefined;
@@ -92,7 +92,7 @@ export function extractTiming(n: string, asked = false): string | undefined {
 
 export function extractFinance(n: string): string | undefined {
   if (/\b(not|no|yet to get|without)\b[a-z ]{0,12}\bpre[- ]?approv/.test(n)) return "Not pre-approved yet";
-  if (/\bcash (buyer|purchase)\b|\bbuying (with|in) cash\b|\bpaying cash\b/.test(n)) return "Cash buyer";
+  if (/^(with )?cash$|\bcash (buyer|purchase)\b|\bbuying (with|in) cash\b|\bpaying cash\b/.test(n)) return "Cash buyer";
   if (/\bpre[- ]?approv/.test(n) && !/\b(what|how|why|do i|need|should|can i|is it|does)\b/.test(n)) return "Pre-approved";
   if (/\b(speaking|talking|working|meeting)\b[a-z ]{0,15}\b(broker|bank|lender)\b|\bhave a (mortgage )?broker\b/.test(n)) return "Speaking with a broker or bank";
   if (/\b(not started|have not started|no finance yet|not looked into finance)\b/.test(n)) return "Not started yet";

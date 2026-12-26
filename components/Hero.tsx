@@ -24,9 +24,6 @@ export default function Hero() {
             <BookCallButton source="hero" className="btn-primary">Book a Property Consultation</BookCallButton>
             <Link href="#how" className="btn-secondary">Explore How It Works</Link>
           </div>
-          <p className="mt-8 max-w-md border-l border-gold pl-4 text-[0.85rem] leading-relaxed text-muted">
-            Led by <span className="font-semibold text-ink">Supra Mitra</span>, Australia-wide buyer&apos;s agent &amp; property investor.
-          </p>
         </div>
 
         <div id="supra" className="scroll-mt-24">

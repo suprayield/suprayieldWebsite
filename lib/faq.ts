@@ -112,8 +112,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         id: "fees",
-        q: "How much does SupraYield charge for a buyer's agent service?",
-        a: "Fees depend on scope, from assessment of an identified property to full acquisition support. Discuss fees with Supra; agree terms before work begins.",
+        q: "How much does SupraYield charge for its property buying service?",
+        a: "Fees depend on scope, from assessment of an identified property to full acquisition support. Discuss fees with Supra Mitra; agree terms before work begins.",
       },
       {
         id: "book-a-consultation",

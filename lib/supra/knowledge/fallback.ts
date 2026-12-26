@@ -1,5 +1,8 @@
 /** Replies for anything outside the rules. */
 export const fallback = {
+  whyAsk: "I ask so the summary reflects what matters to you. It stays in your browser, and you can say \"skip\" to any question.",
+  stopped: "No problem, I'll stop the questions. Your answers are kept while this page is open. Ask me anything about buying property.",
+  acknowledge: "Sure. What would you like to know about buying property?",
   outOfScope: "I'm designed to help with Australian property buying, buyer advocacy and property opportunities. I may not be the best assistant for that topic, but I can help with property questions, such as investing, buying a home or how SupraYield works.",
   unknownFirst: "I'm not completely sure what you're asking. Could you rephrase that in relation to property buying or property investment?",
   unknownAgain: "I may not have the information to answer that accurately. The SupraYield team can discuss your situation directly.",

@@ -4,7 +4,7 @@ const values = [
   "Research-first: recommendations are backed by evidence and due diligence",
   "Numbers-conscious: yield, cash flow and growth are kept separate",
   "Honest about risk: no guaranteed returns, growth or outcomes",
-  "Personal: you deal with Supra Mitra, one to one",
+  "Personal: you deal with the founder, one to one",
 ];
 
 const firstCall = [
@@ -23,7 +23,7 @@ export default function About() {
             Don&apos;t just buy property. Buy with <em className="text-gold-light">an edge</em>.
           </h2>
           <p className="mt-7 font-display text-[1.5rem] leading-snug text-paper/90">
-            Hi, I&apos;m Supra Mitra. SupraYield is built on a simple idea: many buyers judge a property as it is, not as it
+            I&apos;m Supra Mitra, and I lead SupraYield. It is built on a simple idea: many buyers judge a property as it is, not as it
             could be.
           </p>
           <p className="mt-5 text-[0.98rem] leading-relaxed text-paper/75">

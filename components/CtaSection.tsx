@@ -12,7 +12,7 @@ export default function CtaSection() {
             Let&apos;s see if we&apos;re a <em className="text-gold-light">good fit</em>.
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-paper/75">
-            Bring your goals, budget and questions. I&apos;ll bring a property investor&apos;s perspective. An introductory
+            Bring your goals, budget and questions. I&apos;ll bring a numbers-first perspective. An introductory
             call, with no obligation to proceed.
           </p>
           <BookCallButton source="cta_section" className="btn-gold mt-10">Book a Property Consultation</BookCallButton>

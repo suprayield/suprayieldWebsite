@@ -7,7 +7,7 @@ const PHRASES: [RegExp, string][] = [
   [/\b(what|where|how|who|that|there|it)'s\b/g, "$1 is"], [/\by'?all\b/g, "you"],
   [/\b(look|looking|search|searching) 4\b/g, "$1 for"], [/\b(want|like|looking|need) 2\b/g, "$1 to"],
   [/\bu\b/g, "you"], [/\bur\b/g, "your"], [/\br u\b/g, "are you"], [/\b(pls|plz)\b/g, "please"], [/\b(thx|ty|cheers)\b/g, "thanks"],
-  [/\bfhb\b/g, "first home buyer"], [/\bfirst[- ]time\b/g, "first"], [/\b(ip|invest prop)\b/g, "investment property"],
+  [/\bhalf a (million|mil)\b/g, "500k"], [/\bfhb\b/g, "first home buyer"], [/\bfirst[- ]time\b/g, "first"], [/\b(ip|invest prop)\b/g, "investment property"],
   [/\binv\b/g, "investment"], [/\bbrissie\b/g, "brisbane"], [/\bmelb\b/g, "melbourne"], [/\bsyd\b/g, "sydney"],
 ];
 

@@ -1,7 +1,7 @@
 const points = [
   { title: "Investment-led thinking", text: "Yield, cash flow and growth kept separate" },
   { title: "Australia-wide search", text: "Shaped by your goals, not a set city" },
-  { title: "Personal representation", text: "You speak with Supra Mitra, one to one" },
+  { title: "One-to-one approach", text: "You deal with the person who leads SupraYield" },
 ];
 const COVERAGE = ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"];
 

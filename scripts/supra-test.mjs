@@ -147,5 +147,26 @@ ok(!/\b\d+(\.\d+)?\s?%/.test(everything), "no yields or statistics");
 ok(!/\blic(ence)?\.?\s*(no\.?)?\s*\d|pty ltd|award[- ]winning|\d+\+? years/i.test(everything), "no invented credentials");
 ok(!/\bi am (an? )?(ai|human)\b|powered by ai/i.test(everything), "no AI or human claim");
 
+// Phrasing found in pre-release review
+{
+  const run = (...lines) => lines.reduce((s, l) => respond(s, l), initialState());
+  const reply = (s) => s.messages.slice(s.messages.map((m) => m.role).lastIndexOf("user") + 1).map((m) => m.text).join(" ");
+  const upTo = ["growth", "Brisbane"];
+  const ok = (cond, name) => { if (!cond) throw new Error(`review regression: ${name}`); };
+  ok(run("I want to invest", ...upTo, "my budget is not more than 700k").slots.budget === "Up to $700k", "ceiling");
+  ok(run("I want to invest", ...upTo, "no less than 700k").slots.budget === "Over $700k", "floor");
+  ok(run("I want to invest", ...upTo, "half a million").slots.budget === "$500k", "half a million");
+  ok(run("I want to invest", "growth", "not Sydney, Melbourne").slots.location === "Melbourne", "ruled-out place");
+  ok(run("I want to invest", ...upTo, "800k", "cash").slots.finance === "Cash buyer", "cash");
+  for (const q of ["why?", "what do you mean?", "why do you need to know?", "no idea what you mean"]) {
+    const s = run("I want to invest", q);
+    ok(s.asked === "goal" && /I ask so/.test(reply(s)), q);
+  }
+  ok(run("I want to invest", "stop").asked === null, "stop");
+  for (const q of ["How are you?", "ok", "what is your name", "do you have an office in Sydney?", "how long does buying take", "what is negative gearing"]) ok(!["unknown", null].includes(run(q).intent), q);
+  for (const q of ["I want to sell my house", "I want to rent an apartment", "can you find me a rental to live in"]) ok(run(q).journey === null && /buying/.test(reply(run(q))), q);
+  ok(run("where is Bitcoin going").intent === "outOfScope", "off-topic where");
+}
+
 console.log(`${checks} checks, ${fails} failed`);
 process.exitCode = fails ? 1 : 0;
