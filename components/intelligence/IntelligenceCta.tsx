@@ -1,3 +1,4 @@
+import { COVERAGE_LINE, FEES_LINE, OBLIGATION_LINE, SERVICES_LINE } from "@/lib/business";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -38,6 +39,9 @@ export default function IntelligenceCta({
           {p}
         </p>
       ))}
+      <p className="mb-6 text-[0.9rem] leading-relaxed text-paper/70">
+        {COVERAGE_LINE} {SERVICES_LINE} {FEES_LINE} {OBLIGATION_LINE}
+      </p>
       {tagline && (
         <p className="mx-auto mb-2 mt-8 max-w-xl font-display text-2xl italic leading-snug text-gold-light">{tagline}</p>
       )}

@@ -10,7 +10,7 @@ const values = [
 const firstCall = [
   { title: "Your goals", text: "What you want to buy, your budget range and your timing." },
   { title: "The fit", text: "Whether SupraYield's approach suits you, and what help you actually need." },
-  { title: "Next steps", text: "A clear idea of what to do next." },
+  { title: "Next steps", text: "A clear idea of what to do next. No obligation to proceed." },
 ];
 
 export default function About() {
@@ -27,7 +27,8 @@ export default function About() {
             could be.
           </p>
           <p className="mt-5 text-[0.98rem] leading-relaxed text-paper/75">
-            The aim is to help buyers look past the listing, understand the numbers and make a more informed decision anywhere in
+            SupraYield provides property buying support Australia-wide, coordinates property due diligence and assists with
+            purchase negotiations. The aim is to help buyers understand the numbers and make a more informed decision in
             Australia. SupraYield is not a listing platform and it is not a developer. Property outcomes are never
             guaranteed, and the final decision is always yours.
           </p>

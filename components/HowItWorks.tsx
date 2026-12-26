@@ -16,15 +16,15 @@ const steps = [
     text: "Where relevant, model purchase costs, holding costs, likely rent and improvement scenarios, including downside cases, so the assumptions are clear before you commit.",
   },
   {
-    title: "Check, then buy",
-    text: "Complete due diligence with qualified specialists and negotiate with clear reasons for your price. The final decision always stays with you.",
+    title: "Support the purchase",
+    text: "We coordinate property due diligence and assist with purchase negotiations. The final decision always stays with you.",
   },
 ];
 
 const after = [
   {
     title: "Handover and connection",
-    text: "After settlement, your plans may call for professionals such as town planners, architects and project managers.",
+    text: "After settlement, we can introduce you to relevant professionals, including town planners and architects.",
   },
   {
     title: "Value and cash flow",

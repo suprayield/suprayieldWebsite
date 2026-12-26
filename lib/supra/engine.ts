@@ -74,7 +74,7 @@ function journeyFor(scores: Partial<Record<IntentId, number>>, ask: boolean, cur
 
 /** Informational topics, most specific first. */
 const TOPICS: IntentId[] = [
-  "identity", "privacy", "booking", "selling", "renting", "timeline", "grants", "returns", "marketData", "listings", "evaluation", "overseas", "fees", "contact",
+  "identity", "privacy", "licensing", "obligation", "fees", "coverage", "aftercare", "auction", "search", "negotiation", "booking", "selling", "renting", "timeline", "grants", "returns", "marketData", "listings", "evaluation", "overseas", "fees", "contact",
   "advice", "dueDiligence", "buyingCosts", "subdivision", "dualOccupancy", "rezoning", "offMarket", "development", "renovation",
   "interstate", "finance", "about", "advocacy", "consultation", "process", "research", "location", "budget", "goals", "services",
 ];

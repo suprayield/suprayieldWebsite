@@ -1,3 +1,4 @@
+import { LICENSING_NOTE } from "@/lib/business";
 import Link from "next/link";
 import FooterBookLink from "./FooterBookLink";
 import Wordmark from "./Wordmark";
@@ -17,7 +18,7 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <Wordmark light />
             <p className="mt-4 max-w-xs text-[0.85rem] leading-relaxed text-paper/65">
-              Australia-wide property buying and investment support, led by Supra Mitra.
+              Australia-wide property buying support, led by Supra Mitra.
             </p>
             <FooterBookLink className="btn mt-5 border border-gold/50 text-paper hover:bg-gold hover:text-ink" />
           </div>
@@ -35,8 +36,8 @@ export default function Footer() {
 
         <div className="mt-14 border-t border-white/10 pt-6 text-[0.75rem] leading-relaxed text-paper/55">
           <p>
-            General information only. Not financial, legal or tax advice. Property outcomes are not guaranteed. Services
-            available in each state or territory depend on applicable licensing and local service arrangements.
+            General information only. Not financial, legal or tax advice. Property outcomes are not guaranteed.{" "}
+            {LICENSING_NOTE}
           </p>
           <p className="mt-3">© {new Date().getFullYear()} SupraYield.</p>
         </div>

@@ -75,7 +75,7 @@ for (const line of ["I'm looking to invest.", "I'm buying my first home.", "I'm 
   if (s.journey === "family") ok(!("goal" in s.slots), "family journey has no investment goal");
 }
 // Question mid-journey is answered and the pending question is repeated
-{ let s = say("I want to invest"); s = respond(s, "what are your fees?"); eq(s.asked, "goal", "still waiting on goal"); ok(last(s).includes("Fees are not published") && last(s).includes("Back to your plans"), "answer then resume"); }
+{ let s = say("I want to invest"); s = respond(s, "what are your fees?"); eq(s.asked, "goal", "still waiting on goal"); ok(last(s).includes("depend on the scope") && last(s).includes("Back to your plans"), "answer then resume"); }
 { let s = say("I want to invest", "both", "Brisbane"); s = respond(s, "what about Perth?"); eq(s.slots.location, "Brisbane", "a question does not overwrite"); }
 // Skip and unsure
 { const s = say("I want to invest", "not sure"); eq(s.slots.goal, "Not sure yet", "unsure stored"); eq(s.asked, "location", "moves on"); }
@@ -146,6 +146,27 @@ ok(!/\$\s?\d/.test(everything), "no prices or fee figures");
 ok(!/\b\d+(\.\d+)?\s?%/.test(everything), "no yields or statistics");
 ok(!/\blic(ence)?\.?\s*(no\.?)?\s*\d|pty ltd|award[- ]winning|\d+\+? years/i.test(everything), "no invented credentials");
 ok(!/\bi am (an? )?(ai|human)\b|powered by ai/i.test(everything), "no AI or human claim");
+
+// Owner-confirmed facts, asked the way visitors ask
+{
+  const answer = (q) => { const s = respond(initialState(), q); return s.messages.slice(2).map((m) => m.text).join(" "); };
+  const expect = (qs, re) => { for (const q of qs) { if (!re.test(answer(q))) throw new Error(`confirmed fact: ${q} -> ${answer(q)}`); } };
+  expect(["Do you cover Tasmania?", "do you help in WA?", "Which states do you cover?", "can you help me buy in Darwin?", "do you work Australia-wide?"], /all eight states and territories/);
+  expect(["Do you do due diligence?", "can you coordinate building and pest inspections?"], /coordinate property due diligence|coordinates property due diligence/);
+  expect(["Can you negotiate for me?", "do you help with negotiations?"], /assists clients with property purchase negotiations/);
+  expect(["What are your fees?", "how much do you charge?"], /depend on the scope of work/);
+  expect(["Is there any obligation?", "do I have to proceed after the call?", "is the consultation free?"], /no obligation to proceed/);
+  expect(["What happens after settlement?", "can you recommend an architect?", "do you know a town planner?"], /town planners and architects/);
+  expect(["Are you licensed?", "are you a registered buyer's agent?", "are you a buyers agent?"], /can't confirm specific licences or registrations/);
+  expect(["are you available in NT", "I'm in Perth, can you help me?"], /all eight states and territories/);
+  expect(["do I pay upfront", "how much would it cost me", "what does negotiation-only cost"], /depend on the scope of work/);
+  expect(["can you get me a discount"], /no particular price or outcome is guaranteed/);
+  expect(["do you bid at auction"], /can't confirm that this includes bidding/);
+  expect(["can you find me a property"], /can't confirm the details of a property search/);
+  expect(["can you introduce me to a surveyor"], /relevant professionals/);
+  expect(["what qualifications do you have"], /can't confirm specific licences/);
+  expect(["is the consultation free?"], /^(?!.*\b(is|it's) free\b)/);
+}
 
 // Phrasing found in pre-release review
 {

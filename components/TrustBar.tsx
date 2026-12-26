@@ -1,6 +1,7 @@
+import { STATES } from "@/lib/business";
 const points = [
-  { title: "Investment-led thinking", text: "Yield, cash flow and growth kept separate" },
-  { title: "Australia-wide search", text: "Shaped by your goals, not a set city" },
+  { title: "Purchase support", text: "Due diligence coordinated, negotiations assisted" },
+  { title: "Australia-wide support", text: "All eight states and territories" },
   { title: "Founder-led", text: "SupraYield is led by Supra Mitra" },
 ];
 
@@ -16,7 +17,10 @@ export default function TrustBar() {
         ))}
       </ul>
       <div className="container-site flex flex-col gap-3 border-t border-border py-4 text-[0.75rem] text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>Representation depends on local licensing and service arrangements.</p>
+        <ul aria-label="States and territories covered" className="flex flex-wrap gap-x-4 gap-y-1 font-semibold tracking-[0.1em] text-ink/80">
+          {STATES.map((c) => <li key={c}>{c}</li>)}
+        </ul>
+        <p>Fees depend on the scope of work.</p>
       </div>
     </div>
   );

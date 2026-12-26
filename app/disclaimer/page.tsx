@@ -1,3 +1,4 @@
+import { COVERAGE_LINE, LICENSING_NOTE, OBLIGATION_LINE, SERVICES_LINE } from "@/lib/business";
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
 
@@ -26,10 +27,10 @@ export default function DisclaimerPage() {
       <p>Supra, the chat assistant on this website, is an automated, rule-based guide with prepared responses. It is not a live person and it does not provide advice. The buyer questionnaire only records the answers you choose to help prepare for a conversation. It does not assess eligibility, borrowing capacity or suitability.</p>
 
       <h2>Services and licensing</h2>
-      <p>Which services SupraYield can provide in each Australian state or territory depends on applicable licensing, registration and local service arrangements. Nothing on this website is an offer to provide a service in a place where that is not permitted. Ask during a consultation what applies to you.</p>
+      <p>{COVERAGE_LINE} {SERVICES_LINE} {LICENSING_NOTE}</p>
 
       <h2>Fees</h2>
-      <p>This website does not publish fees. Fees depend on the scope of work and are discussed and agreed before work begins.</p>
+      <p>Fees depend on the scope of work and are discussed and agreed before work begins. {OBLIGATION_LINE}</p>
 
       <h2>Bookings</h2>
       <p>A consultation is booked only when Calendly confirms it by email. Opening the booking window does not book anything.</p>

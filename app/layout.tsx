@@ -16,9 +16,9 @@ const display = Instrument_Serif({
 
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
-const TITLE = "SupraYield | Australia-wide Property Buying & Investment Support";
+const TITLE = "SupraYield | Australia-wide Property Buying Support";
 const DESCRIPTION =
-  "Australia-wide property buying and investment support led by Supra Mitra. Understand the numbers, uncover value and book an introductory consultation.";
+  "Australia-wide property buying support led by Supra Mitra, including due diligence coordination and purchase negotiation assistance. Book a consultation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

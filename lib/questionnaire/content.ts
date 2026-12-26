@@ -1,3 +1,4 @@
+import { FEES_LINE, OBLIGATION_LINE } from "../business";
 import type { QOption, QuestionDef } from "./types";
 
 /** Question wording and allowed values (specification section 5.1). Codes are stored; labels are display only. */
@@ -85,4 +86,5 @@ export const COMPLETION_LINES = {
   home: "We can talk through your ideal home and what to look for.",
   other: "We can talk through your goals and the best next steps.",
 };
+export const NO_OBLIGATION = `${OBLIGATION_LINE} ${FEES_LINE}`;
 export const BRIEF_TITLE = "SupraYield buyer brief";

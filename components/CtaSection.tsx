@@ -13,7 +13,7 @@ export default function CtaSection() {
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-paper/75">
             Bring your goals, budget and questions. An introductory
-            call is the place to talk them through.
+            call, with no obligation to proceed. Fees depend on the scope of work.
           </p>
           <BookCallButton source="cta_section" className="btn-gold mt-10">Book a Property Consultation</BookCallButton>
           <p className="mt-5 text-[0.78rem] text-paper/60">

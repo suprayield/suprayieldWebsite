@@ -61,6 +61,12 @@ ok(!/label: "Results"|\["Results"/.test(text["components/Navbar.tsx"] + text["co
 
 ok(!fs.existsSync("content/owner-review/removed-unverified-content.md"), "owner-review notes are not in the public repository");
 
+// --- Confirmed facts stay consistent; licensing stays unclaimed
+for (const [file, t] of Object.entries(text)) {
+  ok(!/\b(we are|SupraYield is|I am|I'm)\s+(a\s+)?(fully\s+)?(licensed|registered|accredited)\b|\bLic\.? ?(No\.?)? ?\d{4,}|licen[cs]e (number|no\.)\s*:?\s*\d|\blicensed buyer(&apos;|')?s agen(t|cy)\b/i.test(t), `${file}: unverified licensing claim`);
+  ok(!/Fees are not published|fees? (is|are) fixed|\bfree consultation\b/i.test(t), `${file}: fee wording conflicts with "depends on scope"`);
+}
+
 // --- Domain
 for (const [file, t] of Object.entries(text)) ok(!/localhost:3000|fireup/i.test(t), `${file}: stray localhost/old domain`);
 const site = text["lib/site.ts"];

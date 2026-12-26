@@ -4,7 +4,7 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
 import ScrollReveal from "@/components/ScrollReveal";
 import { track } from "@/lib/analytics";
-import { COMPLETION_HEADLINE, QUESTIONS } from "@/lib/questionnaire/content";
+import { COMPLETION_HEADLINE, NO_OBLIGATION, QUESTIONS } from "@/lib/questionnaire/content";
 import {
   TOTAL, answeredCount, briefLines, briefText, completionLine, initialState, isComplete, labelFor, optionsFor, progressPercent, reduce,
 } from "@/lib/questionnaire/engine";
@@ -161,7 +161,7 @@ export default function BuyerQuestionnaire() {
                   {complete ? COMPLETION_HEADLINE : "Here's your brief so far."}
                 </h3>
                 <p className="mb-6 text-[0.95rem] leading-relaxed text-muted">
-                  {complete ? completionLine(answers) : "You can book now or keep answering. Only the questions you answered are shown."}
+                  {complete ? completionLine(answers) : "You can book now or keep answering. Only the questions you answered are shown."} {NO_OBLIGATION}
                 </p>
 
                 <dl className="mb-6 divide-y divide-border rounded-xl border border-border">

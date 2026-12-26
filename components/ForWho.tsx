@@ -13,7 +13,7 @@ export default function ForWho() {
     <section id="who" aria-labelledby="who-heading" className="section border-t border-border bg-cream">
       <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <SectionHeading eyebrow="Who we work with" id="who-heading" title={<>Built for buyers who want <em className="text-gold-deep">the numbers</em></>}>
-          SupraYield provides property buying and investment support across Australia. It suits buyers who are ready to
+          SupraYield provides property buying support in every Australian state and territory. It suits buyers who are ready to
           do the numbers and move decisively when the right opportunity appears.
         </SectionHeading>
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">

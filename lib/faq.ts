@@ -1,8 +1,7 @@
 /**
  * Homepage FAQ: the 18 questions from the specification, in four groups.
  * Single source of truth for the visible FAQ and the FAQPage structured data (they must match exactly).
- * Statements about what SupraYield "can" do are subject to owner confirmation of service scope.
- * No fees, licences or guarantees are stated.
+ * Owner-confirmed facts live in ./business. No fee figures, licences or guarantees are stated.
  */
 export type FaqItem = { id: string; q: string; a: string };
 export type FaqGroup = { id: string; title: string; items: FaqItem[] };
@@ -57,12 +56,12 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "first-investment-property",
         q: "How do I buy my first investment property in Australia?",
-        a: "Clarify budget, financing, goals, timeframe and expenses. Compare locations and properties, arrange independent inspections and legal review, and establish assumptions before an offer.",
+        a: "Clarify budget, financing, goals, timeframe and expenses. Compare locations and properties, arrange independent inspections and legal review, and establish assumptions before an offer. SupraYield coordinates property due diligence and assists with purchase negotiations.",
       },
       {
         id: "due-diligence",
         q: "What should I check before buying an investment property?",
-        a: "Consider title, contract, building and pest condition, comparable sales, rent, recurring costs, insurance, planning constraints and tenancy. Use qualified specialists for legal, planning and building matters.",
+        a: "Consider title, contract, building and pest condition, comparable sales, rent, recurring costs, insurance, planning constraints and tenancy. Use qualified specialists for legal, planning and building matters. SupraYield can coordinate property due diligence.",
       },
       {
         id: "finance-pre-approval",
@@ -72,7 +71,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "property-assessment",
         q: "Can SupraYield assess a property I have already found?",
-        a: "You can raise it in an introductory consultation. Bring the listing and your objectives, and ask what assessment is offered. Comparable sales, rental evidence, improvement options and due diligence are all worth discussing.",
+        a: "Bring the listing and your objectives to an initial consultation. SupraYield can coordinate due diligence and assist with negotiation, and you can discuss what else needs checking. Fees depend on the scope of work.",
       },
     ],
   },
@@ -83,12 +82,12 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "states-and-territories",
         q: "Which states and territories does SupraYield help buyers explore?",
-        a: "SupraYield's focus is Australia-wide, and the search is shaped by your goals rather than a fixed city. What can be provided in a particular state or territory depends on local licensing, so confirm this in a consultation.",
+        a: "SupraYield provides property buying support in New South Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the ACT and the NT. The search is shaped by your goals rather than a fixed city.",
       },
       {
         id: "interstate",
         q: "Can I buy an investment property interstate without visiting in person?",
-        a: "Remote buying can use walkthroughs, independent inspections, local evidence and electronic communication. Ask who will coordinate each step, and obtain appropriate specialist advice.",
+        a: "Remote buying can use walkthroughs, independent inspections, local evidence and electronic communication. SupraYield provides support Australia-wide and coordinates property due diligence; obtain appropriate specialist advice.",
       },
       {
         id: "compare-across-states",
@@ -103,7 +102,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "what-a-buyers-agent-does",
         q: "What does an Australia-wide buyer's agent do for an investor?",
-        a: "A buyer's agent acts for the buyer. Services vary and can include defining the brief, identifying properties, comparing evidence, coordinating due diligence and negotiating. Confirm what any provider, including SupraYield, offers and is licensed to do where you are buying. The final decision remains with the buyer.",
+        a: "A buyer's agent acts for the buyer. Services vary and can include defining the brief, identifying properties, comparing evidence, coordinating due diligence and negotiating. SupraYield's buying support includes coordinating due diligence and assisting with purchase negotiations. The final decision remains with the buyer.",
       },
       {
         id: "is-a-buyers-agent-worth-it",
@@ -113,12 +112,12 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "fees",
         q: "How much does SupraYield charge for its property buying service?",
-        a: "Fees are not published on this website. Ask about cost and scope in a consultation, and agree terms in writing before any work begins.",
+        a: "SupraYield's fees depend on the scope of work. Discuss the scope and fee in a consultation, and agree terms before work begins.",
       },
       {
         id: "book-a-consultation",
         q: "How do I book a consultation with Supra Mitra?",
-        a: "Complete the guide or skip straight to booking. Discuss objectives, budget, timing and whether SupraYield fits.",
+        a: "Complete the guide or skip straight to booking. Discuss objectives, budget, timing and whether SupraYield fits. There is no obligation to proceed after an initial consultation.",
       },
     ],
   },
