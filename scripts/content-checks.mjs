@@ -56,7 +56,7 @@ for (const [file, t] of Object.entries(text)) {
   if (!/supra/i.test(file)) ok(!/(with|ask|contact|call) Supra(?!\s?Mitra|Yield|Chat|Provider|Dock)\b/.test(t), `${file}: "Supra" alone means the assistant, not the person`);
   ok(!/property investor(?!s)[^"]{0,3}(&apos;|')s perspective|buyer(&apos;|')s agent &amp; property investor/.test(t), `${file}: unconfirmed credential`);
 }
-ok(!/Buyer's Agent/.test(text["app/layout.tsx"]), "site title uses the approved fallback wording");
+ok(/Buyer's Agent/.test(text["app/layout.tsx"]), "site title describes the confirmed buyer's agency");
 ok(!/label: "Results"|\["Results"/.test(text["components/Navbar.tsx"] + text["components/Footer.tsx"]), "scenarios are not labelled as results");
 
 ok(!fs.existsSync("content/owner-review/removed-unverified-content.md"), "owner-review notes are not in the public repository");

@@ -1,6 +1,6 @@
 import { STATES } from "@/lib/business";
 const points = [
-  { title: "Purchase support", text: "Due diligence coordinated, negotiations assisted" },
+  { title: "Buyer's agency", text: "Search, due diligence, negotiation and auctions" },
   { title: "Australia-wide support", text: "All eight states and territories" },
   { title: "Founder-led", text: "SupraYield is led by Supra Mitra" },
 ];

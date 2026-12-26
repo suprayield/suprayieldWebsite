@@ -27,9 +27,9 @@ export default function About() {
             could be.
           </p>
           <p className="mt-5 text-[0.98rem] leading-relaxed text-paper/75">
-            SupraYield provides property buying support Australia-wide, coordinates property due diligence and assists with
-            purchase negotiations. The aim is to help buyers understand the numbers and make a more informed decision in
-            Australia. SupraYield is not a listing platform and it is not a developer. Property outcomes are never
+            SupraYield is a buyer&apos;s agency providing support Australia-wide: searching and shortlisting, coordinating due
+            diligence, and assisting with negotiation and auction bidding. The aim is to help buyers understand the numbers
+            and make a more informed decision. SupraYield is not a listing platform and it is not a developer. Property outcomes are never
             guaranteed, and the final decision is always yours.
           </p>
           <ul className="mt-9 divide-y divide-white/10 border-y border-white/10">

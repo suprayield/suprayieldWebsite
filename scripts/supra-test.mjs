@@ -153,19 +153,58 @@ ok(!/\bi am (an? )?(ai|human)\b|powered by ai/i.test(everything), "no AI or huma
   const expect = (qs, re) => { for (const q of qs) { if (!re.test(answer(q))) throw new Error(`confirmed fact: ${q} -> ${answer(q)}`); } };
   expect(["Do you cover Tasmania?", "do you help in WA?", "Which states do you cover?", "can you help me buy in Darwin?", "do you work Australia-wide?"], /all eight states and territories/);
   expect(["Do you do due diligence?", "can you coordinate building and pest inspections?"], /coordinate property due diligence|coordinates property due diligence/);
-  expect(["Can you negotiate for me?", "do you help with negotiations?"], /assists clients with property purchase negotiations/);
+  expect(["Can you negotiate for me?", "do you help with negotiations?"], /assists with property purchase negotiations/);
   expect(["What are your fees?", "how much do you charge?"], /depend on the scope of work/);
   expect(["Is there any obligation?", "do I have to proceed after the call?", "is the consultation free?"], /no obligation to proceed/);
   expect(["What happens after settlement?", "can you recommend an architect?", "do you know a town planner?"], /town planners and architects/);
-  expect(["Are you licensed?", "are you a registered buyer's agent?", "are you a buyers agent?"], /can't confirm specific licences or registrations/);
+  expect(["Are you licensed?", "are you a registered buyer's agent?"], /can't confirm specific licences or registrations/);
   expect(["are you available in NT", "I'm in Perth, can you help me?"], /all eight states and territories/);
   expect(["do I pay upfront", "how much would it cost me", "what does negotiation-only cost"], /depend on the scope of work/);
-  expect(["can you get me a discount"], /no particular price or outcome is guaranteed/);
-  expect(["do you bid at auction"], /can't confirm that this includes bidding/);
-  expect(["can you find me a property"], /can't confirm the details of a property search/);
+  expect(["can you get me a discount"], /no particular price or outcome is guaranteed/i);
   expect(["can you introduce me to a surveyor"], /relevant professionals/);
   expect(["what qualifications do you have"], /can't confirm specific licences/);
   expect(["is the consultation free?"], /^(?!.*\b(is|it's) free\b)/);
+}
+
+// Property search, auctions and agency answers
+{
+  const text = (s) => s.messages.slice(s.messages.map((m) => m.role).lastIndexOf("user") + 1).map((m) => m.text).join(" ");
+  const answer = (q) => text(respond(initialState(), q));
+  const exact = [
+    ["Can you find properties for me?", "Yes. SupraYield can research and shortlist properties based on your buying objectives, preferred location and budget."],
+    ["Can you help me at auctions?", "Yes. SupraYield provides auction bidding assistance. The arrangements and applicable requirements can be discussed during your consultation."],
+    ["Do you negotiate property prices?", "Yes. SupraYield assists with property purchase negotiations within the agreed scope of work."],
+  ];
+  for (const [q, a] of exact) if (!answer(q).startsWith(a)) throw new Error(`example: ${q} -> ${answer(q)}`);
+  const cases = [
+    [["can you help me find a home", "find me some investment properties", "do you do property searches?"], /research and shortlist properties/],
+    [["can you shortlist houses for me?", "what is on your shortlist process"], /shortlists actual properties/],
+    [["do you research investment properties?", "how do you research a property"], /researches and shortlists/],
+    [["can you compare two properties for me?", "help me compare these homes"], /compare properties on the same basis/],
+    [["do you handle private treaty sales?", "can you negotiate a private sale"], /property purchase negotiations/],
+    [["how should I prepare for an auction?", "auction strategy"], /set your maximum price/],
+    [["will you bid for me", "do you attend auctions"], /auction bidding assistance/],
+    [["are you a buyer's agent?", "are you a buyers agency"], /operates as a buyer's agency/],
+    [["can you assess subdivision potential?"], /help assess subdivision/],
+    [["do you assess dual occupancy?"], /help assess dual-occupancy/],
+  ];
+  for (const [qs, re] of cases) for (const q of qs) if (!re.test(answer(q))) throw new Error(`service: ${q} -> ${answer(q)}`);
+
+  for (const q of ["will I definitely win at auction", "can you guarantee a lower price"]) if (!/can be guaranteed/.test(answer(q))) throw new Error("guarantee: " + answer(q));
+  if (!/Neither is automatically better/.test(answer("is it better to buy at auction or private treaty"))) throw new Error("sale method");
+  if (!/research and shortlist/.test(answer("find me a house in Perth under 700k"))) throw new Error("find me");
+
+  // Memory: known answers are recalled, not asked again, and a pending question is repeated only once
+  let s = initialState();
+  for (const l of ["I want to invest", "growth", "Brisbane", "800k"]) s = respond(s, l);
+  const found = respond(s, "can you find properties for me?");
+  if (!/From what you've told me so far: Brisbane, \$800k/.test(text(found))) throw new Error("recall: " + text(found));
+  let again = respond(found, "do you negotiate?");
+  again = respond(again, "can you help at auctions?");
+  if (/Where are you up to with finance/.test(text(again)) || again.asked !== "finance") throw new Error("repeat: " + text(again));
+  const done = respond(again, "pre-approved");
+  if (done.slots.finance !== "Pre-approved" || done.asked !== "timing") throw new Error("resume after side questions");
+  if (done.slots.location !== "Brisbane" || done.slots.budget !== "$800k") throw new Error("memory lost");
 }
 
 // Phrasing found in pre-release review

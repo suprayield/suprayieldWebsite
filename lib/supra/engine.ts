@@ -74,7 +74,7 @@ function journeyFor(scores: Partial<Record<IntentId, number>>, ask: boolean, cur
 
 /** Informational topics, most specific first. */
 const TOPICS: IntentId[] = [
-  "identity", "privacy", "licensing", "obligation", "fees", "coverage", "aftercare", "auction", "search", "negotiation", "booking", "selling", "renting", "timeline", "grants", "returns", "marketData", "listings", "evaluation", "overseas", "fees", "contact",
+  "identity", "privacy", "noGuarantee", "saleMethod", "licensing", "obligation", "fees", "coverage", "aftercare", "auctionPrep", "auction", "shortlist", "compare", "search", "negotiation", "booking", "selling", "renting", "timeline", "grants", "returns", "marketData", "listings", "evaluation", "overseas", "fees", "contact",
   "advice", "dueDiligence", "buyingCosts", "subdivision", "dualOccupancy", "rezoning", "offMarket", "development", "renovation",
   "interstate", "finance", "about", "advocacy", "consultation", "process", "research", "location", "budget", "goals", "services",
 ];
@@ -234,7 +234,8 @@ export function respond(state: State, input: string, forced?: Pick<Chip, "slot" 
   let informed = false;
   if (topic && !statedValueAdd && !statedFact && !statedIntent) {
     const e = KNOWLEDGE[topic];
-    replies.push({ text: e.text, cta: e.cta, link: e.link });
+    const known = e.recap ? [slots.location, slots.budget, slots.propertyType].filter(Boolean).join(", ") : "";
+    replies.push({ text: known ? `${e.text}\n\nFrom what you've told me so far: ${known}.` : e.text, cta: e.cta, link: e.link });
     if (e.chips) chips = e.chips;
     intent = topic;
     informed = true;
@@ -299,7 +300,11 @@ export function respond(state: State, input: string, forced?: Pick<Chip, "slot" 
     else if (updated.length) lead.push(`Updated: ${updated.join(", ")}.`);
     else if (answered || (!informed && learned)) lead.push(answered ? "Understood." : "Thanks, noted.");
 
-    if (slot && !done) {
+    const sideQuestion = informed && !switching && !answered && !updated.length;
+    if (slot && !done && sideQuestion && state.messages.some((m) => m.text === `Back to your plans: ${question(slot, journey!)}`)) {
+      asked = slot;
+      chips = chipsFor(slot);
+    } else if (slot && !done) {
       asked = slot;
       const prefix = informed && !switching && !answered ? "Back to your plans: " : lead.length ? `${lead.join(" ")} ` : "";
       replies.push({ text: prefix + question(slot, journey) });

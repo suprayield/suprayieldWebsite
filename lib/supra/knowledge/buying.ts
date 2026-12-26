@@ -4,11 +4,11 @@ import type { Entry } from "./types";
 
 export const buying: Record<string, Entry> = {
   process: {
-    text: "In broad terms:\n1. Clarify your goals, budget and timing, and speak with a lender or broker.\n2. Research locations and shortlist properties.\n3. Check comparable sales, inspections and the contract with qualified specialists.\n4. Make an offer or bid, then work through to settlement.\n\nSupraYield coordinates property due diligence and assists with purchase negotiations.",
+    text: "In broad terms:\n1. Clarify your goals, budget and timing, and speak with a lender or broker.\n2. Research locations and shortlist properties.\n3. Check comparable sales, inspections and the contract with qualified specialists.\n4. Make an offer or bid, then work through to settlement.\n\nSupraYield can search and shortlist, coordinate due diligence, and assist with negotiation or auction bidding.",
     link: { label: "See how it works", href: "/#how" },
   },
-  research: { text: "Research means comparing recent sales and rents, checking zoning, lot size and council overlays, and testing holding costs and downside scenarios, so the assumptions are clear before you commit." },
-  dueDiligence: { text: faq("due-diligence") + " Fees depend on the scope of work.", cta: true },
+  research: { text: "Yes. SupraYield researches and shortlists properties, for investors and home buyers. Research means comparing recent sales and rents, checking zoning, lot size and council overlays, and testing holding costs and downside scenarios, so the assumptions are clear before you commit.", recap: true },
+  dueDiligence: { text: "SupraYield coordinates property due diligence. " + faq("due-diligence") + " Fees depend on the scope of work.", cta: true },
   buyingCosts: {
     text: "Beyond the price, allow for items such as transfer (stamp) duty, legal or conveyancing fees, building and pest inspections, lender costs, insurance and adjustments at settlement. Amounts vary by state and circumstances, so confirm them with a conveyancer and your lender.",
   },
@@ -26,5 +26,5 @@ export const buying: Record<string, Entry> = {
   timeline: { text: "It varies with your finance, how long the search takes, the contract terms and the settlement period, so I can't give a reliable timeframe. A consultation can go through yours.", cta: true },
   selling: { text: "I'm set up to help with buying property rather than selling it. If selling is part of a next purchase, you can raise it in a consultation.", cta: true },
   renting: { text: "I'm set up to help with buying property, not finding a place to rent. If you're thinking of buying, or buying to rent out, I can help with that." },
-  listings: { text: "I don't hold live listings or current opportunities. SupraYield isn't a listing platform. If you describe what you're after, the team can discuss a search on a call.", cta: true },
+  listings: { text: "I don't hold live listings in this chat. SupraYield searches for and shortlists properties against your brief, so tell me what you're after or raise it in a consultation.", cta: true },
 };

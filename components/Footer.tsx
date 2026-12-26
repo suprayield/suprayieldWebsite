@@ -18,7 +18,7 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <Wordmark light />
             <p className="mt-4 max-w-xs text-[0.85rem] leading-relaxed text-paper/65">
-              Australia-wide property buying support, led by Supra Mitra.
+              Australia-wide buyer&apos;s agency, led by Supra Mitra.
             </p>
             <FooterBookLink className="btn mt-5 border border-gold/50 text-paper hover:bg-gold hover:text-ink" />
           </div>

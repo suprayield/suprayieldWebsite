@@ -1,12 +1,26 @@
 /**
  * Business facts confirmed by the owner (26 December 2026). Pages and the Supra assistant read
- * them from here so they stay consistent. Licensing and registration are NOT confirmed: do not add
- * licence or registration wording until the evidence has been verified.
+ * them from here so they stay consistent. SupraYield operates as a buyer's agency. Licence numbers,
+ * registrations, legal entities and state credentials have NOT been evidenced: never add them, or
+ * any "licensed" wording, until the documents have been checked.
  */
 export const STATES = ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"];
 
+export const SERVICES = [
+  "Property search",
+  "Research and shortlisting",
+  "Identifying suitable opportunities",
+  "Due diligence coordination",
+  "Purchase negotiation",
+  "Auction bidding assistance",
+  "Renovation and value-add assessment",
+  "Subdivision and dual-occupancy assessment",
+  "Planner and architect introductions after settlement",
+];
+
+export const AGENCY_LINE = "SupraYield is a buyer's agency providing property buying support Australia-wide.";
 export const COVERAGE_LINE = "SupraYield provides property buying support Australia-wide, covering all eight states and territories.";
-export const SERVICES_LINE = "SupraYield coordinates property due diligence and assists with property purchase negotiations.";
+export const SERVICES_LINE = "SupraYield searches for, researches and shortlists properties, coordinates due diligence and assists with negotiations and auction bidding.";
 export const FEES_LINE = "Fees depend on the scope of work.";
 export const OBLIGATION_LINE = "An initial consultation carries no obligation to proceed.";
 export const AFTERCARE_LINE = "After settlement, SupraYield can introduce you to relevant professionals, including town planners and architects.";

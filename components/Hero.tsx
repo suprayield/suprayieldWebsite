@@ -10,15 +10,15 @@ export default function Hero() {
 
       <div className="container-site relative grid min-h-[min(100svh,920px)] grid-cols-1 items-center gap-12 pb-16 pt-28 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:pb-12 lg:pt-28">
         <div>
-          <p className="eyebrow mb-6">Property intelligence / Buying support</p>
+          <p className="eyebrow mb-6">Property intelligence / Buyer advocacy</p>
           <h1 id="hero-heading" className="font-display text-[clamp(2.15rem,10.4vw,4.5rem)] lg:text-[clamp(3rem,5.6vw,5.25rem)] leading-[1.02] text-ink">
             <span className="block">See the opportunity.</span>
             <span className="block">Understand the value.</span>
             <span className="block italic text-gold-deep">Buy with confidence.</span>
           </h1>
           <p className="lede mt-7 max-w-lg">
-            SupraYield helps buyers look beyond the listing: find property opportunities, understand their potential and
-            make a more informed purchasing decision, anywhere in Australia.
+            An Australia-wide buyer&apos;s agency that helps you look beyond the listing: search for property, understand
+            its potential, then negotiate or bid with a clear head.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <BookCallButton source="hero" className="btn-primary">Book a Property Consultation</BookCallButton>

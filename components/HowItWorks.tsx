@@ -1,23 +1,24 @@
 import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
 import SectionHeading from "./SectionHeading";
+import { FEES_LINE, OBLIGATION_LINE, SERVICES } from "@/lib/business";
 
 const steps = [
   {
     title: "Understand your objectives",
-    text: "Start with your goals, budget, timing and how hands-on you want to be, so the search is shaped around you and not around a set suburb.",
+    text: "We start with your goals, budget, timing and how hands-on you want to be, so the search is shaped around you and not around a set suburb.",
   },
   {
-    title: "Research and identify opportunities",
-    text: "Screen properties using available information such as zoning, lot dimensions, council overlays and comparable sales, looking for places where the asking price may not reflect the potential.",
+    title: "Search and shortlist",
+    text: "We search for properties, research them using information such as zoning, lot dimensions, council overlays and comparable sales, and shortlist those that suit your brief.",
   },
   {
     title: "Assess properties and potential",
-    text: "Where relevant, model purchase costs, holding costs, likely rent and improvement scenarios, including downside cases, so the assumptions are clear before you commit.",
+    text: "Where relevant, we assess renovation, subdivision and dual-occupancy potential and model purchase costs, holding costs, likely rent and improvement scenarios, including downside cases, so the assumptions are clear before you commit.",
   },
   {
     title: "Support the purchase",
-    text: "We coordinate property due diligence and assist with purchase negotiations. The final decision always stays with you.",
+    text: "We coordinate property due diligence and assist with negotiation or auction bidding. The final decision always stays with you.",
   },
 ];
 
@@ -37,8 +38,8 @@ export default function HowItWorks() {
     <section id="how" aria-labelledby="how-heading" className="section scroll-mt-16">
       <div className="container-site">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading eyebrow="How it works" id="how-heading" title={<>Look for what others <em className="text-gold-deep">overlook</em></>}>
-            Most buyers look at a property as it is. Look as well at what it could become, checking zoning, lot
+          <SectionHeading eyebrow="How it works" id="how-heading" title={<>We find what others <em className="text-gold-deep">overlook</em></>}>
+            Most buyers look at a property as it is. We also look at what it could become, checking zoning, lot
             dimensions, overlays and comparable approvals.
           </SectionHeading>
           <Link href="#buyer-brief" className="btn-secondary self-start lg:self-auto">Build your buyer brief</Link>
@@ -57,6 +58,19 @@ export default function HowItWorks() {
             </li>
           ))}
         </ol>
+
+        <div className="mt-4 rounded-2xl border border-border bg-ivory p-7">
+          <p className="eyebrow mb-5">What we help with</p>
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-[0.9rem] text-ink sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((s) => (
+              <li key={s} className="flex gap-3">
+                <span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-gold" />
+                {s}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-[0.82rem] text-muted">{FEES_LINE} {OBLIGATION_LINE}</p>
+        </div>
 
         <ScrollReveal className="mt-4">
           <div className="grid grid-cols-1 gap-6 rounded-2xl border border-border bg-cream p-7 lg:grid-cols-[180px_1fr_1fr] lg:gap-10">

@@ -1,4 +1,4 @@
-import { COVERAGE_LINE, LICENSING_NOTE, OBLIGATION_LINE, SERVICES_LINE } from "@/lib/business";
+import { AGENCY_LINE, LICENSING_NOTE, OBLIGATION_LINE, SERVICES_LINE } from "@/lib/business";
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
 
@@ -27,7 +27,7 @@ export default function DisclaimerPage() {
       <p>Supra, the chat assistant on this website, is an automated, rule-based guide with prepared responses. It is not a live person and it does not provide advice. The buyer questionnaire only records the answers you choose to help prepare for a conversation. It does not assess eligibility, borrowing capacity or suitability.</p>
 
       <h2>Services and licensing</h2>
-      <p>{COVERAGE_LINE} {SERVICES_LINE} {LICENSING_NOTE}</p>
+      <p>{AGENCY_LINE} {SERVICES_LINE} {LICENSING_NOTE}</p>
 
       <h2>Fees</h2>
       <p>Fees depend on the scope of work and are discussed and agreed before work begins. {OBLIGATION_LINE}</p>
