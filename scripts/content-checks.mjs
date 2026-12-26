@@ -76,6 +76,8 @@ for (const [file, t] of Object.entries(text)) {
   ok(new Date() <= new Date("2029-03-11T23:59:59+08:00"), "published licence is past its expiry date: update or remove it");
 }
 
+ok(!/process\.env\.NEXT_PUBLIC_CALENDLY/.test(Object.values(text).join("")), "booking address is not read from the environment");
+
 // --- Domain
 for (const [file, t] of Object.entries(text)) ok(!/localhost:3000|fireup/i.test(t), `${file}: stray localhost/old domain`);
 const site = text["lib/site.ts"];

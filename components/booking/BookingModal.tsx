@@ -13,9 +13,6 @@ import { CALENDLY_URL, buildEmbedUrl, loadCalendlyScript } from "@/lib/calendly"
  * never destroyed between steps. Because Calendly can only prefill the email when the iframe is
  * created, it is re-created (once) when a valid email has settled; if that email is unchanged on
  * Continue, the already-loading calendar is reused.
- *
- * Required env var (public, it is just the event-type URL):
- *   NEXT_PUBLIC_CALENDLY_URL=https://calendly.com/<your-user>/<event-type>
  */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
