@@ -72,6 +72,7 @@ for (const [file, t] of Object.entries(text)) {
   const all = Object.values(text).join("\n");
   ok((all.match(/\bRA\d{4,}/g) ?? []).every((n) => n === "RA86738"), "only the supplied licence number appears");
   ok(!/Australia-wide (real estate )?(agent )?licen[cs]e|licen[cs]ed Australia-wide|SupraYield('s)? (company )?licen[cs]e (number|RA)|SupraYield (is|holds) (a )?licen[cs]/i.test(all), "licence is not presented as company or national");
+  ok(text["lib/business.ts"].includes('holder: "Supratik (Supra) Mitra"'), "licence holder shown with legal and professional name");
   ok(new Date() <= new Date("2029-03-11T23:59:59+08:00"), "published licence is past its expiry date: update or remove it");
 }
 

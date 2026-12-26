@@ -31,7 +31,7 @@ export const LICENSING_NOTE = "Licensing and registration requirements differ be
  * present it as a company licence or as covering Australia, and add no other licence without evidence.
  */
 export const LICENCE = {
-  holder: "Supratik Mitra",
+  holder: "Supratik (Supra) Mitra",
   type: "Real Estate & Business Agent Licence",
   number: "RA86738",
   entity: "Individual",
