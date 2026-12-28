@@ -2,15 +2,16 @@ import Link from "next/link";
 import ImageSlot from "./ImageSlot";
 import { articleHref, categoryName, type Article } from "@/lib/pi-shared";
 
-export default function ArticleCard({ article }: { article: Article }) {
+/** `image` replaces the article's own cover on this card only. */
+export default function ArticleCard({ article, image }: { article: Article; image?: { src: string; alt: string } }) {
   const href = articleHref(article);
   const cat = categoryName(article.category);
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-ivory transition-[border-color,box-shadow] duration-300 hover:border-gold/70 hover:shadow-card">
       <Link href={href} tabIndex={-1} aria-hidden="true" className="block overflow-hidden no-underline">
         <ImageSlot
-          src={article.cover}
-          alt={article.coverAlt}
+          src={image?.src ?? article.cover}
+          alt={image?.alt ?? article.coverAlt}
           motif={article.motif}
           ratio="aspect-[16/10]"
           rounded={false}

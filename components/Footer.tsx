@@ -1,5 +1,6 @@
 import { LICENCE, LICENSING_NOTE } from "@/lib/business";
 import Link from "next/link";
+import AustraliaMap from "./AustraliaMap";
 import FooterBookLink from "./FooterBookLink";
 import Wordmark from "./Wordmark";
 
@@ -34,7 +35,8 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 border-t border-white/10 pt-6 text-[0.75rem] leading-relaxed text-paper/55">
+        <div className="mt-14 flex flex-col gap-8 border-t border-white/10 pt-6 text-[0.75rem] leading-relaxed text-paper/55 md:flex-row md:items-center md:justify-between">
+          <div>
           <p>
             General information only. Not financial, legal or tax advice. Property outcomes are not guaranteed.{" "}
             {LICENSING_NOTE}
@@ -46,6 +48,8 @@ export default function Footer() {
             (individual licence)
           </p>
           <p className="mt-3">© {new Date().getFullYear()} SupraYield.</p>
+          </div>
+          <AustraliaMap className="w-40 shrink-0 self-center text-gold/60 lg:w-52" />
         </div>
       </div>
     </footer>

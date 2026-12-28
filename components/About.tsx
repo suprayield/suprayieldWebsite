@@ -1,5 +1,7 @@
+import Image from "next/image";
 import LicenceCard from "./LicenceCard";
 import ScrollReveal from "./ScrollReveal";
+import { LANDING_IMAGES } from "@/lib/landing-images";
 
 const values = [
   "Research-first: look at the evidence before the asking price",
@@ -16,7 +18,12 @@ const firstCall = [
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="on-dark section scroll-mt-16 bg-ink text-paper">
+    <section id="about" aria-labelledby="about-heading" className="on-dark section relative isolate scroll-mt-16 bg-ink pb-52 text-paper sm:pb-60 lg:pb-60">
+      {/* Anchored to the foot of this tall section so the skyline is not zoomed away; it fades up into ink. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[max(360px,44vw)]">
+        <Image src={LANDING_IMAGES.about.src} alt={LANDING_IMAGES.about.alt} fill sizes="(min-width: 1024px) 110vw, 1000px" className="object-cover object-[76%_100%]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-ink via-ink/40 to-ink/10" />
+      </div>
       <div className="container-site grid grid-cols-1 items-start gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
         <ScrollReveal>
           <p className="eyebrow mb-5 !text-gold-light">About SupraYield</p>

@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
 import ScrollReveal from "@/components/ScrollReveal";
 import { track } from "@/lib/analytics";
+import { LANDING_IMAGES } from "@/lib/landing-images";
 import { COMPLETION_HEADLINE, NO_OBLIGATION, QUESTIONS } from "@/lib/questionnaire/content";
 import {
   TOTAL, answeredCount, briefLines, briefText, completionLine, initialState, isComplete, labelFor, optionsFor, progressPercent, reduce,
@@ -85,7 +87,12 @@ export default function BuyerQuestionnaire() {
   };
 
   return (
-    <section id="buyer-brief" aria-labelledby="brief-heading" className="section scroll-mt-16 border-t border-border bg-cream">
+    <section id="buyer-brief" aria-labelledby="brief-heading" className="section relative isolate scroll-mt-16 border-t border-border bg-cream pb-52 sm:pb-64 lg:pb-64">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[max(300px,44vw)] max-h-full">
+        <Image src={LANDING_IMAGES.questionnaire.src} alt={LANDING_IMAGES.questionnaire.alt} fill sizes="(min-width: 768px) 100vw, 700px" className="object-cover object-[30%_100%]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-cream via-cream/40 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-1/2 bg-gradient-to-r from-cream/80 via-cream/50 to-transparent lg:block" />
+      </div>
       <div className="container-site grid grid-cols-1 items-start gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div className="lg:sticky lg:top-28">
           <ScrollReveal>
