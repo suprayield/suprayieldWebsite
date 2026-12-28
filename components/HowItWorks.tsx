@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
 import SectionHeading from "./SectionHeading";
 import { FEES_LINE, OBLIGATION_LINE, SERVICES } from "@/lib/business";
+import { LANDING_IMAGES } from "@/lib/landing-images";
 
 const steps = [
   {
@@ -49,10 +51,15 @@ export default function HowItWorks() {
           {steps.map((step, i) => (
             <li key={step.title}>
               <ScrollReveal delay={i * 80} className="h-full">
-                <div className="card h-full p-7 transition-shadow duration-300 hover:shadow-card">
-                  <p aria-hidden="true" className="font-display text-5xl italic leading-none text-gold">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-8 font-display text-[1.7rem] leading-[1.15] text-ink">{step.title}</h3>
-                  <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">{step.text}</p>
+                <div className="card h-full overflow-hidden transition-shadow duration-300 hover:shadow-card">
+                  <div className="relative aspect-[3/2] bg-cream">
+                    <Image src={LANDING_IMAGES.steps[i].src} alt={LANDING_IMAGES.steps[i].alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  </div>
+                  <div className="p-7">
+                    <p aria-hidden="true" className="font-display text-5xl italic leading-none text-gold">{String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-6 font-display text-[1.7rem] leading-[1.15] text-ink">{step.title}</h3>
+                    <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">{step.text}</p>
+                  </div>
                 </div>
               </ScrollReveal>
             </li>
