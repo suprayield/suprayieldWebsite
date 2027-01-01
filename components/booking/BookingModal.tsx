@@ -19,7 +19,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 type Step = "email" | "calendar" | "success";
 type Details = { start: string; end: string; minutes: number } | null;
 
-export default function BookingModal({ onClose }: { onClose: () => void }) {
+export default function BookingModal({ onClose, origin = "" }: { onClose: () => void; origin?: string }) {
   const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
@@ -87,13 +87,13 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
         window.Calendly.initInlineWidget({
           url: buildEmbedUrl(CALENDLY_URL, prefillEmail),
           parentElement: el,
-          utm: { utmSource: "suprayield_site", utmMedium: "book_a_call" },
+          utm: { utmSource: "suprayield_site", utmMedium: "book_a_call", ...(origin && { utmContent: origin }) },
         });
       })
       .catch(() => {
         if (myGen === genRef.current) setLoadState("failed");
       });
-  }, []);
+  }, [origin]);
 
   // 1) Start loading Calendly the moment the modal opens (email screen is already interactive).
   useEffect(() => {

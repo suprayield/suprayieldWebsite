@@ -8,6 +8,7 @@ import ImageSlot from "@/components/intelligence/ImageSlot";
 import IntelligenceCta from "@/components/intelligence/IntelligenceCta";
 import JsonLd from "@/components/intelligence/JsonLd";
 import ShareBar from "@/components/intelligence/ShareBar";
+import { ARTICLE_PAGES, getPage } from "@/lib/strategic";
 import {
   ORG_NAME,
   SITE_URL,
@@ -188,6 +189,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <div>
               <ArticleBody article={a} />
               <FaqList faq={a.faq} />
+              {ARTICLE_PAGES[a.slug] && (
+                <p className="mt-10 border-l-2 border-gold pl-5 text-[0.98rem] leading-relaxed text-ink/80">
+                  Related:{" "}
+                  {ARTICLE_PAGES[a.slug].map((slug) => (
+                    <Link key={slug} href={`/${slug}`} className="font-semibold text-ink underline decoration-gold underline-offset-4 hover:text-gold-ink">
+                      {getPage(slug)!.label}
+                    </Link>
+                  ))}
+                </p>
+              )}
             </div>
           </div>
         </div>

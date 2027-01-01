@@ -5,11 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
 import Wordmark from "@/components/Wordmark";
+import { isStrategicPath } from "@/lib/strategic";
 import { useSupra } from "@/components/supra/SupraProvider";
 
 const LINKS = [
   { label: "How It Works", href: "/#how", section: "how" },
   { label: "Opportunities", href: "/#opportunities", section: "opportunities" },
+  { label: "Strategic Acquisitions", href: "/strategic-acquisitions", section: "strategic" },
   { label: "Scenarios", href: "/#stories", section: "stories" },
   { label: "About", href: "/#about", section: "about" },
   { label: "Property Intelligence", href: "/property-intelligence", section: null },
@@ -54,8 +56,11 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const isActive = (link: (typeof LINKS)[number]) =>
-    link.section ? pathname === "/" && section === link.section : pathname.startsWith(link.href);
+  const isActive = (link: (typeof LINKS)[number]) => {
+    // Strategic Acquisitions is both a set of pages and a section of the homepage.
+    if (link.section === "strategic" && isStrategicPath(pathname)) return true;
+    return link.section ? pathname === "/" && section === link.section : pathname.startsWith(link.href);
+  };
 
   return (
     <nav
@@ -67,13 +72,13 @@ export default function Navbar() {
       <div className="container-site flex h-[76px] items-center justify-between gap-4 max-[359px]:gap-2">
         <Wordmark />
 
-        <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
+        <ul className="hidden items-center gap-3.5 lg:flex xl:gap-9">
           {LINKS.map((link) => (
             <li key={link.label}>
               <Link
                 href={link.href}
-                aria-current={isActive(link) ? (link.section ? "location" : "page") : undefined}
-                className="relative py-2 text-[0.78rem] font-medium tracking-[0.02em] text-ink/75 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:text-ink hover:after:scale-x-100 aria-[current]:text-ink aria-[current]:after:scale-x-100"
+                aria-current={isActive(link) ? (pathname === "/" ? "location" : pathname === link.href ? "page" : "true") : undefined}
+                className="relative whitespace-nowrap py-2 text-[0.73rem] font-medium xl:text-[0.78rem] tracking-[0.02em] text-ink/75 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:text-ink hover:after:scale-x-100 aria-[current]:text-ink aria-[current]:after:scale-x-100"
               >
                 {link.label}
               </Link>

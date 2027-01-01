@@ -1,0 +1,752 @@
+{
+  "disclaimer": "General information only. SupraYield provides property-related research and buyer advocacy within the agreed scope and applicable licensing requirements. We do not provide financial, credit, legal, tax, planning or engineering advice, arrange investments or guarantee finance, approvals, income or returns. Independent qualified advisers should assess relevant matters.",
+  "homepage": {
+    "navLabel": "Strategic Acquisitions",
+    "headline": "Why buy, hold and hope when you can structure the opportunity?",
+    "body": "Traditional property searches start with a budget and a postcode. SupraYield also examines what an asset could become, what might make its income more productive and whether alternative transaction terms are commercially feasible. From residential value-add properties to estates, agricultural land, accommodation villages and strategic commercial sites, we explore the opportunity beyond the listing.",
+    "services": [
+      "Alternative acquisition terms",
+      "Income and value-add research",
+      "Commercial property and land opportunities",
+      "Property-related partner and operator enquiries"
+    ],
+    "cta": {
+      "label": "Explore Strategic Acquisitions",
+      "href": "/strategic-acquisitions"
+    },
+    "secondary": {
+      "label": "Explore the Deal Lab",
+      "href": "/deal-lab"
+    }
+  },
+  "pages": [
+    {
+      "label": "Strategic Acquisitions",
+      "intro": [
+        "Most property searches start with a budget and a postcode. We start with a different question: what could this asset become, and how might the transaction be structured around that opportunity?",
+        "SupraYield brings a research-led approach to unconventional property acquisitions. We investigate assets, existing and potential income streams, alternative uses and commercial transaction terms. Where appropriate, we coordinate the property-related process with independent specialist advisers."
+      ],
+      "sections": [
+        {
+          "heading": "What we look beyond",
+          "blocks": [
+            {
+              "text": "Beyond the asking price. A seller's preferred timing, existing operations, settlement requirements and commercial objectives may be as relevant as the asking price."
+            },
+            {
+              "text": "Beyond the existing use. A property may offer more than its current rent or configuration. We consider possible alternative uses, then distinguish what is approved from what is merely hypothetical."
+            },
+            {
+              "text": "Beyond the conventional transaction. Subject to negotiations and independent advice, a purchase option, staged settlement, sale-and-leaseback or properly structured partnership may be worth investigating. None is automatically cheaper or less risky."
+            }
+          ]
+        },
+        {
+          "heading": "The SupraYield Acquisition Method",
+          "blocks": [
+            {
+              "text": "Discover the opportunity. Reimagine feasible uses. Validate the commercial assumptions. Explore the transaction terms. Coordinate due diligence and the acquisition. Identify further opportunities for efficient ownership. The final decision remains yours."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 9,
+          "q": "Can I buy an Australian property without using my own deposit?",
+          "a": "Some transactions may be funded partly or wholly through external equity, deferred vendor payments or other negotiated arrangements. Someone still has to fund the acquisition costs, working capital and risks. SupraYield can explore the property and transaction terms, but does not supply finance, raise capital or promise a zero-deposit acquisition. Obtain independent finance, legal and tax advice before committing."
+        },
+        {
+          "id": 10,
+          "q": "How can I acquire property without providing a personal guarantee?",
+          "a": "Certain commercial facilities may be available on limited-recourse or non-recourse terms, depending on the borrower, asset, lender and level of capitalisation. A special-purpose company does not itself remove the possibility of personal liability. A qualified commercial finance professional can assess the available facilities and a lawyer can review the security documents. SupraYield can coordinate property information and relevant introductions."
+        },
+        {
+          "id": 15,
+          "q": "What is the difference between a traditional buyer's agent and a strategic acquisition specialist?",
+          "a": "A conventional buyer's agent typically searches, evaluates and negotiates property purchases. SupraYield's appointment can also include research into potential income improvements, alternative land uses and commercially negotiated transaction terms. We do not assume a complex transaction is better: the structure must match the client's objectives, evidence and risk tolerance."
+        },
+        {
+          "id": 16,
+          "q": "Can I approach SupraYield with an unconventional property deal?",
+          "a": "Yes. Bring an existing listing, off-market opportunity, property you already own or a proposed acquisition concept. We can discuss the purpose of the transaction, what information is missing and whether our property research and advocacy services fit the opportunity. Specialist matters will be referred to appropriately qualified professionals."
+        }
+      ],
+      "slug": "strategic-acquisitions",
+      "seoTitle": "Strategic Property Acquisitions Australia | SupraYield",
+      "description": "Explore property beyond buy-and-hold: alternative purchase terms, income potential, commercial uses and opportunities assessed with SupraYield.",
+      "h1": "Don't just buy property. Structure the opportunity.",
+      "cta": "Discuss a Strategic Acquisition",
+      "related": [
+        "vendor-finance-property",
+        "property-purchase-options",
+        "property-joint-ventures",
+        "deal-lab"
+      ]
+    },
+    {
+      "label": "High cash-flow property",
+      "intro": [
+        "What matters is not simply what a property earns in rent, but what remains after the real costs of owning it. SupraYield investigates opportunities where existing income or feasible property improvements may create stronger rental performance."
+      ],
+      "sections": [
+        {
+          "heading": "How we assess income potential",
+          "blocks": [
+            {
+              "text": "We look at comparable rental evidence, existing leases, vacancy assumptions and ongoing outgoings. Where a property has potential for renovation, additional accommodation or a different layout, we assess the preliminary costs and regulatory questions alongside the projected income."
+            },
+            {
+              "text": "We separate gross yield, net operating income and cash flow after finance so the numbers tell a clear story. No second rent stream is included as an established fact unless its lawful use, physical suitability and income evidence have been confirmed."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 1,
+          "q": "Who can help me find high cash-flow investment properties in Australia?",
+          "a": "SupraYield researches properties against the buyer's income objectives, budget, holding costs and risk tolerance. We compare existing rental evidence, property condition and potential changes to the asset. The goal is to help identify credible opportunities for due diligence, not to promise a particular cash flow or return."
+        },
+        {
+          "id": 2,
+          "q": "How can I find properties with two or more rental income streams?",
+          "a": "Possible examples include approved dual-occupancy homes, dwellings with lawful secondary accommodation, and existing multi-unit properties. Assess each income stream separately and confirm planning, building, tenancy, safety and service requirements. SupraYield can investigate the property and coordinate relevant specialist checks."
+        },
+        {
+          "id": 3,
+          "q": "Can a buyer's agent help me find undervalued properties with renovation potential?",
+          "a": "Yes. A property with poor presentation or an inefficient configuration may warrant investigation. We compare comparable sales, likely improvement costs, market rent, timing and available evidence of renovated values. An inexpensive property is not necessarily undervalued once defects, approval requirements and total costs are included."
+        },
+        {
+          "id": 4,
+          "q": "How do I find investment properties that do not rely entirely on capital growth?",
+          "a": "An income-conscious assessment considers sustainable rents, vacancy, operating expenses, major repairs and the feasibility of additional income streams. Capital growth and rental income are separate objectives. SupraYield helps examine property-related assumptions and downside scenarios so a buyer can make an informed decision with their own advisers."
+        },
+        {
+          "id": 5,
+          "q": "Can I find investment properties that could generate more than 8% rental yield?",
+          "a": "Some specialised or regional properties and multi-income assets may advertise gross yields above 8%. A gross yield is generally annual rent divided by the purchase price; it excludes costs. The yield on total capital invested can be materially lower after acquisition and improvement costs. Verify rents, lawful uses, vacancy, expenses and funding assumptions before relying on any figure."
+        }
+      ],
+      "slug": "high-cash-flow-property",
+      "seoTitle": "High Cash-Flow Property Buyer's Agent Australia | SupraYield",
+      "description": "Research high-yield and dual-income property opportunities with realistic rent, expenses, costs and downside assumptions before buying.",
+      "h1": "A higher rental yield doesn't always mean a better investment.",
+      "cta": "Build My Income-Focused Property Brief",
+      "related": [
+        "strategic-acquisitions",
+        "accommodation-villages",
+        "deal-lab",
+        "founder-investment-experience"
+      ]
+    },
+    {
+      "label": "Vendor finance property",
+      "intro": [
+        "A property seller may value a particular settlement date, an orderly business exit or a continuing income arrangement. Vendor finance is one possible structure when the parties agree to defer part of the purchase consideration.",
+        "SupraYield explores the property opportunity and the seller's commercial objectives. We can assist with negotiations within our agreed agency scope, and coordinate information for the buyer's independently appointed advisers."
+      ],
+      "sections": [
+        {
+          "heading": "What the transaction needs to establish",
+          "blocks": [
+            {
+              "text": "The amount payable at completion, the deferred balance, repayment timing, interest, security priority, existing lender consent, default provisions and the ability to refinance or repay. These are matters for qualified legal and finance professionals to document and assess."
+            },
+            {
+              "text": "A low initial payment does not mean a low total cost. The purchaser must understand the entire funding requirement, including duty, legal costs, operating reserves and any balloon payment."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 7,
+          "q": "Can I buy a property using vendor finance in Australia?",
+          "a": "Vendor finance may be possible if the seller is willing to defer part of the purchase payment. The arrangement can take different forms and must be checked against the seller's existing finance, other lender requirements, relevant laws and tax consequences. It is not available on every property and does not eliminate the need for sufficient funded capital."
+        },
+        {
+          "id": 8,
+          "q": "Can a buyer's agent negotiate vendor finance on my behalf?",
+          "a": "SupraYield can explore whether a seller is open to alternative transaction terms as part of an appropriate property acquisition engagement. We do not act as a lender or credit adviser. Your solicitor and qualified finance adviser must assess the proposed terms, legal structure, credit requirements and affordability before any commitment."
+        }
+      ],
+      "slug": "vendor-finance-property",
+      "seoTitle": "Vendor Finance Property Acquisitions Australia | SupraYield",
+      "description": "Explore whether deferred vendor payments and negotiated purchase terms may suit a property transaction, with specialist advice.",
+      "h1": "Sometimes the terms matter as much as the price.",
+      "cta": "Explore Alternative Purchase Terms",
+      "related": [
+        "strategic-acquisitions",
+        "property-purchase-options",
+        "property-joint-ventures"
+      ]
+    },
+    {
+      "label": "Property joint ventures",
+      "intro": [
+        "Land, capital, operating expertise and a strong acquisition opportunity are different resources. When parties have complementary objectives, the property itself may be the starting point for a broader commercial arrangement.",
+        "SupraYield investigates the asset and property-related commercial case. For proposed partnerships, independent legal and appropriately licensed financial professionals must review whether the arrangements are suitable and compliant."
+      ],
+      "sections": [
+        {
+          "heading": "Questions to settle before any agreement",
+          "blocks": [
+            {
+              "text": "Who is contributing what? Who owns the asset? What rights do parties have over major decisions? Who funds shortfalls? What is the proposed exit? How are fees, conflicts and risks disclosed? Those answers should be established before capital is committed."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 11,
+          "q": "Can I buy property through a joint venture in Australia?",
+          "a": "A joint venture can allow parties to contribute different assets, funds, skills or services toward a common project. The structure, ownership, decision rights, tax implications, responsibilities and exit arrangements depend on the specific transaction. SupraYield can assess the underlying property opportunity; a solicitor and relevant qualified advisers should design and review the proposed arrangement."
+        },
+        {
+          "id": 36,
+          "q": "Is it possible to invest in Australian property using external investor capital?",
+          "a": "Some acquisitions involve equity partners or other externally funded arrangements. Raising funds, promoting investment interests and operating certain investment structures may trigger financial services or disclosure obligations. SupraYield does not invite people to subscribe to pooled investment schemes or arrange investment capital. An appropriately authorised professional can advise on compliant approaches.",
+          "ref": {
+            "label": "ASIC – Register a managed investment scheme",
+            "url": "https://www.asic.gov.au/for-finance-professionals/fund-operators/register-a-managed-investment-scheme"
+          }
+        },
+        {
+          "id": 37,
+          "q": "Can I buy property through a company or trust instead of personally?",
+          "a": "Companies and trusts may own property, but each structure has different legal, lending, tax and governance implications. A structure that suits one owner may not suit another. SupraYield can assist with the property-related acquisition process while independent accountants, solicitors and finance advisers assess the ownership vehicle."
+        }
+      ],
+      "slug": "property-joint-ventures",
+      "seoTitle": "Property Joint Venture Opportunities Australia | SupraYield",
+      "description": "Explore property opportunities where landowners, purchasers and commercial operators may have complementary objectives and resources.",
+      "h1": "A good property opportunity can involve more than one kind of contribution.",
+      "cta": "Discuss the Underlying Property Opportunity",
+      "related": [
+        "strategic-acquisitions",
+        "vendor-finance-property",
+        "commercial-property-acquisitions"
+      ]
+    },
+    {
+      "label": "Property purchase options",
+      "intro": [
+        "A purchase option or negotiated settlement may help parties explore an acquisition over a defined period. The commercial value comes from having sufficient time to investigate what matters, not from simply delaying payment.",
+        "SupraYield may investigate whether a seller would consider a conditional or alternative transaction. The agreement itself must be prepared and assessed by independent legal advisers."
+      ],
+      "sections": [
+        {
+          "heading": "What we examine",
+          "blocks": [
+            {
+              "text": "The underlying property value, the intended purchase outcome, the approvals or tenant arrangements being investigated, the timing requirements, the cost of the option and what must happen before the buyer can proceed. An option can expire without a purchase, and its fee may be lost."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 12,
+          "q": "What is a property purchase option and how can it work?",
+          "a": "A call option is a contractual right to acquire property on agreed terms within a specified period. Depending on the agreement, it may require a non-refundable payment and can involve important restrictions on assignment or exercise. Legal review is essential, as option grants, renewals or transfers may also have duty consequences."
+        },
+        {
+          "id": 13,
+          "q": "Can I negotiate a long settlement to improve the feasibility of a property deal?",
+          "a": "A seller may agree to a longer settlement or suitable conditions to accommodate funding, planning investigations or other due diligence. Whether that is beneficial depends on the contract, the market, costs and the obligations that arise before completion. SupraYield can negotiate property-related terms within the engagement; your solicitor should protect the relevant rights and conditions."
+        }
+      ],
+      "slug": "property-purchase-options",
+      "seoTitle": "Property Purchase Options & Negotiated Settlements | SupraYield",
+      "description": "Understand how purchase options and negotiated settlement terms may support a property acquisition, with proper due diligence.",
+      "h1": "Secure time to understand the opportunity — not an obligation you cannot fund.",
+      "cta": "Discuss a Property or Option Opportunity",
+      "related": [
+        "strategic-acquisitions",
+        "vendor-finance-property",
+        "deal-lab"
+      ]
+    },
+    {
+      "label": "Acreage & estates",
+      "intro": [
+        "A beautiful estate can become an expensive liability if its acquisition and holding costs are disconnected from its income. Our starting point is to understand the property as a whole: land, improvements, approved activities, operating costs and the commercial opportunities worth investigating."
+      ],
+      "sections": [
+        {
+          "heading": "What we look for",
+          "blocks": [
+            {
+              "text": "Existing tenants or operating income; agricultural uses with an experienced operator; lawful accommodation; hospitality or events facilities where approved; and possible alternative uses that are compatible with the site. We assess the evidence before attributing value to speculative income."
+            }
+          ]
+        },
+        {
+          "heading": "For landowners and buyers",
+          "blocks": [
+            {
+              "text": "If you own acreage and are considering a sale, lease or staged exit, your preferred outcome matters. If you are acquiring an estate, tell us the desired level of involvement, the intended property use and the income objectives. We can discuss a property-related engagement around those needs."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 17,
+          "q": "How do I buy acreage in Australia that produces income?",
+          "a": "Begin by distinguishing current, evidenced revenue from proposed future uses. An acreage property may have agricultural leases, approved accommodation or other lawful business activities. Examine the agreements, expenses, water and infrastructure, planning controls, insurance and management requirements. SupraYield can investigate the asset and coordinate relevant specialist enquiries."
+        },
+        {
+          "id": 22,
+          "q": "Can an acreage property generate agricultural and tourism income simultaneously?",
+          "a": "Some sites may accommodate compatible agricultural and tourism uses. The feasibility depends on zoning, approvals, site infrastructure, environmental constraints, demand and the relationship between the activities. Each revenue stream needs its own evidence; a property advertised as rural is not automatically eligible for tourism operations."
+        },
+        {
+          "id": 24,
+          "q": "Can I buy an equestrian property and lease it to an existing horse business?",
+          "a": "Where the property and intended activities are suitable and lawful, an equestrian operator may lease relevant buildings, arenas, paddocks or other facilities. The lease should address maintenance, safety, insurance and permitted uses. The operator's capacity to pay rent is as important as the underlying property. SupraYield can investigate the property-related opportunity."
+        }
+      ],
+      "slug": "acreage-buyers-agent",
+      "seoTitle": "Income-Producing Acreage & Estate Buyer's Agent | SupraYield",
+      "description": "Explore rural estates, acreage and lifestyle properties with existing income and credible commercial possibilities across Australia.",
+      "h1": "An extraordinary property should also have an extraordinary purpose.",
+      "cta": "Explore Acreage & Estate Opportunities",
+      "related": [
+        "farmland-investment",
+        "vineyards-and-estates",
+        "resort-and-hospitality-acquisitions"
+      ]
+    },
+    {
+      "label": "Farmland investment",
+      "intro": [
+        "Farmland can combine agricultural productivity, long-term ownership and commercial arrangements with an experienced operator. But owning land and operating an agricultural enterprise are very different responsibilities.",
+        "SupraYield investigates existing agricultural use, land characteristics, infrastructure, water arrangements, tenure and potential operator agreements. Agricultural performance, water rights, agronomy, environmental matters and tax treatment require dedicated specialists."
+      ],
+      "sections": [
+        {
+          "heading": "Our approach",
+          "blocks": [
+            {
+              "text": "Separate the land from the operating business where appropriate. Understand any current lease or farming activity. Examine how the operator's capabilities, income variability and maintenance obligations influence the property's commercial case. Do not treat a possible future use as current rent."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 18,
+          "q": "Can I purchase a farm without becoming a farmer?",
+          "a": "An agricultural property may be leased to a farmer or operated through a specialist management arrangement. A lease may provide agreed rent while a management contract can leave more operating risk with the owner. Assess tenure, operator experience, water, infrastructure, maintenance, insurance and market exposure. SupraYield can research the asset and coordinate relevant specialist enquiries."
+        }
+      ],
+      "slug": "farmland-investment",
+      "seoTitle": "Farmland Acquisition & Agricultural Leasing | SupraYield",
+      "description": "Explore Australian farmland as an income-producing asset, with agricultural operator arrangements and property due diligence.",
+      "h1": "You may want to own the land, not run the farm.",
+      "cta": "Discuss a Farmland Acquisition",
+      "related": [
+        "acreage-buyers-agent",
+        "vineyards-and-estates",
+        "energy-and-infrastructure-land"
+      ]
+    },
+    {
+      "label": "Vineyards & estates",
+      "intro": [
+        "The value of a vineyard estate may depend on the land, productive vines, irrigation and water access, buildings, approved uses and the operating business. We look at these elements separately rather than assuming a winery's reputation automatically translates into property income."
+      ],
+      "sections": [
+        {
+          "heading": "Where opportunities may exist",
+          "blocks": [
+            {
+              "text": "An experienced producer could occupy leased vineyard infrastructure. An existing owner may be interested in a sale-and-leaseback. Approved cellar doors, hospitality spaces or accommodation could have separate commercial uses where feasible. Each arrangement requires independent operator, planning, financial and legal assessment."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 19,
+          "q": "Can a vineyard be purchased as a passive property investment?",
+          "a": "A vineyard may be suitable for leasing to an established agricultural or wine producer. The landlord retains ownership responsibilities and tenant risk, even if the producer runs the business. Verify water entitlements, asset condition, vine productivity, lease terms, operating expenses and the tenant's financial ability. SupraYield can explore property and purchase-related considerations, without guaranteeing rent or passive ownership."
+        }
+      ],
+      "slug": "vineyards-and-estates",
+      "seoTitle": "Vineyard & Winery Estate Acquisitions Australia | SupraYield",
+      "description": "Discover vineyard estate opportunities, existing operations, commercial leases and hospitality potential with property-led due diligence.",
+      "h1": "A vineyard is more than a wine business. It is also land, infrastructure and commercial opportunity.",
+      "cta": "Explore a Vineyard Estate Opportunity",
+      "related": [
+        "farmland-investment",
+        "acreage-buyers-agent",
+        "resort-and-hospitality-acquisitions"
+      ]
+    },
+    {
+      "label": "Resorts, hotels & wedding venues",
+      "intro": [
+        "A resort, wedding estate or boutique hotel can include both a property asset and an operating business. A successful acquisition depends on understanding those components, not just falling in love with the setting.",
+        "SupraYield examines the real estate opportunity, existing facilities and possible transaction terms. Specialist hospitality brokers, accountants, lawyers, valuers and operators can assess business earnings, licences and operating arrangements."
+      ],
+      "sections": [
+        {
+          "heading": "Potential acquisition scenarios",
+          "blocks": [
+            {
+              "text": "An owner seeking retirement may consider a staged exit. A property may suit an independent hospitality operator. Existing accommodation and events facilities may have different revenue patterns. We investigate these ideas without assuming any operator, seller or lender will accept the proposed terms."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 20,
+          "q": "How can I invest in a wedding venue without managing weddings myself?",
+          "a": "One possible arrangement is to separate ownership of the real estate from operation of the wedding and events business. An experienced operator may lease or manage the venue on agreed terms. Due diligence should cover lawful use, licences, event capacity, bookings, noise, staffing, insurance, maintenance and operator viability. The owner may still have ongoing responsibilities and expenses."
+        },
+        {
+          "id": 21,
+          "q": "Can a buyer's agent help me find a resort or hotel for sale in Australia?",
+          "a": "SupraYield can discuss and research hospitality property opportunities within its agreed agency scope and applicable licensing. The buyer should separately engage experienced hospitality and financial specialists to assess the operating business, profitability, licences, valuation and funding requirements."
+        },
+        {
+          "id": 23,
+          "q": "How can I buy an estate from an owner preparing for retirement?",
+          "a": "A retiring owner may prefer an outright sale, a staged exit, a leaseback or another negotiated arrangement. Begin by understanding their goals, the existing business and what is required to make an orderly transition possible. Any alternative agreement is subject to consent, legal documentation and adequate funding; retirement alone does not imply a discounted price or willingness to provide vendor finance."
+        }
+      ],
+      "slug": "resort-and-hospitality-acquisitions",
+      "seoTitle": "Resort, Hotel & Wedding Venue Acquisitions Australia | SupraYield",
+      "description": "Explore hospitality property acquisitions, existing businesses, operator arrangements and potential owner exit structures.",
+      "h1": "Own the opportunity. Understand the business behind it.",
+      "cta": "Discuss a Hospitality or Estate Acquisition",
+      "related": [
+        "acreage-buyers-agent",
+        "vineyards-and-estates",
+        "accommodation-villages",
+        "vendor-finance-property"
+      ]
+    },
+    {
+      "label": "Accommodation villages & workforce housing",
+      "intro": [
+        "An established village or approved accommodation facility may offer recurring income from long-stay residents, employers or short-stay guests. But the nature of the accommodation, its permissions and the operating costs matter just as much as the number of units.",
+        "SupraYield investigates property opportunities with existing income, approved accommodation capacity and potential demand from commercial users. We examine existing agreements, lawful occupancy, expenses, maintenance and the operational model before relying on prospective rental revenue."
+      ],
+      "sections": [
+        {
+          "heading": "An example of the numbers",
+          "blocks": [
+            {
+              "text": "An illustrative village with 30 legally available units rented at $400 per week and 90% effective occupancy would generate $561,600 annual rental revenue before costs. It would still need to cover staffing or management, utilities, repairs, insurance, vacancy exposure, finance and major capital works. This example is hypothetical and not an advertised asset or client result."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 25,
+          "q": "How do I invest in accommodation villages in Australia?",
+          "a": "Accommodation assets may include existing residential parks, approved villages, cabins or other lodging facilities. Verify land tenure, the applicable licence and planning use, tenancy agreements, site obligations, current revenue, expenses and management requirements. Some assets are businesses as well as real estate, so an experienced operator and specialist accountant may be necessary."
+        },
+        {
+          "id": 26,
+          "q": "Can I purchase a caravan park for long-term residential rental income?",
+          "a": "Some parks contain approved long-stay sites; others are designed primarily for tourism. In WA, long-stay residency must be checked against the site's classification, local approvals and applicable residential park laws. An existing cabin does not establish permission to rent it permanently.",
+          "ref": {
+            "label": "WA Consumer Protection – Long-stay tenure in residential parks",
+            "url": "https://www.consumerprotection.wa.gov.au/publications/long-stay-tenure-residential-parks"
+          }
+        },
+        {
+          "id": 27,
+          "q": "Can I arrange commercial accommodation tenants before purchasing a property?",
+          "a": "A prospective operator or employer may negotiate an accommodation agreement before a transaction completes. Early discussions can help test demand, but expressions of interest should not be treated as enforceable rental income. Review contract conditions, employer or operator viability, legal use and the planned delivery of accommodation before relying on the arrangement."
+        },
+        {
+          "id": 28,
+          "q": "What is workforce accommodation property investment?",
+          "a": "Workforce accommodation provides temporary or longer-stay lodging for employees and contractors, often near agricultural, mining, construction or regional infrastructure projects. Demand can be concentrated and project-dependent. Assess employer contracts, roster patterns, occupancy, service costs, management and the consequences if a major contract ends."
+        },
+        {
+          "id": 29,
+          "q": "Can I install modular homes on acreage and rent them out?",
+          "a": "A movable or modular dwelling is not automatically exempt from planning, building, servicing or occupancy requirements. The intended number of homes and their use may require additional approvals or a facility licence. In WA, local government is the starting point for caravan park and camping ground development questions.",
+          "ref": {
+            "label": "WA Government – Developing or redeveloping a caravan park or camping ground",
+            "url": "https://www.wa.gov.au/government/publications/developing-or-redeveloping-caravan-park-or-camping-ground"
+          }
+        }
+      ],
+      "slug": "accommodation-villages",
+      "seoTitle": "Accommodation Village & Workforce Housing Property | SupraYield",
+      "description": "Explore approved accommodation villages, residential parks and workforce housing opportunities with existing or potential rental income.",
+      "h1": "Start with the accommodation demand. Then investigate the asset.",
+      "cta": "Discuss an Accommodation Opportunity",
+      "related": [
+        "high-cash-flow-property",
+        "resort-and-hospitality-acquisitions",
+        "commercial-property-acquisitions"
+      ]
+    },
+    {
+      "label": "Commercial property acquisitions",
+      "intro": [
+        "An existing lease may help support the value of a commercial property. But the strength of the tenant, the remaining lease term, operating expenses, permitted use, future maintenance and the quality of the underlying asset all affect its performance.",
+        "SupraYield investigates commercial property opportunities and transaction terms. Where appropriate, we explore prospective tenant demand and coordinate independent planning, valuation, legal and finance assessments."
+      ],
+      "sections": [
+        {
+          "heading": "A different way of looking at existing property",
+          "blocks": [
+            {
+              "text": "An established residential or industrial asset may have potential future uses. We examine existing lawful use and zoning separately, rather than assuming an industrial designation permits every commercial activity or guarantees a future change of use."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 14,
+          "q": "Can I acquire a property and keep the existing owner as a commercial tenant?",
+          "a": "A sale-and-leaseback is a transaction in which an owner sells the property and leases it back, subject to the negotiated agreement. Assess the tenant's financial strength, lease term, rent, security, outgoings, repairs, renewal and default provisions. A high contractual rent is not valuable if the tenant cannot sustain it."
+        },
+        {
+          "id": 30,
+          "q": "Can SupraYield investigate commercial properties with existing tenants?",
+          "a": "Yes, subject to the agreed scope and applicable licence. We can examine available property details, existing lease information, market evidence, tenant use, outgoings and acquisition considerations, and coordinate independent legal and valuation review. Financial strength and lease obligations must be independently verified."
+        },
+        {
+          "id": 34,
+          "q": "Can a buyer's agent help identify industrial land with commercial upside?",
+          "a": "SupraYield can investigate site characteristics, zoning, access, current use, infrastructure, competing supply and potential tenant requirements. Future development or alternative use remains subject to planning and specialist feasibility. We distinguish an identified possibility from an established approval or commercial commitment."
+        },
+        {
+          "id": 35,
+          "q": "Can SupraYield help a landowner identify potential commercial tenants?",
+          "a": "We can discuss property-related leasing and tenant requirements where an appropriate engagement and applicable authorisations permit it. No prospective tenant is represented as committed until suitable agreements are in place. Any conflicts, fees and agency responsibilities must be established transparently before proceeding.",
+          "ref": {
+            "label": "WA Government – Real estate and business agents, scope of work",
+            "url": "https://www.wa.gov.au/government/multi-step-guides/Consumer%20Protection%20licensing%20-%20Scopes%20of%20work/real-estate-and-business-agents-scope-of-work"
+          }
+        },
+        {
+          "id": 38,
+          "q": "Can a buyer's agent help reduce the holding costs of a property?",
+          "a": "A buyer's agent can investigate property expenses, lease arrangements, existing rent and feasible income improvements. In commercial property, a lease may allocate particular outgoings differently from a residential lease; the terms must be negotiated and reviewed. Tax and financing arrangements are matters for your qualified advisers, and lower holding costs are not guaranteed."
+        }
+      ],
+      "slug": "commercial-property-acquisitions",
+      "seoTitle": "Commercial Property & Strategic Leasing Acquisitions | SupraYield",
+      "description": "Assess tenanted commercial properties, sale-and-leaseback scenarios, alternative uses and commercial lease opportunities.",
+      "h1": "The smartest commercial property deal starts with a credible tenant and clear terms.",
+      "cta": "Discuss a Commercial Property Brief",
+      "related": [
+        "strategic-acquisitions",
+        "vendor-finance-property",
+        "energy-and-infrastructure-land"
+      ]
+    },
+    {
+      "label": "Energy & infrastructure land",
+      "intro": [
+        "Renewable energy and infrastructure projects require land that meets strict practical, technical, planning and environmental requirements. The opportunity is not simply to find acreage near an electricity line; it is to understand what a specific developer needs before investigating the site.",
+        "SupraYield welcomes property-related enquiries from landowners and developers with defined site requirements. We can explore land availability, preliminary property information and potential commercial terms, while specialist engineers, planners and other advisers establish technical feasibility."
+      ],
+      "sections": [
+        {
+          "heading": "What matters in a site brief",
+          "blocks": [
+            {
+              "text": "Required land area and tenure, compatible land use, network connection requirements, access, environmental and heritage considerations, neighbouring uses, and timeline. Grid capacity maps can support early screening but do not establish connection approval.",
+              "ref": {
+                "label": "Western Power – Network Capacity Mapping Tool",
+                "url": "https://www.westernpower.com.au/resources-education/calculators-tools/network-capacity-mapping-tool/"
+              }
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 32,
+          "q": "Can farmland generate income from solar farms or wind turbines?",
+          "a": "Suitable land may be leased or otherwise made available for renewable energy projects where compatible farming, approvals, grid access and developer demand exist. Projects can take years and may not proceed. Landowners need independent valuation and legal advice about payments, exclusivity, access, impacts on farming, restoration and decommissioning obligations."
+        },
+        {
+          "id": 33,
+          "q": "How can I lease land to a battery energy storage developer?",
+          "a": "Developers evaluate grid connection possibilities, land area, access, safety separation, planning, environmental requirements and commercial viability. Matching the property to an actual developer brief is a useful first step. No site is assumed suitable or approved on the basis of proximity to electrical infrastructure alone."
+        }
+      ],
+      "slug": "energy-and-infrastructure-land",
+      "seoTitle": "Renewable Energy & Infrastructure Land Sourcing | SupraYield",
+      "description": "Explore land sourcing opportunities for renewable energy, battery storage and other infrastructure against developer requirements.",
+      "h1": "The right land can have a purpose beyond its current use.",
+      "cta": "Submit a Land Opportunity or Developer Brief",
+      "related": [
+        "data-centre-land-acquisition",
+        "farmland-investment",
+        "commercial-property-acquisitions"
+      ]
+    },
+    {
+      "label": "Data centre land acquisition",
+      "intro": [
+        "Data centre development is an infrastructure-intensive activity. A promising site requires much more than available acreage: electrical capacity, connectivity, sustainable water and cooling solutions, suitable planning, environmental compliance and community considerations must be addressed.",
+        "SupraYield can investigate property availability and negotiate property-related matters against a developer's professionally defined site criteria. We do not certify technical suitability, guarantee power connections or represent speculative buyers as committed data centre tenants."
+      ],
+      "sections": [
+        {
+          "heading": "For developers",
+          "blocks": [
+            {
+              "text": "Share your target region, land area, planning requirements, infrastructure needs and acquisition timeline. We can discuss a defined property sourcing engagement backed by your technical team's screening criteria."
+            }
+          ]
+        },
+        {
+          "heading": "For landowners",
+          "blocks": [
+            {
+              "text": "Tell us about the existing land and permitted use. A possible opportunity requires independent assessment and verified developer interest before a proposed income or valuation uplift can be relied on."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 31,
+          "q": "Can I buy land suitable for a data centre in Australia?",
+          "a": "Potentially, but suitability depends on technical, planning, financial and environmental assessment. In WA, the Government has published expectations covering energy, water, land use, environmental performance and community benefits. A nearby substation does not guarantee grid capacity or a connection. SupraYield can explore property opportunities against an actual developer brief, with independent specialists assessing suitability.",
+          "ref": {
+            "label": "WA Statement of Expectations for Data Centres",
+            "url": "https://www.wa.gov.au/organisation/department-of-energy-and-economic-diversification/wa-statement-of-expectations-data-centres"
+          }
+        }
+      ],
+      "slug": "data-centre-land-acquisition",
+      "seoTitle": "Data Centre Land & Strategic Site Sourcing | SupraYield",
+      "description": "Explore potential data centre land against a defined developer brief, considering property, access, utilities and planning constraints.",
+      "h1": "The AI economy needs land. But not just any land.",
+      "cta": "Submit a Data Centre Site Brief",
+      "related": [
+        "energy-and-infrastructure-land",
+        "commercial-property-acquisitions",
+        "strategic-acquisitions"
+      ]
+    },
+    {
+      "label": "The SupraYield Deal Lab",
+      "intro": [
+        "Some opportunities are attractive because of what is already there. Others deserve investigation because of what could be created, leased, approved or negotiated. The Deal Lab shows the thinking behind unconventional property opportunities and the questions we would ask before pursuing them."
+      ],
+      "sections": [
+        {
+          "heading": "Illustrative scenario: residential buildings on industrial-zoned land",
+          "blocks": [
+            {
+              "text": "Where established dwellings sit on industrial-zoned land, the first questions would be whether the residential use is lawful, what rent is evidenced, which outgoings the owner pays and what net income remains before financing and tax. Possible commercial alternatives would be examined separately and remain hypothetical until approved and feasible."
+            }
+          ]
+        },
+        {
+          "heading": "Illustrative scenario: the operating estate",
+          "blocks": [
+            {
+              "text": "An existing vineyard or events estate may be assessed for a possible agricultural or hospitality lease, operator arrangement and staged acquisition. The first step would be verifying the estate's actual income and permissions, then establishing whether commercial counterparties are genuinely interested."
+            }
+          ]
+        },
+        {
+          "heading": "Illustrative scenario: an accommodation village",
+          "blocks": [
+            {
+              "text": "An established licensed facility may warrant assessment for existing long-stay residents, corporate accommodation agreements and independent operational management. Proposed additional units remain hypothetical until approved, funded and feasible."
+            }
+          ]
+        },
+        {
+          "heading": "Illustrative scenario: infrastructure land",
+          "blocks": [
+            {
+              "text": "An industrial or rural parcel may be investigated against a developer's defined requirements. Site control, engineering investigations and approvals would require careful agreements; projected income is not established until commercial and technical conditions are met."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 6,
+          "q": "Can a buyer's agent help me assess a property I have already found?",
+          "a": "Yes. Bring the listing or property brief, your intended use and the information you already have. SupraYield can discuss a separate property assessment engagement covering comparable evidence, potential income, preliminary costs, alternative uses and due diligence questions. No purchase mandate is necessary simply to discuss the opportunity; fees and scope are agreed before work proceeds."
+        }
+      ],
+      "slug": "deal-lab",
+      "seoTitle": "Property Deal Structuring & Feasibility Insights | SupraYield",
+      "description": "See how SupraYield examines property opportunities, from income improvements to alternative acquisitions and proposed commercial uses.",
+      "h1": "What other buyers see. What we investigate.",
+      "cta": "Bring Us a Property to Assess",
+      "related": [
+        "strategic-acquisitions",
+        "high-cash-flow-property",
+        "founder-investment-experience",
+        "property-purchase-options"
+      ]
+    },
+    {
+      "label": "Founder investment experience",
+      "intro": [
+        "I am Supra Mitra, founder of SupraYield. My background combines commercial strategy, marketing and hands-on experience as a property investor. I believe the listing describes what a property is today. The research should help determine what it could realistically become — and at what cost and risk."
+      ],
+      "sections": [
+        {
+          "heading": "How an opportunity is assessed",
+          "blocks": [
+            {
+              "text": "SupraYield starts with existing rental evidence, holding costs and lawful use, then separates what is approved from what is only a possibility. Alternative transaction terms are explored only where they suit the client's objectives, evidence and risk tolerance, and the final decision remains with the client."
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "id": 39,
+          "q": "How can I build a property portfolio without spending all my time managing it?",
+          "a": "Some owners use independent property managers, specialist commercial operators and appropriate lease arrangements to reduce day-to-day involvement. Those services come with costs, and owners retain relevant financial, legal and oversight responsibilities. SupraYield considers the desired level of involvement when discussing a property brief."
+        },
+        {
+          "id": 40,
+          "q": "Can I work with SupraYield if I already own a substantial property portfolio?",
+          "a": "Yes. Existing property owners can discuss additional acquisitions, income improvement opportunities, commercial uses or alternative transaction terms. SupraYield can investigate the property-related components while the client's advisers assess broader portfolio, debt and tax implications."
+        },
+        {
+          "id": 41,
+          "q": "Can SupraYield help me buy property interstate?",
+          "a": "SupraYield can discuss and research opportunities across Australian locations. Actual agency work is undertaken only where the relevant licensing or mutual-recognition requirements and agency arrangements permit it, including working with appropriately authorised local professionals where needed. The agreed scope will be explained before the engagement begins."
+        },
+        {
+          "id": 42,
+          "q": "Does SupraYield guarantee positive cash flow or capital growth?",
+          "a": "No. Purchase price, rent, vacancy, expenditure, financing, approvals and market conditions all affect property performance. SupraYield helps buyers examine property information, clarify assumptions and investigate opportunities for due diligence. Past founder experiences and illustrative examples are not promises of future results."
+        }
+      ],
+      "slug": "founder-investment-experience",
+      "seoTitle": "Supra Mitra Property Investor & Buyer's Agent | SupraYield",
+      "description": "Learn the investment thinking behind SupraYield and how its founder approaches value-add and acquisition feasibility.",
+      "h1": "I have built my approach by looking at what other buyers overlook.",
+      "cta": "Book an Introductory Property Consultation",
+      "related": [
+        "strategic-acquisitions",
+        "deal-lab",
+        "high-cash-flow-property"
+      ]
+    }
+  ]
+}

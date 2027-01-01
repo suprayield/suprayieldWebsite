@@ -12,16 +12,18 @@ export const useBooking = () => useContext(BookingContext);
 
 export default function BookingProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [origin, setOrigin] = useState("");
 
   const openBooking = useCallback((source = "unknown") => {
     track("booking_click", { source }); // opening the scheduling flow only: not a confirmed booking
+    setOrigin(source.startsWith("strategic:") ? source.slice("strategic:".length) : "");
     setOpen(true);
   }, []);
 
   return (
     <BookingContext.Provider value={{ openBooking }}>
       {children}
-      {open && <BookingModal onClose={() => setOpen(false)} />}
+      {open && <BookingModal origin={origin} onClose={() => setOpen(false)} />}
     </BookingContext.Provider>
   );
 }
