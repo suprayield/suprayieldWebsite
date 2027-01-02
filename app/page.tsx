@@ -4,6 +4,7 @@ import TrustBar from "@/components/TrustBar";
 import HowItWorks from "@/components/HowItWorks";
 import BuyerQuestionnaire from "@/components/questionnaire/BuyerQuestionnaire";
 import Opportunities from "@/components/Opportunities";
+import StrategicSection from "@/components/StrategicSection";
 import BuyerStories from "@/components/BuyerStories";
 import ForWho from "@/components/ForWho";
 import Faq from "@/components/Faq";
@@ -67,6 +68,7 @@ export default function Home() {
         <HowItWorks />
         <BuyerQuestionnaire />
         <Opportunities />
+        <StrategicSection />
         <BuyerStories />
         <ForWho />
         <About />

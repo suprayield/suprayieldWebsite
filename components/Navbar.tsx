@@ -5,17 +5,25 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
 import Wordmark from "@/components/Wordmark";
+import { isStrategicPath } from "@/lib/strategic";
 import { useSupra } from "@/components/supra/SupraProvider";
 
 const LINKS = [
   { label: "How It Works", href: "/#how", section: "how" },
   { label: "Opportunities", href: "/#opportunities", section: "opportunities" },
+  { label: "Strategic Acquisitions", href: "/strategic-acquisitions", section: "strategic" },
+  { label: "Live Deals", href: "/live-deals", section: null },
   { label: "Scenarios", href: "/#stories", section: "stories" },
   { label: "About", href: "/#about", section: "about" },
   { label: "Property Intelligence", href: "/property-intelligence", section: null },
 ];
 /** Extra entries for the mobile menu, where there is room. */
 const MOBILE_LINKS = [...LINKS, { label: "FAQs", href: "/#faq", section: "faq" }];
+
+/** Small red light beside "Live Deals". */
+function StatusDot() {
+  return <span aria-hidden="true" className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#d9363e] align-middle shadow-[0_0_6px_1px_rgba(217,54,62,.65)]" />;
+}
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -54,28 +62,33 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const isActive = (link: (typeof LINKS)[number]) =>
-    link.section ? pathname === "/" && section === link.section : pathname.startsWith(link.href);
+  const isActive = (link: (typeof LINKS)[number]) => {
+    // Strategic Acquisitions is both a set of pages and a section of the homepage.
+    if (link.section === "strategic" && isStrategicPath(pathname)) return true;
+    return link.section ? pathname === "/" && section === link.section : pathname.startsWith(link.href);
+  };
 
   return (
     <nav
       aria-label="Main"
       className={`fixed inset-x-0 top-0 z-[500] border-b transition-colors duration-300 ${
-        scrolled || menuOpen ? "border-border bg-paper/95 backdrop-blur" : "border-transparent"
+        // The Live Deals pages are dark, so the bar keeps its light background there from the top.
+        scrolled || menuOpen || pathname.startsWith("/live-deals") ? "border-border bg-paper/95 backdrop-blur" : "border-transparent"
       }`}
     >
       <div className="container-site flex h-[76px] items-center justify-between gap-4 max-[359px]:gap-2">
         <Wordmark />
 
-        <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
+        <ul className="hidden items-center gap-3 lg:flex xl:gap-8 2xl:gap-9">
           {LINKS.map((link) => (
             <li key={link.label}>
               <Link
                 href={link.href}
-                aria-current={isActive(link) ? (link.section ? "location" : "page") : undefined}
-                className="relative py-2 text-[0.78rem] font-medium tracking-[0.02em] text-ink/75 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:text-ink hover:after:scale-x-100 aria-[current]:text-ink aria-[current]:after:scale-x-100"
+                aria-current={isActive(link) ? (pathname === "/" ? "location" : pathname === link.href ? "page" : "true") : undefined}
+                className="relative whitespace-nowrap py-2 text-[0.73rem] font-medium xl:text-[0.78rem] tracking-[0.02em] text-ink/75 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:text-ink hover:after:scale-x-100 aria-[current]:text-ink aria-[current]:after:scale-x-100"
               >
                 {link.label}
+                {link.href === "/live-deals" && <StatusDot />}
               </Link>
             </li>
           ))}
@@ -116,6 +129,7 @@ export default function Navbar() {
             <li key={link.label} className="border-b border-border last:border-0">
               <Link href={link.href} onClick={() => setMenuOpen(false)} className="flex min-h-[52px] items-center font-display text-2xl text-ink">
                 {link.label}
+                {link.href === "/live-deals" && <StatusDot />}
               </Link>
             </li>
           ))}
