@@ -87,9 +87,9 @@ export default function DealExplorer({ deals, recentSince }: { deals: Deal[]; re
         </div>
       ) : (
         <ul aria-label="Opportunities" className="mt-5 grid grid-cols-1 gap-5 sm:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3">
-          {results.map((deal, i) => (
+          {results.map((deal) => (
             <li key={deal.slug}>
-              <DealCard deal={deal} priority={i < 3} />
+              <DealCard deal={deal} />
             </li>
           ))}
         </ul>
