@@ -4,10 +4,9 @@ import BookCallButton from "@/components/BookCallButton";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/intelligence/JsonLd";
 import DealExplorer from "@/components/live-deals/DealExplorer";
-import { LiveDot } from "@/components/live-deals/DealParts";
 import Navbar from "@/components/Navbar";
 import { ACTIVE_DEALS, DEAL_NOTICE, recentSince } from "@/lib/live-deals";
-import { formatDate } from "@/lib/live-deals-shared";
+import { formatDate, isOpenForEnquiries, isRecent } from "@/lib/live-deals-shared";
 import { ORG_NAME, SITE_URL } from "@/lib/site";
 import { DISCLAIMER } from "@/lib/strategic";
 
@@ -32,6 +31,13 @@ const activity = ACTIVE_DEALS.flatMap((d) => d.history.map((h) => ({ ...h, slug:
 
 export default function LiveDealsPage() {
   const url = `${SITE_URL}/live-deals`;
+  const since = recentSince();
+  const stats = [
+    { label: "Active opportunities", value: ACTIVE_DEALS.length },
+    { label: "Open for enquiries", value: ACTIVE_DEALS.filter(isOpenForEnquiries).length },
+    { label: "Under review", value: ACTIVE_DEALS.filter((d) => d.status === "under_review").length },
+    { label: "Recently added", value: ACTIVE_DEALS.filter((d) => isRecent(d, since)).length, note: "Last 30 days" },
+  ];
   return (
     <>
       <JsonLd
@@ -51,45 +57,44 @@ export default function LiveDealsPage() {
         }}
       />
       <Navbar />
-      <main id="main" className="on-dark bg-[#0d0d0b] text-paper">
-        {/* No hero: a compact heading, then straight into the deals. Fine gold contour lines sit behind it. */}
-        <div className="relative isolate overflow-hidden pb-16 pt-[90px] sm:pt-[96px]">
-          <svg aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] w-full text-gold/[0.09]" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" stroke="currentColor">
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-              <path key={i} d={`M0 ${120 + i * 46} C 240 ${40 + i * 52}, 480 ${230 + i * 30}, 760 ${130 + i * 44} S 1220 ${20 + i * 60}, 1440 ${90 + i * 48}`} />
-            ))}
-          </svg>
-          <div className="container-site">
-            <header className="mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-              <div>
-                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-gold-light">SupraYield · Live Opportunities</p>
-                <h1 className="mt-2 font-display text-[2.6rem] leading-none sm:text-5xl">Live Deal Room</h1>
-                <p className="mt-2 max-w-xl text-[0.9rem] leading-relaxed text-paper/70">
-                  Current property opportunities and acquisition scenarios being reviewed by SupraYield.
-                </p>
-              </div>
-              <p className="inline-flex items-center gap-2.5 self-start rounded-full border border-[#ff4d4f]/40 bg-[#ff4d4f]/[0.07] px-3.5 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] sm:self-auto sm:px-4 sm:py-2 sm:text-[0.72rem] sm:tracking-[0.16em]">
-                <LiveDot />
-                {ACTIVE_DEALS.length} active {ACTIVE_DEALS.length === 1 ? "listing" : "listings"}
+      <main id="main" className="bg-paper">
+        {/* No hero: a compact heading with the figures beside it, then straight into the deals. */}
+        <div className="container-site pb-14 pt-[96px] lg:pt-[104px]">
+          <header className="mb-5 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
+            <div>
+              <p className="eyebrow">SupraYield · Live Opportunities</p>
+              <h1 className="mt-2 font-display text-[2.6rem] leading-none text-ink sm:text-5xl">Live Deal Room</h1>
+              <p className="mt-2 max-w-md text-[0.9rem] leading-relaxed text-muted">
+                Current property opportunities and acquisition scenarios being reviewed by SupraYield.
               </p>
-            </header>
+            </div>
+            <dl aria-label="Deal room summary" className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gold/45 bg-gold/30 shadow-card sm:grid-cols-4 lg:w-[560px]">
+              {stats.map((s) => (
+                <div key={s.label} className="flex flex-row-reverse items-center justify-end gap-2.5 bg-[#eee7d6] px-3.5 py-2 sm:flex-col-reverse sm:items-start sm:gap-0 sm:px-4 sm:py-4">
+                  <dt className="text-[0.62rem] sm:mt-1.5 font-semibold uppercase leading-snug tracking-[0.1em] text-muted">
+                    {s.label}
+                    {s.note && <span className="sr-only"> ({s.note.toLowerCase()})</span>}
+                  </dt>
+                  <dd className="font-display text-[1.8rem] leading-none text-ink sm:text-[2.4rem]">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </header>
 
-            <DealExplorer deals={ACTIVE_DEALS} recentSince={recentSince()} />
-            <p className="mt-6 text-[0.76rem] leading-relaxed text-paper/55">{DEAL_NOTICE}</p>
-          </div>
+          <DealExplorer deals={ACTIVE_DEALS} recentSince={since} />
+          <p className="mt-6 text-[0.76rem] leading-relaxed text-muted">{DEAL_NOTICE}</p>
         </div>
 
-        <section aria-labelledby="activity-h" className="border-t border-white/10 py-14">
-          <div className="container-site grid gap-8 lg:grid-cols-[1fr_2fr]">
-            <h2 id="activity-h" className="font-display text-3xl">Recent deal activity</h2>
-            <ol className="border-l border-gold/35">
+        <section aria-labelledby="activity-h" className="border-t border-border bg-ivory py-12">
+          <div className="container-site">
+            <h2 id="activity-h" className="font-display text-3xl text-ink">Recent deal activity</h2>
+            <ol className="mt-6 grid gap-x-10 gap-y-4 md:grid-cols-2">
               {activity.map((a) => (
-                <li key={`${a.slug}-${a.date}-${a.event}`} className="relative pb-5 pl-6 last:pb-0">
-                  <span aria-hidden="true" className="absolute -left-[4px] top-2 h-[7px] w-[7px] rounded-full bg-gold" />
-                  <time dateTime={a.date} className="text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-paper/55">{formatDate(a.date)}</time>
-                  <p className="text-[0.9rem] leading-relaxed text-paper/85">
-                    <Link href={`/live-deals/${a.slug}`} className="underline decoration-gold/50 underline-offset-4 hover:text-gold-light">{a.title}</Link>
-                    <span className="text-paper/60"> · {a.event}</span>
+                <li key={`${a.slug}-${a.date}-${a.event}`} className="border-l-2 border-gold/50 pl-4">
+                  <time dateTime={a.date} className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted">{formatDate(a.date)}</time>
+                  <p className="text-[0.88rem] leading-relaxed text-ink/85">
+                    <Link href={`/live-deals/${a.slug}`} className="underline decoration-gold underline-offset-4 hover:text-gold-ink">{a.title}</Link>
+                    <span className="text-muted"> · {a.event}</span>
                   </p>
                 </li>
               ))}
@@ -97,16 +102,16 @@ export default function LiveDealsPage() {
           </div>
         </section>
 
-        <section aria-labelledby="deal-cta-h" className="border-t border-gold/25 bg-ink px-5 py-16 text-center">
-          <h2 id="deal-cta-h" className="font-display text-3xl sm:text-4xl">Interested in a live opportunity?</h2>
-          <p className="mx-auto mt-4 max-w-lg text-[0.92rem] leading-relaxed text-paper/70">
+        <section aria-labelledby="deal-cta-h" className="border-t border-gold/30 bg-[#eee7d6] px-5 py-14 text-center">
+          <h2 id="deal-cta-h" className="font-display text-3xl text-ink sm:text-4xl">Interested in a live opportunity?</h2>
+          <p className="mx-auto mt-3 max-w-lg text-[0.92rem] leading-relaxed text-muted">
             Book a consultation and tell us which one. Booking a call does not reserve a property, and please don&apos;t send financial or identity documents.
           </p>
-          <BookCallButton source="deal:deal-room" className="btn-gold mt-7">Book a Consultation</BookCallButton>
+          <BookCallButton source="deal:deal-room" className="btn-primary mt-6">Book a Consultation</BookCallButton>
         </section>
 
-        <aside aria-label="Disclaimer" className="border-t border-white/10 py-8">
-          <p className="container-site text-[0.78rem] leading-relaxed text-paper/55">{DISCLAIMER}</p>
+        <aside aria-label="Disclaimer" className="border-t border-border py-8">
+          <p className="container-site text-[0.78rem] leading-relaxed text-muted">{DISCLAIMER}</p>
         </aside>
       </main>
       <Footer />

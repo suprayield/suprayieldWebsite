@@ -85,7 +85,7 @@ Asset types: `residential`, `dual-occupancy`, `commercial`, `acreage-land`, `dev
 - **Pause:** set `status` to `under_review`, or `publication` to `unpublished` to hide it at once.
 - **Close:** set `status` to `closed`. It leaves the deal room and the sitemap; its old page says it is
   closed and asks search engines not to index it. To remove the page too, set `publication` to `unpublished`.
-- **Feature:** set `featured` to `true` on one deal. A deal under review is not shown as featured.
+- **Order:** every deal gets the same size of card, newest first. The `featured` field is not shown at present.
 
 ## Release
 

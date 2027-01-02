@@ -72,8 +72,8 @@ export default function Navbar() {
     <nav
       aria-label="Main"
       className={`fixed inset-x-0 top-0 z-[500] border-b transition-colors duration-300 ${
-        // The Live Deals pages are dark, so the bar keeps its light background there from the top.
-        scrolled || menuOpen || pathname.startsWith("/live-deals") ? "border-border bg-paper/95 backdrop-blur" : "border-transparent"
+        // The opportunity pages are dark, so the bar keeps its light background there from the top.
+        scrolled || menuOpen || pathname.startsWith("/live-deals/") ? "border-border bg-paper/95 backdrop-blur" : "border-transparent"
       }`}
     >
       <div className="container-site flex h-[76px] items-center justify-between gap-4 max-[359px]:gap-2">
