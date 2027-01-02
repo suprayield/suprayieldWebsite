@@ -31,7 +31,8 @@ export type Deal = {
   diligence: string[];
   further: string | null;
   videoUrl: string | null;
-  image: { src: string; alt: string };
+  /** Shown on the opportunity's own page only. Cards are text only, so a new deal needs no picture. */
+  image: { src: string; alt: string } | null;
   added: string;
   updated: string;
   history: { date: string; event: string }[];

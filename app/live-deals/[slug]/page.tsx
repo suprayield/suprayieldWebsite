@@ -6,7 +6,7 @@ import BookCallButton from "@/components/BookCallButton";
 import Footer from "@/components/Footer";
 import { ImageLabel, Specs, StatusTag } from "@/components/live-deals/DealParts";
 import Navbar from "@/components/Navbar";
-import { DEAL_NOTICE, PUBLIC_DEALS, getDeal } from "@/lib/live-deals";
+import { DEAL_NOTICE, IMAGE_NOTICE, PUBLIC_DEALS, getDeal } from "@/lib/live-deals";
 import { STATUS_LABEL, formatDate } from "@/lib/live-deals-shared";
 import { ORG_NAME } from "@/lib/site";
 import { DISCLAIMER } from "@/lib/strategic";
@@ -87,10 +87,12 @@ export default async function DealPage({ params }: Props) {
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
             <div className="space-y-6">
-              <figure className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/10">
-                <Image src={deal.image.src} alt={deal.image.alt} fill sizes="(min-width: 1024px) 760px, 100vw" loading="eager" fetchPriority="high" className="object-cover" />
-                <ImageLabel />
-              </figure>
+              {deal.image && (
+                <figure className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/10">
+                  <Image src={deal.image.src} alt={deal.image.alt} fill sizes="(min-width: 1024px) 760px, 100vw" loading="eager" fetchPriority="high" className="object-cover" />
+                  {deal.image.alt.startsWith("Illustrative") && <ImageLabel />}
+                </figure>
+              )}
               <p className="text-[0.98rem] leading-[1.75] text-paper/80">{deal.summary}</p>
               <Panel heading="Key features"><Bullets items={deal.features} /></Panel>
               {deal.potential.length > 0 && <Panel heading="Potential, subject to due diligence and approval"><Bullets items={deal.potential} /></Panel>}
@@ -133,7 +135,7 @@ export default async function DealPage({ params }: Props) {
             </aside>
           </div>
 
-          <p className="mt-10 border-t border-white/10 pt-6 text-[0.78rem] leading-relaxed text-paper/55">{DEAL_NOTICE} {DISCLAIMER}</p>
+          <p className="mt-10 border-t border-white/10 pt-6 text-[0.78rem] leading-relaxed text-paper/55">{DEAL_NOTICE} {deal.image?.alt.startsWith("Illustrative") && IMAGE_NOTICE} {DISCLAIMER}</p>
         </div>
       </main>
       <Footer />

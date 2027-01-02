@@ -35,10 +35,11 @@ have permission to advertise it. If you are not sure, use `under_review` or leav
 1. Copy the template below into the `deals` list.
 2. Give it the next `id` and a `slug` made of words only (for example `suburb-residential`).
 3. Fill in only what you know. Use `null` (or `[]`) for anything unknown. Never estimate.
-4. Choose a picture. Use a real photograph only if you have permission, saved in `public/images/deals/`,
-   with alt text that describes it. Otherwise use an illustrative picture whose alt text starts with
-   "Illustrative image". Do not use the same picture twice.
-5. Run `npm test`, then check the page before releasing.
+4. A picture is optional: leave `image` as `null`. Cards are text only; a picture appears only on the
+   deal's own page. Use a real photograph only if you have permission, saved in `public/images/deals/`,
+   with alt text that describes it. A stand-in picture needs alt text starting "Illustrative image".
+5. Run `npm test`, then check the page before releasing. The tests refuse street addresses, phone numbers,
+   email addresses and any percentage, so that an unverified yield cannot slip onto the site.
 
 ```json
 {
@@ -66,7 +67,7 @@ have permission to advertise it. If you are not sure, use `under_review` or leav
   "diligence": ["What a buyer should check"],
   "further": null,
   "videoUrl": null,
-  "image": { "src": "/images/landing/07-add-value.webp", "alt": "Illustrative image: describe the picture" },
+  "image": null,
   "added": "YYYY-MM-DD",
   "updated": "YYYY-MM-DD",
   "history": [{ "date": "YYYY-MM-DD", "event": "Added as under review" }]
