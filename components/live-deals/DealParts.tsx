@@ -35,7 +35,7 @@ const ICONS = {
   land: "M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4M8 12h8",
 };
 
-export function Specs({ deal, className = "" }: { deal: Deal; className?: string }) {
+export function Specs({ deal, className = "", light = false }: { deal: Deal; className?: string; light?: boolean }) {
   const specs = [
     { icon: ICONS.bed, value: deal.bedrooms, label: "bedrooms" },
     { icon: ICONS.bath, value: deal.bathrooms, label: "bathrooms" },
@@ -43,10 +43,10 @@ export function Specs({ deal, className = "" }: { deal: Deal; className?: string
     { icon: ICONS.land, value: deal.landSqm && `${deal.landSqm} sqm`, label: "land (approximate)" },
   ].filter((s) => s.value);
   return (
-    <ul className={`flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.85rem] text-paper/85 ${className}`}>
+    <ul className={`flex flex-wrap items-center gap-y-2 ${light ? "gap-x-4 text-[0.82rem] text-ink/85" : "gap-x-5 text-[0.85rem] text-paper/85"} ${className}`}>
       {specs.map((s) => (
         <li key={s.label} className="flex items-center gap-2">
-          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-gold">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={light ? "text-gold-deep" : "text-gold"}>
             <path d={s.icon} />
           </svg>
           {s.value}
@@ -54,18 +54,6 @@ export function Specs({ deal, className = "" }: { deal: Deal; className?: string
         </li>
       ))}
     </ul>
-  );
-}
-
-/** Reported rent if there is one, otherwise the appraisal, each named for what it is. */
-export function RentLine({ deal }: { deal: Deal }) {
-  const line = deal.rent ?? (deal.appraisal ? { label: "Source-supplied rental appraisal", value: deal.appraisal } : null);
-  if (!line) return null;
-  return (
-    <p className="border-t border-white/10 pt-3">
-      <span className="block text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-paper/60">{line.label}</span>
-      <span className="text-[0.95rem] text-paper">{line.value}</span>
-    </p>
   );
 }
 
