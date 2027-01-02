@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --import ./scripts/register-ts.mjs scripts/supra-test.mjs && node --import ./scripts/register-ts.mjs scripts/questionnaire-test.mjs && node --import ./scripts/register-ts.mjs scripts/content-checks.mjs && node --import ./scripts/register-ts.mjs scripts/strategic-checks.mjs"
+    "test": "node --import ./scripts/register-ts.mjs scripts/supra-test.mjs && node --import ./scripts/register-ts.mjs scripts/questionnaire-test.mjs && node --import ./scripts/register-ts.mjs scripts/content-checks.mjs && node --import ./scripts/register-ts.mjs scripts/strategic-checks.mjs && node --import ./scripts/register-ts.mjs scripts/live-deals-checks.mjs"
   },
   "dependencies": {
     "next": "^16.2.1",

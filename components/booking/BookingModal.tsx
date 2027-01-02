@@ -19,7 +19,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 type Step = "email" | "calendar" | "success";
 type Details = { start: string; end: string; minutes: number } | null;
 
-export default function BookingModal({ onClose, origin = "" }: { onClose: () => void; origin?: string }) {
+export default function BookingModal({ onClose, origin = "", about = "" }: { onClose: () => void; origin?: string; about?: string }) {
   const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
@@ -218,6 +218,11 @@ export default function BookingModal({ onClose, origin = "" }: { onClose: () => 
             <p className="mx-auto mb-9 max-w-sm text-[0.95rem] leading-relaxed text-muted">
               Enter your email address to see available consultation times and book a call with SupraYield.
             </p>
+            {about && (
+              <p className="mx-auto -mt-5 mb-7 max-w-sm rounded-2xl border border-gold/50 px-4 py-3 text-[0.85rem] leading-relaxed">
+                Enquiring about: <strong>{about}</strong>. Please mention it when you book.
+              </p>
+            )}
             <label htmlFor="booking-email" className="sr-only">
               Your email address
             </label>

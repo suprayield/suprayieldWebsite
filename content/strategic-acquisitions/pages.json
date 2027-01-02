@@ -8,7 +8,7 @@
       "Alternative acquisition terms",
       "Income and value-add research",
       "Commercial property and land opportunities",
-      "Property-related partner and operator enquiries"
+      "Coordination with your independent advisers"
     ],
     "cta": {
       "label": "Explore Strategic Acquisitions",
@@ -59,7 +59,7 @@
         {
           "id": 10,
           "q": "How can I acquire property without providing a personal guarantee?",
-          "a": "Certain commercial facilities may be available on limited-recourse or non-recourse terms, depending on the borrower, asset, lender and level of capitalisation. A special-purpose company does not itself remove the possibility of personal liability. A qualified commercial finance professional can assess the available facilities and a lawyer can review the security documents. SupraYield can coordinate property information and relevant introductions."
+          "a": "Certain commercial facilities may be available on limited-recourse or non-recourse terms, depending on the borrower, asset, lender and level of capitalisation. A special-purpose company does not itself remove the possibility of personal liability. A qualified commercial finance professional can assess the available facilities and a lawyer can review the security documents. SupraYield is not a lender or credit adviser and does not assess or arrange finance; we can coordinate property information for the professionals you appoint."
         },
         {
           "id": 15,
@@ -145,7 +145,7 @@
       "label": "Vendor finance property",
       "intro": [
         "A property seller may value a particular settlement date, an orderly business exit or a continuing income arrangement. Vendor finance is one possible structure when the parties agree to defer part of the purchase consideration.",
-        "SupraYield explores the property opportunity and the seller's commercial objectives. We can assist with negotiations within our agreed agency scope, and coordinate information for the buyer's independently appointed advisers."
+        "SupraYield acts for the buyer. We examine the property opportunity and whether a seller would consider these terms, assist with negotiations within our agreed agency scope, and coordinate information for the buyer's independently appointed advisers."
       ],
       "sections": [
         {
@@ -164,12 +164,12 @@
         {
           "id": 7,
           "q": "Can I buy a property using vendor finance in Australia?",
-          "a": "Vendor finance may be possible if the seller is willing to defer part of the purchase payment. The arrangement can take different forms and must be checked against the seller's existing finance, other lender requirements, relevant laws and tax consequences. It is not available on every property and does not eliminate the need for sufficient funded capital."
+          "a": "Vendor finance may be possible if the seller is willing to defer part of the purchase payment. The arrangement can take different forms and must be checked against the seller's existing finance, other lender requirements, relevant laws and tax consequences. It is not available on every property and does not eliminate the need for sufficient funded capital. Rules differ between states, so ask a solicitor whether the proposed arrangement is lawful where the property is. This is general information, not legal advice."
         },
         {
           "id": 8,
           "q": "Can a buyer's agent negotiate vendor finance on my behalf?",
-          "a": "SupraYield can explore whether a seller is open to alternative transaction terms as part of an appropriate property acquisition engagement. We do not act as a lender or credit adviser. Your solicitor and qualified finance adviser must assess the proposed terms, legal structure, credit requirements and affordability before any commitment."
+          "a": "On the buyer's behalf, SupraYield can explore whether a seller is open to alternative transaction terms as part of an appropriate property acquisition engagement. We do not act as a lender or credit adviser. Your solicitor and qualified finance adviser must assess the proposed terms, legal structure, credit requirements and affordability before any commitment."
         }
       ],
       "slug": "vendor-finance-property",
@@ -251,7 +251,7 @@
         {
           "id": 12,
           "q": "What is a property purchase option and how can it work?",
-          "a": "A call option is a contractual right to acquire property on agreed terms within a specified period. Depending on the agreement, it may require a non-refundable payment and can involve important restrictions on assignment or exercise. Legal review is essential, as option grants, renewals or transfers may also have duty consequences."
+          "a": "A call option is a contractual right to acquire property on agreed terms within a specified period. Depending on the agreement, it may require a non-refundable payment and can involve important restrictions on assignment or exercise. Legal review is essential, as option grants, renewals or transfers may also have duty consequences. Rules differ between states, so confirm the position with your solicitor."
         },
         {
           "id": 13,
@@ -285,10 +285,10 @@
           ]
         },
         {
-          "heading": "For landowners and buyers",
+          "heading": "For buyers",
           "blocks": [
             {
-              "text": "If you own acreage and are considering a sale, lease or staged exit, your preferred outcome matters. If you are acquiring an estate, tell us the desired level of involvement, the intended property use and the income objectives. We can discuss a property-related engagement around those needs."
+              "text": "If you are acquiring an estate, tell us the desired level of involvement, the intended property use and the income objectives. We can discuss a property-related engagement around those needs."
             }
           ]
         }
@@ -365,7 +365,7 @@
           "heading": "Where opportunities may exist",
           "blocks": [
             {
-              "text": "An experienced producer could occupy leased vineyard infrastructure. An existing owner may be interested in a sale-and-leaseback. Approved cellar doors, hospitality spaces or accommodation could have separate commercial uses where feasible. Each arrangement requires independent operator, planning, financial and legal assessment."
+              "text": "An experienced producer could occupy leased vineyard infrastructure. A buyer may investigate whether a sale-and-leaseback with the existing owner is possible. Approved cellar doors, hospitality spaces or accommodation could have separate commercial uses where feasible. Each arrangement requires independent operator, planning, financial and legal assessment."
             }
           ]
         }
@@ -458,7 +458,7 @@
         {
           "id": 26,
           "q": "Can I purchase a caravan park for long-term residential rental income?",
-          "a": "Some parks contain approved long-stay sites; others are designed primarily for tourism. In WA, long-stay residency must be checked against the site's classification, local approvals and applicable residential park laws. An existing cabin does not establish permission to rent it permanently.",
+          "a": "Some parks contain approved long-stay sites; others are designed primarily for tourism. In WA, long-stay residency must be checked against the site's classification, local approvals and applicable residential park laws. An existing cabin does not establish permission to rent it permanently. This is general information; obtain legal advice about the particular park.",
           "ref": {
             "label": "WA Consumer Protection – Long-stay tenure in residential parks",
             "url": "https://www.consumerprotection.wa.gov.au/publications/long-stay-tenure-residential-parks"
@@ -467,7 +467,7 @@
         {
           "id": 27,
           "q": "Can I arrange commercial accommodation tenants before purchasing a property?",
-          "a": "A prospective operator or employer may negotiate an accommodation agreement before a transaction completes. Early discussions can help test demand, but expressions of interest should not be treated as enforceable rental income. Review contract conditions, employer or operator viability, legal use and the planned delivery of accommodation before relying on the arrangement."
+          "a": "A prospective operator or employer may negotiate an accommodation agreement before a transaction completes. Early discussions can help test demand, but expressions of interest should not be treated as enforceable rental income. SupraYield does not procure or guarantee tenants. Review contract conditions, employer or operator viability, legal use and the planned delivery of accommodation before relying on the arrangement."
         },
         {
           "id": 28,
@@ -477,7 +477,7 @@
         {
           "id": 29,
           "q": "Can I install modular homes on acreage and rent them out?",
-          "a": "A movable or modular dwelling is not automatically exempt from planning, building, servicing or occupancy requirements. The intended number of homes and their use may require additional approvals or a facility licence. In WA, local government is the starting point for caravan park and camping ground development questions.",
+          "a": "A movable or modular dwelling is not automatically exempt from planning, building, servicing or occupancy requirements. The intended number of homes and their use may require additional approvals or a facility licence. In WA, local government is the starting point for caravan park and camping ground development questions. A qualified planner can confirm which requirements apply.",
           "ref": {
             "label": "WA Government – Developing or redeveloping a caravan park or camping ground",
             "url": "https://www.wa.gov.au/government/publications/developing-or-redeveloping-caravan-park-or-camping-ground"
@@ -499,7 +499,7 @@
       "label": "Commercial property acquisitions",
       "intro": [
         "An existing lease may help support the value of a commercial property. But the strength of the tenant, the remaining lease term, operating expenses, permitted use, future maintenance and the quality of the underlying asset all affect its performance.",
-        "SupraYield investigates commercial property opportunities and transaction terms. Where appropriate, we explore prospective tenant demand and coordinate independent planning, valuation, legal and finance assessments."
+        "SupraYield investigates commercial property opportunities and transaction terms. Where appropriate, we research evidence of tenant demand for the buyer and coordinate independent planning, valuation, legal and finance assessments."
       ],
       "sections": [
         {
@@ -530,7 +530,7 @@
         {
           "id": 35,
           "q": "Can SupraYield help a landowner identify potential commercial tenants?",
-          "a": "We can discuss property-related leasing and tenant requirements where an appropriate engagement and applicable authorisations permit it. No prospective tenant is represented as committed until suitable agreements are in place. Any conflicts, fees and agency responsibilities must be established transparently before proceeding.",
+          "a": "SupraYield acts for buyers and does not offer a service finding tenants for landowners. If you are buying a commercial property, we can examine available evidence of tenant demand as part of the acquisition research; no prospective tenant is treated as committed without a signed agreement. Leasing is licensed agency work, so landowners should engage an appropriately authorised leasing agent.",
           "ref": {
             "label": "WA Government – Real estate and business agents, scope of work",
             "url": "https://www.wa.gov.au/government/multi-step-guides/Consumer%20Protection%20licensing%20-%20Scopes%20of%20work/real-estate-and-business-agents-scope-of-work"
@@ -557,7 +557,7 @@
       "label": "Energy & infrastructure land",
       "intro": [
         "Renewable energy and infrastructure projects require land that meets strict practical, technical, planning and environmental requirements. The opportunity is not simply to find acreage near an electricity line; it is to understand what a specific developer needs before investigating the site.",
-        "SupraYield welcomes property-related enquiries from landowners and developers with defined site requirements. We can explore land availability, preliminary property information and potential commercial terms, while specialist engineers, planners and other advisers establish technical feasibility."
+        "SupraYield welcomes enquiries from buyers and developers with defined site requirements. We can research land availability, preliminary property information and potential commercial terms for the buyer, while specialist engineers, planners and other advisers establish technical feasibility."
       ],
       "sections": [
         {
@@ -582,14 +582,14 @@
         {
           "id": 33,
           "q": "How can I lease land to a battery energy storage developer?",
-          "a": "Developers evaluate grid connection possibilities, land area, access, safety separation, planning, environmental requirements and commercial viability. Matching the property to an actual developer brief is a useful first step. No site is assumed suitable or approved on the basis of proximity to electrical infrastructure alone."
+          "a": "Developers evaluate grid connection possibilities, land area, access, safety separation, planning, environmental requirements and commercial viability. Matching a property to an actual developer brief is a useful first step. No site is assumed suitable or approved on the basis of proximity to electrical infrastructure alone. SupraYield acts for buyers, not for landowners offering land for lease; landowners should obtain their own legal and valuation advice."
         }
       ],
       "slug": "energy-and-infrastructure-land",
       "seoTitle": "Renewable Energy & Infrastructure Land Sourcing | SupraYield",
       "description": "Explore land sourcing opportunities for renewable energy, battery storage and other infrastructure against developer requirements.",
       "h1": "The right land can have a purpose beyond its current use.",
-      "cta": "Submit a Land Opportunity or Developer Brief",
+      "cta": "Discuss a Developer Site Brief",
       "related": [
         "data-centre-land-acquisition",
         "farmland-investment",
@@ -612,10 +612,10 @@
           ]
         },
         {
-          "heading": "For landowners",
+          "heading": "Before relying on a land opportunity",
           "blocks": [
             {
-              "text": "Tell us about the existing land and permitted use. A possible opportunity requires independent assessment and verified developer interest before a proposed income or valuation uplift can be relied on."
+              "text": "A possible data centre use requires independent assessment of the land and its permitted use, and verified developer interest, before a proposed income or valuation uplift can be relied on."
             }
           ]
         }
@@ -701,9 +701,9 @@
       ]
     },
     {
-      "label": "Founder investment experience",
+      "label": "Founder's approach",
       "intro": [
-        "I am Supra Mitra, founder of SupraYield. My background combines commercial strategy, marketing and hands-on experience as a property investor. I believe the listing describes what a property is today. The research should help determine what it could realistically become — and at what cost and risk."
+        "I am Supra Mitra, founder of SupraYield. I believe the listing describes what a property is today. The research should help determine what it could realistically become — and at what cost and risk."
       ],
       "sections": [
         {
@@ -734,11 +734,11 @@
         {
           "id": 42,
           "q": "Does SupraYield guarantee positive cash flow or capital growth?",
-          "a": "No. Purchase price, rent, vacancy, expenditure, financing, approvals and market conditions all affect property performance. SupraYield helps buyers examine property information, clarify assumptions and investigate opportunities for due diligence. Past founder experiences and illustrative examples are not promises of future results."
+          "a": "No. Purchase price, rent, vacancy, expenditure, financing, approvals and market conditions all affect property performance. SupraYield helps buyers examine property information, clarify assumptions and investigate opportunities for due diligence. Illustrative examples are not promises of future results."
         }
       ],
       "slug": "founder-investment-experience",
-      "seoTitle": "Supra Mitra Property Investor & Buyer's Agent | SupraYield",
+      "seoTitle": "Supra Mitra, Founder & Buyer's Agent | SupraYield",
       "description": "Learn the investment thinking behind SupraYield and how its founder approaches value-add and acquisition feasibility.",
       "h1": "I have built my approach by looking at what other buyers overlook.",
       "cta": "Book an Introductory Property Consultation",

@@ -41,12 +41,13 @@ const banned = [
 for (const [file, t] of Object.entries(text)) for (const [re, why] of banned) ok(!re.test(t), `${file}: ${why}`);
 
 // --- National positioning: Perth/WA only as a legitimate state/city reference
+// (a listing's own location under content/live-deals is a fact about the property, not positioning)
 for (const [file, t] of Object.entries(text)) {
   if (file === "content/property-intelligence/articles.json") {
     const hits = [...t.matchAll(/.{30}Perth.{20}/g)].map((m) => m[0]);
     ok(hits.every((h) => /Sydney, Melbourne, Perth, Brisbane/.test(h)), "articles: Perth only in the list of home cities: " + hits.join(" | "));
     ok(!/\bWA licensing|\bin WA\b|Western Australia/.test(t), "articles: no WA-only positioning");
-  } else if (!/lib\/questionnaire\/content|lib\/faq|lib\/supra\//.test(file)) {
+  } else if (!/lib\/questionnaire\/content|lib\/faq|lib\/supra\/|content\/live-deals\//.test(file)) {
     ok(!/Perth|Mandurah/.test(t), `${file}: Perth-specific wording`);
   }
 }

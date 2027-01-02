@@ -5,7 +5,7 @@ import FooterBookLink from "./FooterBookLink";
 import Wordmark from "./Wordmark";
 
 const columns: { title: string; links: [string, string][] }[] = [
-  { title: "Explore", links: [["How It Works", "/#how"], ["Opportunities", "/#opportunities"], ["Strategic Acquisitions", "/strategic-acquisitions"], ["Deal Lab", "/deal-lab"], ["Scenarios", "/#stories"], ["About", "/#about"]] },
+  { title: "Explore", links: [["How It Works", "/#how"], ["Opportunities", "/#opportunities"], ["Strategic Acquisitions", "/strategic-acquisitions"], ["Deal Lab", "/deal-lab"], ["Live Deals", "/live-deals"], ["Scenarios", "/#stories"], ["About", "/#about"]] },
   { title: "Resources", links: [["Property Intelligence", "/property-intelligence"], ["FAQs", "/#faq"], ["Buyer brief", "/#buyer-brief"]] },
   { title: "Legal", links: [["Privacy", "/privacy"], ["Disclaimer", "/disclaimer"]] },
 ];
